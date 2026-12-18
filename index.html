@@ -13,12 +13,11 @@
       --red-bright: #ef4444;
       --green: #22c55e;
       --yellow: #facc15;
-      --dark-glass: rgba(22, 24, 29, 0.96);
-      --border-blue: #373e4b;
-      --skeld-dark-grey: #121418;
-      --skeld-floor-grey: #262930;
-      --skeld-wall-grey: #3c424e;
-      --skeld-wall-top: #525a6b;
+      --skeld-floor: #394254;
+      --skeld-floor-accent: #2e3646;
+      --skeld-wall-top: #62718a;
+      --skeld-wall-side: #252b38;
+      --skeld-metal-trim: #7f93b5;
     }
 
     * {
@@ -34,7 +33,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #121418;
+      background: #090b10;
       font-family: 'Fredoka One', cursive, sans-serif;
       color: #fff;
     }
@@ -47,16 +46,16 @@
       height: 100%;
       display: block;
       z-index: 1;
-      background: #14161b;
+      background: #07090e;
     }
 
-    /* Ambient Post-FX */
+    /* Ambient Post-FX - subtle vignette that never blinds the player */
     #vignette {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
       z-index: 4;
-      box-shadow: inset 0 0 120px rgba(10, 11, 14, 0.85);
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.4);
     }
 
     #sabotage-overlay {
@@ -64,13 +63,13 @@
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
       z-index: 5;
-      background: radial-gradient(circle, rgba(220, 38, 38, 0.12) 30%, rgba(185, 28, 28, 0.5) 90%);
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 35%, rgba(220, 38, 38, 0.45) 90%);
       display: none;
       animation: sabPulse 1s infinite alternate ease-in-out;
     }
     @keyframes sabPulse {
-      0% { opacity: 0.25; }
-      100% { opacity: 0.85; }
+      0% { opacity: 0.2; }
+      100% { opacity: 0.75; }
     }
 
     #death-flash {
@@ -104,29 +103,29 @@
     }
 
     .task-bar-container {
-      background: #1e2229;
-      border: 3px solid #373e4b;
+      background: rgba(27, 34, 46, 0.94);
+      border: 3px solid #4a576e;
       border-radius: 12px;
       padding: 8px 14px;
       width: 380px;
       max-width: 46vw;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
       pointer-events: auto;
     }
     .task-bar-label {
       font-size: 13px;
       letter-spacing: 1px;
-      color: #9ab0cf;
+      color: #cbd5e1;
       margin-bottom: 5px;
       display: flex;
       justify-content: space-between;
     }
     .task-bar-bg {
-      background: #0f1217;
+      background: #0f131a;
       height: 20px;
       border-radius: 8px;
       overflow: hidden;
-      border: 2px solid #2a303b;
+      border: 2px solid #333d4e;
       position: relative;
     }
     .task-bar-fill {
@@ -149,7 +148,7 @@
       font-family: 'Nunito', sans-serif;
       font-weight: 800;
       line-height: 1.4;
-      text-shadow: 0 1px 4px #000;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
     }
     .task-item {
       color: #e2edff;
@@ -158,7 +157,7 @@
       gap: 8px;
     }
     .task-item.done {
-      color: #5d677a;
+      color: #64748b;
       text-decoration: line-through;
     }
     .task-item.done::before {
@@ -178,15 +177,16 @@
       gap: 6px;
     }
     .room-badge {
-      background: #1c2027;
-      border: 3px solid #384050;
+      background: rgba(30, 39, 53, 0.95);
+      border: 3px solid #57657e;
       border-radius: 20px;
-      padding: 6px 20px;
+      padding: 6px 22px;
       font-size: 16px;
       letter-spacing: 1.2px;
-      color: #fff;
+      color: #ffffff;
       text-transform: uppercase;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
     }
     .role-badge-pill {
       font-size: 11px;
@@ -197,14 +197,14 @@
       font-weight: 900;
     }
     .role-pill-crew {
-      background: rgba(6, 182, 212, 0.25);
+      background: rgba(6, 182, 212, 0.35);
       border: 1.5px solid #06b6d4;
-      color: #22d3ee;
+      color: #67e8f9;
     }
     .role-pill-imp {
-      background: rgba(239, 68, 68, 0.25);
+      background: rgba(239, 68, 68, 0.35);
       border: 1.5px solid #ef4444;
-      color: #f87171;
+      color: #fca5a5;
       animation: alertGlow 1.2s infinite alternate;
     }
     @keyframes alertGlow {
@@ -218,8 +218,8 @@
       pointer-events: auto;
     }
     .hud-btn {
-      background: #20252e;
-      border: 2.5px solid #3c4554;
+      background: #252d3d;
+      border: 2.5px solid #48566e;
       color: #fff;
       padding: 7px 14px;
       border-radius: 12px;
@@ -227,14 +227,14 @@
       cursor: pointer;
       font-size: 13px;
       font-family: inherit;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
       display: flex;
       align-items: center;
       gap: 6px;
       transition: transform 0.1s, background 0.15s;
     }
     .hud-btn:hover {
-      background: #2f3745;
+      background: #364257;
       border-color: var(--cyan);
       transform: translateY(-2px);
     }
@@ -264,7 +264,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.7);
       text-transform: uppercase;
       line-height: 1.1;
       position: relative;
@@ -291,28 +291,28 @@
     }
 
     #btn-report {
-      background: radial-gradient(circle, #c51111, #6b0707);
+      background: radial-gradient(circle, #dc2626, #7f1d1d);
       border-color: #ff9999;
       display: none;
       animation: alertPulse 0.55s infinite alternate;
     }
     #btn-use {
-      background: radial-gradient(circle, #2b394e, #18202c);
-      border-color: #8da2c4;
+      background: radial-gradient(circle, #3b82f6, #1e3a8a);
+      border-color: #93c5fd;
       display: flex;
     }
     #btn-kill {
-      background: radial-gradient(circle, #dc2626, #450a0a);
+      background: radial-gradient(circle, #ef4444, #7f1d1d);
       border-color: #fca5a5;
       display: none;
     }
     #btn-vent {
-      background: radial-gradient(circle, #3b424f, #1e2229);
-      border-color: #cbd5e1;
+      background: radial-gradient(circle, #475569, #1e293b);
+      border-color: #e2e8f0;
       display: none;
     }
     #btn-sabotage {
-      background: radial-gradient(circle, #b45309, #542203);
+      background: radial-gradient(circle, #d97706, #78350f);
       border-color: #fde68a;
       display: none;
     }
@@ -335,7 +335,7 @@
       bottom: 22%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(22, 26, 32, 0.95);
+      background: rgba(22, 29, 41, 0.95);
       border: 3px solid var(--cyan);
       padding: 9px 24px;
       border-radius: 30px;
@@ -362,12 +362,12 @@
       left: 20px;
       width: 210px;
       height: 150px;
-      background: rgba(18, 21, 26, 0.95);
-      border: 3.5px solid #384252;
+      background: rgba(24, 31, 44, 0.95);
+      border: 3.5px solid #4b586e;
       border-radius: 16px;
       cursor: pointer;
       pointer-events: auto;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
       transition: transform 0.15s, border-color 0.15s;
     }
     #minimap:hover {
@@ -379,10 +379,10 @@
       bottom: 176px;
       left: 20px;
       font-size: 11px;
-      background: rgba(20, 24, 30, 0.88);
+      background: rgba(24, 31, 44, 0.9);
       padding: 4px 10px;
       border-radius: 8px;
-      color: #8a96a8;
+      color: #cbd5e1;
       pointer-events: none;
     }
 
@@ -391,7 +391,7 @@
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(14, 16, 20, 0.95);
+      background: rgba(14, 18, 26, 0.95);
       z-index: 120;
       align-items: center;
       justify-content: center;
@@ -399,10 +399,10 @@
       backdrop-filter: blur(8px);
     }
     #big-map-canvas {
-      background: #15181f;
-      border: 4px solid #3c4758;
+      background: #1e2634;
+      border: 4px solid #4f5f7a;
       border-radius: 20px;
-      box-shadow: 0 0 50px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 50px rgba(56, 189, 248, 0.35);
       max-width: 92vw;
       max-height: 82vh;
     }
@@ -411,7 +411,7 @@
     .modal-overlay {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(10, 12, 15, 0.94);
+      background: rgba(10, 14, 20, 0.92);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
@@ -419,12 +419,12 @@
       align-items: center;
     }
     .modal-card {
-      background: #1a1e26;
-      border: 4px solid #343c4a;
+      background: #1e2635;
+      border: 4px solid #435169;
       border-radius: 22px;
       width: 90%;
       max-width: 820px;
-      box-shadow: 0 25px 70px rgba(0,0,0,0.95);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.85);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -435,12 +435,12 @@
       to { transform: scale(1); opacity: 1; }
     }
     .modal-header {
-      background: #222833;
+      background: #273245;
       padding: 16px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #343c4a;
+      border-bottom: 3px solid #435169;
     }
     .modal-header h2 {
       font-size: 20px;
@@ -453,7 +453,7 @@
     .close-btn {
       background: none;
       border: none;
-      color: #8b97a8;
+      color: #94a3b8;
       font-size: 32px;
       font-weight: bold;
       cursor: pointer;
@@ -463,28 +463,26 @@
     .close-btn:hover { color: #ff5555; }
 
     /* Wardrobe Modal */
-    #wardrobe-modal .modal-card {
-      max-width: 620px;
-    }
+    #wardrobe-modal .modal-card { max-width: 620px; }
     .wardrobe-tabs {
       display: flex;
       gap: 8px;
       padding: 12px 20px 0;
-      background: #1a1e26;
-      border-bottom: 2px solid #2d3440;
+      background: #1e2635;
+      border-bottom: 2px solid #364358;
     }
     .wardrobe-tab {
       padding: 8px 18px;
       border-radius: 10px 10px 0 0;
       cursor: pointer;
       font-size: 14px;
-      background: #242a35;
-      border: 2px solid #373f4e;
+      background: #283344;
+      border: 2px solid #42526c;
       border-bottom: none;
       color: #94a3b8;
     }
     .wardrobe-tab.active {
-      background: #2e3b4e;
+      background: #364761;
       border-color: #38bdf8;
       color: #fff;
     }
@@ -499,8 +497,8 @@
     .wardrobe-item {
       width: 72px;
       height: 72px;
-      background: #202632;
-      border: 3px solid #374253;
+      background: #273243;
+      border: 3px solid #43546f;
       border-radius: 14px;
       display: flex;
       align-items: center;
@@ -515,7 +513,7 @@
     }
     .wardrobe-item.selected {
       border-color: #facc15;
-      background: #2e3847;
+      background: #37475f;
       box-shadow: 0 0 16px rgba(250, 204, 21, 0.4);
     }
 
@@ -532,7 +530,7 @@
     .crew-panel {
       flex: 1.35;
       padding: 16px;
-      border-right: 3px solid #343c4a;
+      border-right: 3px solid #435169;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -542,8 +540,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #212732;
-      border: 3px solid #374152;
+      background: #263143;
+      border: 3px solid #41516d;
       border-radius: 14px;
       padding: 10px 14px;
       transition: all 0.15s;
@@ -551,13 +549,13 @@
     }
     .crew-row:hover:not(.dead) {
       border-color: var(--cyan);
-      background: #2a3341;
+      background: #313e54;
     }
     .crew-row.dead {
-      opacity: 0.4;
+      opacity: 0.45;
       filter: grayscale(85%);
-      background: #161a21;
-      border-color: #242a35;
+      background: #1b222e;
+      border-color: #2e3848;
     }
     .crew-info {
       display: flex;
@@ -606,8 +604,8 @@
     }
     .vote-btn:hover { background: #b91c1c; }
     .vote-btn:disabled {
-      background: #3e4654;
-      border-color: #555e70;
+      background: #465368;
+      border-color: #5c6c84;
       cursor: not-allowed;
     }
 
@@ -615,7 +613,7 @@
       flex: 1.15;
       display: flex;
       flex-direction: column;
-      background: #14171e;
+      background: #171e2a;
     }
     .chat-messages {
       flex: 1;
@@ -628,7 +626,7 @@
       font-size: 13.5px;
     }
     .chat-bubble {
-      background: #202733;
+      background: #253043;
       padding: 8px 12px;
       border-radius: 12px;
       border-left: 5px solid var(--cyan);
@@ -646,13 +644,13 @@
       display: flex;
       padding: 10px;
       gap: 8px;
-      border-top: 3px solid #343c4a;
-      background: #1b2029;
+      border-top: 3px solid #435169;
+      background: #202938;
     }
     .chat-input-row input {
       flex: 1;
-      background: #13171e;
-      border: 2px solid #374152;
+      background: #151c27;
+      border: 2px solid #41506a;
       border-radius: 10px;
       padding: 9px 12px;
       color: #fff;
@@ -665,13 +663,13 @@
       display: flex;
       gap: 6px;
       padding: 6px 10px;
-      background: #171b23;
-      border-top: 1px solid #282f3c;
+      background: #1b2330;
+      border-top: 1px solid #334054;
       overflow-x: auto;
     }
     .quick-chat-chip {
-      background: #232a36;
-      border: 1px solid #3d4757;
+      background: #293447;
+      border: 1px solid #495a75;
       border-radius: 12px;
       padding: 5px 12px;
       font-size: 11px;
@@ -680,8 +678,8 @@
     }
     .meeting-footer {
       padding: 12px 18px;
-      background: #1c212b;
-      border-top: 3px solid #343c4a;
+      background: #212b3b;
+      border-top: 3px solid #435169;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -691,7 +689,7 @@
     #kill-cutscene {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #0d0f12;
+      background: #0b0e14;
       z-index: 180;
       display: none;
       flex-direction: column;
@@ -709,7 +707,7 @@
     #role-reveal-modal {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #0d0f12;
+      background: #0b0e14;
       z-index: 200;
       display: none;
       flex-direction: column;
@@ -756,7 +754,7 @@
     #ejection-cutscene {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #0e1014;
+      background: #090c12;
       z-index: 160;
       display: none;
       align-items: center;
@@ -767,7 +765,7 @@
     .star-bg {
       position: absolute;
       width: 100%; height: 100%;
-      background: radial-gradient(circle, #181b22 0%, #0a0b0e 100%);
+      background: radial-gradient(circle, #1a2230 0%, #080a10 100%);
       overflow: hidden;
     }
     .star-dot {
@@ -812,7 +810,7 @@
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(12, 14, 18, 0.96);
+      background: rgba(12, 16, 24, 0.96);
       z-index: 130;
       flex-direction: column;
       align-items: center;
@@ -829,8 +827,8 @@
       max-height: 520px;
     }
     .cctv-screen {
-      background: #171b22;
-      border: 3px solid #3c4554;
+      background: #1b2332;
+      border: 3px solid #4a5975;
       border-radius: 12px;
       position: relative;
       overflow: hidden;
@@ -870,7 +868,7 @@
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(12, 14, 18, 0.95);
+      background: rgba(12, 16, 24, 0.95);
       z-index: 130;
       flex-direction: column;
       align-items: center;
@@ -887,8 +885,8 @@
     .manifold-btn {
       width: 75px;
       height: 75px;
-      background: #232934;
-      border: 3px solid #3d4757;
+      background: #283446;
+      border: 3px solid #495b77;
       border-radius: 12px;
       color: #38bdf8;
       font-size: 26px;
@@ -917,9 +915,9 @@
       width: 120px;
       height: 120px;
       border-radius: 50%;
-      border: 6px solid #475569;
+      border: 6px solid #576885;
       position: relative;
-      background: #191d24;
+      background: #1e2634;
     }
     .dist-pointer {
       position: absolute;
@@ -943,8 +941,8 @@
     .card-reader {
       width: 380px;
       height: 250px;
-      background: #222731;
-      border: 4px solid #3c4554;
+      background: #263143;
+      border: 4px solid #455571;
       border-radius: 18px;
       position: relative;
       padding: 16px;
@@ -957,16 +955,16 @@
     .card-slot {
       width: 100%;
       height: 20px;
-      background: #12151b;
+      background: #151c27;
       border-radius: 10px;
-      border: 2px solid #3a4352;
+      border: 2px solid #3d4c65;
     }
     .crew-card {
       width: 160px;
       height: 100px;
-      background: linear-gradient(135deg, #374151, #1f2937);
+      background: linear-gradient(135deg, #475569, #334155);
       border-radius: 12px;
-      border: 2px solid #9ca3af;
+      border: 2px solid #cbd5e1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -980,14 +978,12 @@
     }
 
     /* Sabotage Map Modal */
-    #sabotage-modal .modal-card {
-      max-width: 680px;
-    }
+    #sabotage-modal .modal-card { max-width: 680px; }
     .sabotage-map-wrap {
       position: relative;
-      background: #15181f;
+      background: #1e2635;
       border-radius: 16px;
-      border: 3px solid #374253;
+      border: 3px solid #43526e;
       margin: 14px;
       overflow: hidden;
     }
@@ -1019,8 +1015,8 @@
     .breaker-switch {
       width: 54px;
       height: 120px;
-      background: #222731;
-      border: 3px solid #3c4554;
+      background: #263244;
+      border: 3px solid #455571;
       border-radius: 14px;
       position: relative;
       cursor: pointer;
@@ -1033,7 +1029,7 @@
     .breaker-toggle {
       width: 40px;
       height: 48px;
-      background: #566174;
+      background: #64748b;
       border-radius: 8px;
       transition: all 0.15s;
     }
@@ -1064,13 +1060,13 @@
     .screen-desc {
       font-size: 15px;
       font-family: 'Nunito', sans-serif;
-      color: #94a3b8;
+      color: #cbd5e1;
       line-height: 1.5;
       margin-bottom: 20px;
     }
     .btn-main {
-      background: linear-gradient(135deg, #374151, #1f2937);
-      border: 3px solid #4b5563;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 3px solid #93c5fd;
       padding: 13px 36px;
       color: #fff;
       font-size: 17px;
@@ -1082,8 +1078,8 @@
     }
     .btn-main:hover {
       transform: translateY(-2px) scale(1.03);
-      border-color: var(--cyan);
-      box-shadow: 0 10px 30px rgba(56,189,248,0.4);
+      border-color: #ffffff;
+      box-shadow: 0 10px 30px rgba(56,189,248,0.5);
     }
 
     /* Virtual Joystick */
@@ -1093,8 +1089,8 @@
       left: 24px;
       width: 140px;
       height: 140px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 3px dashed rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border: 3px dashed rgba(255,255,255,0.3);
       border-radius: 50%;
       z-index: 35;
       display: none;
@@ -1103,8 +1099,8 @@
     #joystick-nub {
       width: 56px;
       height: 56px;
-      background: radial-gradient(circle, #4b5563, #1f2937);
-      border: 3px solid #9ca3af;
+      background: radial-gradient(circle, #64748b, #334155);
+      border: 3px solid #cbd5e1;
       border-radius: 50%;
       position: absolute;
       top: 42px; left: 42px;
@@ -1119,8 +1115,8 @@
       top: 80px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(80, 89, 105, 0.35);
-      border: 2px solid #6b778c;
+      background: rgba(71, 85, 105, 0.5);
+      border: 2px solid #94a3b8;
       padding: 6px 18px;
       border-radius: 20px;
       color: #e2e8f0;
@@ -1147,7 +1143,7 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: #2b3340;
+      background: #2e3b4e;
       border: 3px solid #fff;
       color: #fff;
       font-size: 28px;
@@ -1163,7 +1159,7 @@
       .task-list { display: none; }
       .room-badge { font-size: 13px; padding: 5px 14px; }
       .meeting-body { flex-direction: column; }
-      .crew-panel { border-right: none; border-bottom: 3px solid #343c4a; max-height: 40%; }
+      .crew-panel { border-right: none; border-bottom: 3px solid #435169; max-height: 40%; }
       #meeting-modal .modal-card { height: 96vh; }
       #mobile-controls { display: block; }
       .big-circle-btn { width: 72px; height: 72px; font-size: 11px; }
@@ -1277,20 +1273,20 @@
     <div class="modal-card screen-card">
       <h1 class="screen-title" style="color:#e2e8f0;">AMONG US ONLINE</h1>
       <p class="screen-desc">
-        Authentic Dark Grey Space Station Recreation: Classic Among Us aesthetics, real-time Dynamic Line-of-Sight & Vision Shadows, 14-room layout, interactive tasks, customizable bean suits, authentic kill animations, and emergency meetings!
+        Authentic Skeld Space Station: Bright crisp visuals, clear visibility, authentic Among Us bean characters, live cafeteria meetings, tasks, and imposter sabotages!
       </p>
 
       <div style="display:flex; justify-content:center; gap:12px; margin-bottom:18px;">
-        <div id="tab-crew" class="hud-btn" style="background:#2b3442; border-color:#38bdf8;" onclick="selectRole(false)">👨‍🚀 PLAY CREWMATE</div>
-        <div id="tab-imp" class="hud-btn" style="background:#22262f; border-color:#3e4756;" onclick="selectRole(true)">🔪 PLAY IMPOSTOR</div>
+        <div id="tab-crew" class="hud-btn" style="background:#2b3952; border-color:#38bdf8;" onclick="selectRole(false)">👨‍🚀 PLAY CREWMATE</div>
+        <div id="tab-imp" class="hud-btn" style="background:#262d3a; border-color:#48566e;" onclick="selectRole(true)">🔪 PLAY IMPOSTOR</div>
       </div>
 
-      <div style="background:#151921; border:2px solid #2b3340; padding:12px; border-radius:14px; margin-bottom:20px; font-size:13px; text-align:left; font-family:'Nunito', sans-serif; line-height:1.6; color:#9ca3af;">
-        🕹️ <b>WASD / Arrow Keys / Click / Touch:</b> Move astronaut with authentic leg cycle<br>
-        ⚡ <b>[E] or USE:</b> Fix ship tasks, access Cams / Admin Table or call Meeting<br>
-        💀 <b>[Q] or KILL:</b> Eliminate nearby crewmates (Impostor)<br>
+      <div style="background:#17202e; border:2px solid #3b4961; padding:12px; border-radius:14px; margin-bottom:20px; font-size:13px; text-align:left; font-family:'Nunito', sans-serif; line-height:1.6; color:#cbd5e1;">
+        🕹️ <b>WASD / Arrow Keys / Click / Touch:</b> Move astronaut smoothly around The Skeld<br>
+        ⚡ <b>[E] or USE:</b> Fix ship tasks, access Cams / Admin Table or call Emergency Meeting<br>
+        💀 <b>[Q] or KILL:</b> Eliminate crewmates when playing as Impostor<br>
         🌀 <b>[SPACE] or VENT:</b> Jump into vents & hop between connected rooms<br>
-        🚨 <b>REPORT:</b> Call emergency meeting upon finding a dead body!
+        🚨 <b>REPORT:</b> Report dead bodies to start emergency meetings and eject suspects!
       </div>
 
       <button id="btn-start-game" class="btn-main">START GAME</button>
@@ -1354,7 +1350,7 @@
       <h2 style="color:#facc15;">ADMIN OCCUPANCY SCANNER</h2>
       <button class="hud-btn" onclick="closeAllModals()">LEAVE ADMIN TABLE</button>
     </div>
-    <canvas id="admin-table-canvas" width="760" height="500" style="background:#15181f; border:4px solid #3c4656; border-radius:18px;"></canvas>
+    <canvas id="admin-table-canvas" width="760" height="500" style="background:#1b2332; border:4px solid #4a5975; border-radius:18px;"></canvas>
   </div>
 
   <!-- EMERGENCY MEETING & DISCUSSION MODAL -->
@@ -1378,13 +1374,13 @@
           </div>
           <div class="chat-input-row">
             <input type="text" id="chat-input" placeholder="Type message or ask who/where..." maxlength="70" />
-            <button id="btn-send-chat" class="hud-btn" style="background:#2d3748;">SEND</button>
+            <button id="btn-send-chat" class="hud-btn" style="background:#364359;">SEND</button>
           </div>
         </div>
       </div>
       <div class="meeting-footer">
-        <span style="font-size:13px; color:#8d98a8; font-family:'Nunito';">Vote suspect or skip. Highest votes gets ejected into space.</span>
-        <button id="btn-skip-vote" class="hud-btn" style="background:#374151;">SKIP VOTE</button>
+        <span style="font-size:13px; color:#cbd5e1; font-family:'Nunito';">Vote suspect or skip. Highest votes gets ejected into space.</span>
+        <button id="btn-skip-vote" class="hud-btn" style="background:#435169;">SKIP VOTE</button>
       </div>
     </div>
   </div>
@@ -1397,8 +1393,8 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding: 24px; display:flex; flex-direction:column; align-items:center;">
-        <p style="font-size:13px; color:#8f9ba8; margin-bottom:16px; font-family:'Nunito';">Connect matching colored wire terminals from left to right.</p>
-        <div style="width:360px; height:240px; background:#1b2029; border:4px solid #373f4e; border-radius:14px; position:relative; display:flex; justify-content:space-between; padding:25px 20px;" id="wire-board">
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:16px; font-family:'Nunito';">Connect matching colored wire terminals from left to right.</p>
+        <div style="width:360px; height:240px; background:#253043; border:4px solid #4a5c7a; border-radius:14px; position:relative; display:flex; justify-content:space-between; padding:25px 20px;" id="wire-board">
           <svg id="wire-svg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></svg>
           <div style="display:flex; flex-direction:column; justify-content:space-between;" id="wires-left"></div>
           <div style="display:flex; flex-direction:column; justify-content:space-between;" id="wires-right"></div>
@@ -1415,7 +1411,7 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding: 24px; text-align:center;">
-        <p style="font-size:13px; color:#8f9ba8; font-family:'Nunito'; margin-bottom:14px;">Press STOP when the spinning indicator aligns with green! (<span id="dist-stage-text">1</span>/3)</p>
+        <p style="font-size:13px; color:#cbd5e1; font-family:'Nunito'; margin-bottom:14px;">Press STOP when the spinning indicator aligns with green! (<span id="dist-stage-text">1</span>/3)</p>
         <div class="distributor-wrap">
           <div class="dist-wheel" id="dist-wheel">
             <div class="dist-target"></div>
@@ -1440,10 +1436,10 @@
           <span style="font-size:11px; color:#99f6e4;">ID: 9942</span>
         </div>
         <div style="width:100%;">
-          <div style="background:#13161c; height:22px; border-radius:11px; overflow:hidden; border:2px solid #333b47;">
+          <div style="background:#151d28; height:22px; border-radius:11px; overflow:hidden; border:2px solid #3c4c65;">
             <div id="scan-progress-bar" style="background:#2dd4bf; height:100%; width:0%; transition:width 0.15s;"></div>
           </div>
-          <p id="scan-status-text" style="font-size:13px; color:#8f9ba8; margin-top:8px; font-family:'Nunito';">Weight: 92lbs | Blood: O+ | Height: 3'6"</p>
+          <p id="scan-status-text" style="font-size:13px; color:#cbd5e1; margin-top:8px; font-family:'Nunito';">Weight: 92lbs | Blood: O+ | Height: 3'6"</p>
         </div>
         <button id="btn-run-scan" class="btn-main" style="padding:10px 28px; font-size:15px;">START BIOMETRIC SCAN</button>
       </div>
@@ -1458,15 +1454,15 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:24px; display:flex; flex-direction:column; align-items:center; gap:16px;">
-        <p id="card-status-text" style="font-size:14px; color:#9ca3af;">Please swipe card through reader.</p>
+        <p id="card-status-text" style="font-size:14px; color:#cbd5e1;">Please swipe card through reader.</p>
         <div class="card-reader" id="card-reader-box">
           <div class="card-slot"></div>
           <div id="wallet-card" class="crew-card">
             <div>SKELD CREW ID</div>
-            <div style="font-size:10px; color:#cbd5e1;">NAME: ASTRONAUT</div>
+            <div style="font-size:10px; color:#e2e8f0;">NAME: ASTRONAUT</div>
             <div style="font-size:9px; text-align:right;">CREW PASS</div>
           </div>
-          <div style="font-size:11px; color:#6b7280; font-family:'Nunito';">CLICK & DRAG ACROSS AT NORMAL SPEED</div>
+          <div style="font-size:11px; color:#94a3b8; font-family:'Nunito';">CLICK & DRAG ACROSS AT NORMAL SPEED</div>
         </div>
       </div>
     </div>
@@ -1480,7 +1476,7 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:22px; text-align:center;">
-        <p style="font-size:13px; color:#8f9ba8; font-family:'Nunito'; margin-bottom:12px;">Press numbers in ascending order from 1 to 10.</p>
+        <p style="font-size:13px; color:#cbd5e1; font-family:'Nunito'; margin-bottom:12px;">Press numbers in ascending order from 1 to 10.</p>
         <div class="manifolds-grid" id="manifolds-grid-box"></div>
       </div>
     </div>
@@ -1494,7 +1490,7 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:24px; text-align:center;">
-        <p style="font-size:13.5px; color:#8f9ba8; margin-bottom:12px; font-family:'Nunito';">Click all red shield panels to turn them green.</p>
+        <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:12px; font-family:'Nunito';">Click all red shield panels to turn them green.</p>
         <div style="display:grid; grid-template-columns:repeat(3, 80px); gap:14px; justify-content:center; margin:16px 0;" id="shields-grid-box"></div>
       </div>
     </div>
@@ -1508,8 +1504,8 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:18px; display:flex; flex-direction:column; align-items:center; gap:12px;">
-        <p style="font-size:13.5px; color:#8f9ba8; font-family:'Nunito';">Destroy incoming asteroids! (<span id="asteroid-hits-count">0</span> / 10)</p>
-        <canvas id="asteroid-task-canvas" width="440" height="260" style="background:#13161c; border:3px solid #374151; border-radius:12px; cursor:crosshair;"></canvas>
+        <p style="font-size:13.5px; color:#cbd5e1; font-family:'Nunito';">Destroy incoming asteroids! (<span id="asteroid-hits-count">0</span> / 10)</p>
+        <canvas id="asteroid-task-canvas" width="440" height="260" style="background:#131c28; border:3px solid #3c4c65; border-radius:12px; cursor:crosshair;"></canvas>
       </div>
     </div>
   </div>
@@ -1522,7 +1518,7 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:22px; text-align:center;">
-        <p style="font-size:13px; color:#8f9ba8; font-family:'Nunito';">Flip all circuit breaker switches UP to restore ship power!</p>
+        <p style="font-size:13px; color:#cbd5e1; font-family:'Nunito';">Flip all circuit breaker switches UP to restore ship power!</p>
         <div class="breakers-grid" id="breakers-box"></div>
       </div>
     </div>
@@ -1536,7 +1532,7 @@
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:20px; display:flex; flex-direction:column; align-items:center;">
-        <p style="font-size:13.5px; color:#8f9ba8; font-family:'Nunito'; margin-bottom:12px;">Trigger a critical crisis across The Skeld.</p>
+        <p style="font-size:13.5px; color:#cbd5e1; font-family:'Nunito'; margin-bottom:12px;">Trigger a critical crisis across The Skeld.</p>
         <div class="sabotage-map-wrap" style="width:100%; height:320px; position:relative;">
           <canvas id="sab-map-canvas" width="600" height="320" style="width:100%; height:100%;"></canvas>
           <div class="sab-icon-btn" style="top:18%; left:12%;" onclick="triggerSabotage('REACTOR')" title="Reactor Meltdown">☢️</div>
@@ -1667,15 +1663,15 @@
     ];
 
     /* =====================================================================
-       CONFIG & GAME STATE
+       CONFIG & GAME STATE (Bright, Crisp Vision)
        ===================================================================== */
     const CONFIG = {
-      playerSpeed: 230,
-      botSpeed: 110,
+      playerSpeed: 240,
+      botSpeed: 115,
       killCooldownTime: 22,
-      crewVisionRadius: 360,
-      impVisionRadius: 460,
-      lightsSabotageVision: 110
+      crewVisionRadius: 650,
+      impVisionRadius: 750,
+      lightsSabotageVision: 240
     };
 
     const Game = {
@@ -1684,7 +1680,7 @@
       isGameOver: false,
       playerIsImpostor: false,
       isPlayerGhost: false,
-      playerColor: SUIT_COLORS[0],
+      playerColor: SUIT_COLORS[9],
       playerHat: 'none',
       killCooldown: 0,
       tasks: {
@@ -1718,41 +1714,41 @@
     ];
 
     /* =====================================================================
-       2D SKELD BLUEPRINT GEOMETRY (Authentic Dark Grey Theme)
+       2D SKELD BLUEPRINT GEOMETRY (Authentic Among Us Skeld Colors)
        ===================================================================== */
     const MAP_WIDTH = 2600;
     const MAP_HEIGHT = 1900;
 
     const ROOMS = [
-      { name: 'Cafeteria', x: 1050, y: 150, w: 500, h: 360, color: '#272a33' },
-      { name: 'Weapons', x: 1750, y: 160, w: 320, h: 280, color: '#252932' },
-      { name: 'O2', x: 1620, y: 520, w: 220, h: 200, color: '#242831' },
-      { name: 'Navigation', x: 2150, y: 700, w: 300, h: 340, color: '#272b35' },
-      { name: 'Shields', x: 1700, y: 1200, w: 320, h: 280, color: '#252932' },
-      { name: 'Communications', x: 1400, y: 1350, w: 260, h: 220, color: '#23262f' },
-      { name: 'Storage', x: 1050, y: 1050, w: 460, h: 420, color: '#292d37' },
-      { name: 'Admin', x: 1600, y: 800, w: 300, h: 260, color: '#262933' },
-      { name: 'Electrical', x: 680, y: 920, w: 320, h: 300, color: '#282c35' },
-      { name: 'Lower Engine', x: 220, y: 1100, w: 320, h: 280, color: '#252932' },
-      { name: 'Security', x: 440, y: 680, w: 240, h: 220, color: '#232730' },
-      { name: 'Reactor', x: 100, y: 650, w: 280, h: 360, color: '#282b36' },
-      { name: 'Upper Engine', x: 220, y: 280, w: 320, h: 280, color: '#252932' },
-      { name: 'MedBay', x: 680, y: 460, w: 300, h: 260, color: '#242832' },
+      { name: 'Cafeteria', x: 1050, y: 150, w: 500, h: 360, color: '#3b4556' },
+      { name: 'Weapons', x: 1750, y: 160, w: 320, h: 280, color: '#374152' },
+      { name: 'O2', x: 1620, y: 520, w: 220, h: 200, color: '#353e4f' },
+      { name: 'Navigation', x: 2150, y: 700, w: 300, h: 340, color: '#3b4557' },
+      { name: 'Shields', x: 1700, y: 1200, w: 320, h: 280, color: '#374152' },
+      { name: 'Communications', x: 1400, y: 1350, w: 260, h: 220, color: '#343d4d' },
+      { name: 'Storage', x: 1050, y: 1050, w: 460, h: 420, color: '#3f495c' },
+      { name: 'Admin', x: 1600, y: 800, w: 300, h: 260, color: '#384253' },
+      { name: 'Electrical', x: 680, y: 920, w: 320, h: 300, color: '#3d475a' },
+      { name: 'Lower Engine', x: 220, y: 1100, w: 320, h: 280, color: '#374152' },
+      { name: 'Security', x: 440, y: 680, w: 240, h: 220, color: '#353e4f' },
+      { name: 'Reactor', x: 100, y: 650, w: 280, h: 360, color: '#3b4557' },
+      { name: 'Upper Engine', x: 220, y: 280, w: 320, h: 280, color: '#374152' },
+      { name: 'MedBay', x: 680, y: 460, w: 300, h: 260, color: '#364051' },
 
       // Corridors Connecting the Rooms
-      { name: 'Hallway', x: 1240, y: 510, w: 120, h: 540, color: '#20232b' },
-      { name: 'Hallway', x: 1550, y: 280, w: 200, h: 100, color: '#20232b' },
-      { name: 'Hallway', x: 1850, y: 440, w: 120, h: 260, color: '#20232b' },
-      { name: 'Hallway', x: 1900, y: 880, w: 250, h: 100, color: '#20232b' },
-      { name: 'Hallway', x: 1850, y: 980, w: 120, h: 220, color: '#20232b' },
-      { name: 'Hallway', x: 1510, y: 1200, w: 190, h: 100, color: '#20232b' },
-      { name: 'Hallway', x: 800, y: 1220, w: 250, h: 100, color: '#20232b' },
-      { name: 'Hallway', x: 540, y: 1200, w: 140, h: 100, color: '#20232b' },
-      { name: 'Hallway', x: 220, y: 560, w: 120, h: 540, color: '#20232b' },
-      { name: 'Hallway', x: 380, y: 760, w: 300, h: 90, color: '#20232b' },
-      { name: 'Hallway', x: 540, y: 380, w: 140, h: 100, color: '#20232b' },
-      { name: 'Hallway', x: 980, y: 540, w: 260, h: 90, color: '#20232b' },
-      { name: 'Hallway', x: 1360, y: 900, w: 240, h: 90, color: '#20232b' }
+      { name: 'Hallway', x: 1240, y: 510, w: 120, h: 540, color: '#2f3747' },
+      { name: 'Hallway', x: 1550, y: 280, w: 200, h: 100, color: '#2f3747' },
+      { name: 'Hallway', x: 1850, y: 440, w: 120, h: 260, color: '#2f3747' },
+      { name: 'Hallway', x: 1900, y: 880, w: 250, h: 100, color: '#2f3747' },
+      { name: 'Hallway', x: 1850, y: 980, w: 120, h: 220, color: '#2f3747' },
+      { name: 'Hallway', x: 1510, y: 1200, w: 190, h: 100, color: '#2f3747' },
+      { name: 'Hallway', x: 800, y: 1220, w: 250, h: 100, color: '#2f3747' },
+      { name: 'Hallway', x: 540, y: 1200, w: 140, h: 100, color: '#2f3747' },
+      { name: 'Hallway', x: 220, y: 560, w: 120, h: 540, color: '#2f3747' },
+      { name: 'Hallway', x: 380, y: 760, w: 300, h: 90, color: '#2f3747' },
+      { name: 'Hallway', x: 540, y: 380, w: 140, h: 100, color: '#2f3747' },
+      { name: 'Hallway', x: 980, y: 540, w: 260, h: 90, color: '#2f3747' },
+      { name: 'Hallway', x: 1360, y: 900, w: 240, h: 90, color: '#2f3747' }
     ];
 
     const WALL_SEGMENTS = [];
@@ -1914,15 +1910,15 @@
     }
 
     /* =====================================================================
-       2D BEAN ASTRONAUT & HATS DRAWING ENGINE
+       AUTHENTIC 2D BEAN ASTRONAUT & PROPS DRAWING ENGINE
        ===================================================================== */
-    function drawBeanAstronaut(ctx, x, y, colorObj, isFacingLeft, walkTimer, isGhost, hatId, scale = 1) {
+    function drawBeanAstronaut(ctx, x, y, colorObj, isFacingLeft, walkTimer, isGhost, hatId, scale = 1, showName = true, nameText = '') {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale((isFacingLeft ? -1 : 1) * scale, scale);
 
       if (isGhost) {
-        ctx.globalAlpha = 0.5;
+        ctx.globalAlpha = 0.55;
       }
 
       const legCycle = Math.sin(walkTimer * 12);
@@ -1930,7 +1926,7 @@
 
       // Backpack
       ctx.fillStyle = colorObj.shadow;
-      ctx.strokeStyle = '#000';
+      ctx.strokeStyle = '#000000';
       ctx.lineWidth = 3.5;
       ctx.beginPath();
       ctx.roundRect(-24, -20 - bob, 12, 28, 6);
@@ -1978,8 +1974,8 @@
       ctx.fill();
 
       // Visor
-      ctx.fillStyle = '#7dd3fc';
-      ctx.strokeStyle = '#000';
+      ctx.fillStyle = '#99e6ff';
+      ctx.strokeStyle = '#000000';
       ctx.lineWidth = 3.5;
       ctx.beginPath();
       ctx.roundRect(0, -26 - bob, 22, 15, 8);
@@ -1987,7 +1983,7 @@
       ctx.stroke();
 
       // Visor Glass Reflection
-      ctx.fillStyle = '#e0f2fe';
+      ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.roundRect(4, -24 - bob, 14, 5, 3);
       ctx.fill();
@@ -1996,6 +1992,18 @@
       drawHat(ctx, 0, -32 - bob, hatId);
 
       ctx.restore();
+
+      // Player / Bot Name Tag above head
+      if (showName && nameText) {
+        ctx.save();
+        ctx.font = 'bold 12px Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = '#000000';
+        ctx.shadowBlur = 4;
+        ctx.fillText(nameText, x, y - 44);
+        ctx.restore();
+      }
     }
 
     function drawHat(ctx, hx, hy, hatId) {
@@ -2157,7 +2165,7 @@
         });
       });
 
-      const samples = 36;
+      const samples = 48;
       for (let i = 0; i < samples; i++) {
         angles.push((i / samples) * Math.PI * 2);
       }
@@ -2489,17 +2497,17 @@
       const killType = Math.floor(Math.random() * 4);
 
       function anim() {
-        ctx.fillStyle = '#0f1115';
+        ctx.fillStyle = '#171e29';
         ctx.fillRect(0, 0, 600, 340);
 
-        ctx.strokeStyle = '#2b303a';
+        ctx.strokeStyle = '#3d4d68';
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(40, 260); ctx.lineTo(560, 260);
         ctx.stroke();
 
-        drawBeanAstronaut(ctx, 220, 240, killer.color, false, 0, false, killer.hat, 1.8);
-        drawBeanAstronaut(ctx, 380, 240, victim.color, true, 0, false, victim.hat, 1.8);
+        drawBeanAstronaut(ctx, 220, 240, killer.color, false, 0, false, killer.hat, 1.8, false);
+        drawBeanAstronaut(ctx, 380, 240, victim.color, true, 0, false, victim.hat, 1.8, false);
 
         if (killType === 0) {
           ctx.fillStyle = '#cbd5e1';
@@ -3007,8 +3015,8 @@
         a.x += a.vx;
         a.y += a.vy;
 
-        astCtx.fillStyle = '#4a5568';
-        astCtx.strokeStyle = '#718096';
+        astCtx.fillStyle = '#64748b';
+        astCtx.strokeStyle = '#94a3b8';
         astCtx.lineWidth = 3;
         astCtx.beginPath();
         astCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
@@ -3095,17 +3103,17 @@
       const c4 = document.getElementById('cctv-canv-4').getContext('2d');
 
       [c1, c2, c3, c4].forEach((ctx) => {
-        ctx.fillStyle = '#141820';
+        ctx.fillStyle = '#1e293b';
         ctx.fillRect(0, 0, 380, 240);
-        ctx.fillStyle = '#232934';
+        ctx.fillStyle = '#334155';
         ctx.fillRect(20, 20, 340, 200);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
         for (let y = 0; y < 240; y += 4) ctx.fillRect(0, y, 380, 2);
 
         bots.forEach(b => {
           if (b.profile.isAlive) {
-            drawBeanAstronaut(ctx, 190 + (b.x - 1300) * 0.15, 120 + (b.y - 800) * 0.15, b.profile.color, b.facingLeft, b.walkTimer, false, b.profile.hat, 0.7);
+            drawBeanAstronaut(ctx, 190 + (b.x - 1300) * 0.15, 120 + (b.y - 800) * 0.15, b.profile.color, b.facingLeft, b.walkTimer, false, b.profile.hat, 0.7, false);
           }
         });
       });
@@ -3122,9 +3130,9 @@
       const ctx = canv.getContext('2d');
       ctx.clearRect(0, 0, 760, 500);
 
-      ctx.strokeStyle = '#475569';
+      ctx.strokeStyle = '#64748b';
       ctx.lineWidth = 3;
-      ctx.fillStyle = '#1e2430';
+      ctx.fillStyle = '#293548';
 
       const rooms = [
         { name: 'CAFETERIA', x: 260, y: 30, w: 240, h: 120 },
@@ -3139,10 +3147,10 @@
       rooms.forEach(r => {
         ctx.fillRect(r.x, r.y, r.w, r.h);
         ctx.strokeRect(r.x, r.y, r.w, r.h);
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#cbd5e1';
         ctx.font = 'bold 13px Fredoka One';
         ctx.fillText(r.name, r.x + 10, r.y + 24);
-        ctx.fillStyle = '#1e2430';
+        ctx.fillStyle = '#293548';
       });
 
       const counts = {};
@@ -3380,7 +3388,7 @@
       if (!victim) {
         text.innerHTML = 'No one was ejected.<br>(Skipped / Tie)';
       } else {
-        drawBeanAstronaut(ectvCtx, 55, 70, victim.color, false, 0, false, victim.hat, 1.4);
+        drawBeanAstronaut(ectvCtx, 55, 70, victim.color, false, 0, false, victim.hat, 1.4, false);
         const wasImp = victim.isImpostor;
         text.innerHTML = `${victim.name} was ejected.<br><span style="color:${wasImp ? '#22c55e' : '#ef4444'}">${wasImp ? 'They were The Impostor!' : 'They were NOT The Impostor.'}</span>`;
       }
@@ -3416,18 +3424,18 @@
       const toX = (x) => (x / MAP_WIDTH) * w;
       const toY = (y) => (y / MAP_HEIGHT) * h;
 
-      ctx.fillStyle = '#262a34';
-      ctx.strokeStyle = '#475569';
+      ctx.fillStyle = '#2f384a';
+      ctx.strokeStyle = '#5f718f';
       ctx.lineWidth = isBig ? 3.5 : 2;
 
       ROOMS.forEach(r => {
         ctx.fillRect(toX(r.x), toY(r.y), toX(r.w), toY(r.h));
         ctx.strokeRect(toX(r.x), toY(r.y), toX(r.w), toY(r.h));
         if (isBig && r.name !== 'Hallway') {
-          ctx.fillStyle = '#94a3b8';
+          ctx.fillStyle = '#cbd5e1';
           ctx.font = 'bold 12px Fredoka One';
           ctx.fillText(r.name.toUpperCase(), toX(r.x + 10), toY(r.y + 24));
-          ctx.fillStyle = '#262a34';
+          ctx.fillStyle = '#2f384a';
         }
       });
 
@@ -3558,10 +3566,10 @@
 
     function selectRole(isImp) {
       Game.playerIsImpostor = isImp;
-      document.getElementById('tab-crew').style.background = !isImp ? '#2b3442' : '#22262f';
-      document.getElementById('tab-crew').style.borderColor = !isImp ? '#38bdf8' : '#3e4756';
-      document.getElementById('tab-imp').style.background = isImp ? '#dc2626' : '#22262f';
-      document.getElementById('tab-imp').style.borderColor = isImp ? '#f87171' : '#3e4756';
+      document.getElementById('tab-crew').style.background = !isImp ? '#2b3952' : '#262d3a';
+      document.getElementById('tab-crew').style.borderColor = !isImp ? '#38bdf8' : '#48566e';
+      document.getElementById('tab-imp').style.background = isImp ? '#dc2626' : '#262d3a';
+      document.getElementById('tab-imp').style.borderColor = isImp ? '#f87171' : '#48566e';
     }
 
     function triggerGameOver(isWin, msg) {
@@ -3629,7 +3637,7 @@
     document.getElementById('btn-restart').addEventListener('click', () => window.location.reload());
 
     /* =====================================================================
-       CANVAS RENDERING ENGINE (Authentic Dark Grey Palette)
+       CANVAS RENDERING ENGINE (Bright, Crisp, Authentic Skeld)
        ===================================================================== */
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
@@ -3650,25 +3658,39 @@
       ctx.save();
       ctx.translate(cx, cy);
 
-      // 1. Draw Skeld Rooms Dark Grey Floors
+      // Draw subtle space backdrop stars
+      ctx.fillStyle = '#0a0d14';
+      ctx.fillRect(-600, -600, MAP_WIDTH + 1200, MAP_HEIGHT + 1200);
+
+      // 1. Draw Skeld Rooms Floors with Authentic Steel Tiles
       ROOMS.forEach(r => {
         ctx.fillStyle = r.color;
         ctx.fillRect(r.x, r.y, r.w, r.h);
 
-        // Grid Lines
-        ctx.strokeStyle = 'rgba(255,255,255,0.035)';
-        ctx.lineWidth = 1;
-        for (let x = r.x; x < r.x + r.w; x += 60) {
+        // Crisp steel tile grid lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = 1.5;
+        for (let x = r.x; x < r.x + r.w; x += 70) {
           ctx.beginPath(); ctx.moveTo(x, r.y); ctx.lineTo(x, r.y + r.h); ctx.stroke();
         }
-        for (let y = r.y; y < r.y + r.h; y += 60) {
+        for (let y = r.y; y < r.y + r.h; y += 70) {
           ctx.beginPath(); ctx.moveTo(r.x, y); ctx.lineTo(r.x + r.w, y); ctx.stroke();
+        }
+
+        // Room Labels on Floor
+        if (r.name !== 'Hallway') {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+          ctx.font = '900 32px Fredoka One, cursive';
+          ctx.textAlign = 'center';
+          ctx.fillText(r.name.toUpperCase(), r.x + r.w / 2, r.y + r.h / 2 + 10);
+          ctx.restore();
         }
       });
 
-      // 2. Draw Dark Grey Walls
-      ctx.strokeStyle = '#383f4d';
-      ctx.lineWidth = 14;
+      // 2. Draw Skeld Outer Walls (Thick double-outlined hull)
+      ctx.strokeStyle = '#60708b';
+      ctx.lineWidth = 16;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       WALL_SEGMENTS.forEach(w => {
@@ -3678,8 +3700,8 @@
         ctx.stroke();
       });
 
-      ctx.strokeStyle = '#222730';
-      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#272f3d';
+      ctx.lineWidth = 7;
       WALL_SEGMENTS.forEach(w => {
         ctx.beginPath();
         ctx.moveTo(w.x1, w.y1);
@@ -3689,12 +3711,12 @@
 
       // 3. Draw Vents
       VENTS.forEach(v => {
-        ctx.fillStyle = '#222833';
-        ctx.strokeStyle = '#000';
+        ctx.fillStyle = '#3b4759';
+        ctx.strokeStyle = '#000000';
         ctx.lineWidth = 3;
         ctx.fillRect(v.x - 22, v.y - 18, 44, 36);
         ctx.strokeRect(v.x - 22, v.y - 18, 44, 36);
-        ctx.fillStyle = '#141820';
+        ctx.fillStyle = '#1e2430';
         for (let s = -12; s <= 12; s += 8) {
           ctx.fillRect(v.x - 16, v.y + s - 2, 32, 4);
         }
@@ -3703,35 +3725,41 @@
       // 4. Draw Consoles & Emergency Button
       INTERACTABLES.forEach(t => {
         if (t.id === 'emergency-button') {
-          ctx.fillStyle = '#323947';
-          ctx.strokeStyle = '#000';
+          // Cafeteria center table
+          ctx.fillStyle = '#424f63';
+          ctx.strokeStyle = '#000000';
           ctx.lineWidth = 4;
           ctx.beginPath();
           ctx.arc(t.x, t.y, 48, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+          // Glass cover
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
           ctx.beginPath();
           ctx.arc(t.x, t.y, 28, 0, Math.PI * 2);
           ctx.fill();
 
+          // Red emergency button
           ctx.fillStyle = '#ef4444';
           ctx.beginPath();
           ctx.arc(t.x, t.y, 14, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         } else {
+          // Bright yellow task terminal with pulsing highlight
           ctx.fillStyle = '#facc15';
-          ctx.strokeStyle = '#000';
+          ctx.strokeStyle = '#000000';
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.arc(t.x, t.y, 14, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
-          ctx.fillStyle = '#000';
-          ctx.font = 'bold 11px Fredoka One';
-          ctx.fillText('!', t.x - 2, t.y + 4);
+
+          ctx.fillStyle = '#000000';
+          ctx.font = 'bold 12px Fredoka One';
+          ctx.textAlign = 'center';
+          ctx.fillText('!', t.x, t.y + 4);
         }
       });
 
@@ -3741,49 +3769,53 @@
       // 6. Draw Bots
       bots.forEach(b => {
         if (b.profile.isAlive) {
-          drawBeanAstronaut(ctx, b.x, b.y, b.profile.color, b.facingLeft, b.walkTimer, false, b.profile.hat, 1);
+          drawBeanAstronaut(ctx, b.x, b.y, b.profile.color, b.facingLeft, b.walkTimer, false, b.profile.hat, 1, true, b.profile.name);
         }
       });
 
       // 7. Draw Player
       if (!Game.inVent) {
-        drawBeanAstronaut(ctx, player.x, player.y, CREW_PROFILES[0].color, player.facingLeft, player.walkTimer, Game.isPlayerGhost, CREW_PROFILES[0].hat, 1);
+        drawBeanAstronaut(ctx, player.x, player.y, CREW_PROFILES[0].color, player.facingLeft, player.walkTimer, Game.isPlayerGhost, CREW_PROFILES[0].hat, 1, true, CREW_PROFILES[0].name);
       }
 
       ctx.restore();
 
-      // 8. Dynamic Vision Polygon & Line-of-sight in Dark Grey
-      const visionRadius = Game.lightsOut ? CONFIG.lightsSabotageVision : (Game.playerIsImpostor ? CONFIG.impVisionRadius : CONFIG.crewVisionRadius);
-      const poly = calculateVisionPolygon(player.x, player.y, visionRadius);
+      // 8. Vision Overlay - Only darkens slightly outside field of view, keeping play fully visible!
+      if (!Game.isPlayerGhost) {
+        const visionRadius = Game.lightsOut ? CONFIG.lightsSabotageVision : (Game.playerIsImpostor ? CONFIG.impVisionRadius : CONFIG.crewVisionRadius);
+        const poly = calculateVisionPolygon(player.x, player.y, visionRadius);
 
-      if (poly) {
-        ctx.save();
-        // True Dark Grey Among Us Vignette Overlay
-        ctx.fillStyle = 'rgba(16, 18, 23, 0.96)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (poly) {
+          ctx.save();
+          // Soft transparent shade outside vision polygon (0.55 opacity so it is NEVER pitch dark)
+          ctx.fillStyle = Game.lightsOut ? 'rgba(10, 14, 20, 0.88)' : 'rgba(14, 18, 26, 0.52)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.translate(canvas.width / 2, canvas.height / 2);
+          // Punch clear hole around player
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.translate(canvas.width / 2, canvas.height / 2);
 
-        ctx.beginPath();
-        poly.forEach((pt, idx) => {
-          const vx = pt.x - player.x;
-          const vy = pt.y - player.y;
-          if (idx === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
-        });
-        ctx.closePath();
-        ctx.fill();
+          ctx.beginPath();
+          poly.forEach((pt, idx) => {
+            const vx = pt.x - player.x;
+            const vy = pt.y - player.y;
+            if (idx === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
+          });
+          ctx.closePath();
+          ctx.fill();
 
-        const grad = ctx.createRadialGradient(0, 0, visionRadius * 0.45, 0, 0, visionRadius);
-        grad.addColorStop(0, 'rgba(0,0,0,1)');
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, visionRadius, 0, Math.PI * 2);
-        ctx.fill();
+          // Soft radial glow gradient around edges of the vision
+          const grad = ctx.createRadialGradient(0, 0, visionRadius * 0.7, 0, 0, visionRadius);
+          grad.addColorStop(0, 'rgba(0,0,0,1)');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, visionRadius, 0, Math.PI * 2);
+          ctx.fill();
 
-        ctx.restore();
+          ctx.restore();
+        }
       }
     }
 
