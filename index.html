@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Space Impostor 3D - Among Us Style</title>
+  <title>Space Impostor 3D - The Skeld Edition</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap');
+
     * {
       box-sizing: border-box;
       user-select: none;
@@ -16,8 +18,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #05070f;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #030509;
+      font-family: 'Fredoka One', 'Nunito', cursive, sans-serif;
       color: #fff;
     }
     #canvas-container {
@@ -29,6 +31,35 @@
       left: 0;
       z-index: 1;
     }
+
+    /* Ambient Film & Vignette */
+    #vignette {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
+    }
+    #sabotage-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+      background: rgba(255, 0, 0, 0.18);
+      display: none;
+      animation: flashRed 1s infinite alternate;
+    }
+    @keyframes flashRed {
+      0% { opacity: 0.1; }
+      100% { opacity: 0.55; }
+    }
+
     /* HUD */
     #hud {
       position: absolute;
@@ -41,7 +72,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px;
+      padding: 18px;
     }
     .hud-top {
       display: flex;
@@ -50,93 +81,108 @@
       width: 100%;
     }
     .task-bar-container {
-      background: rgba(10, 16, 28, 0.85);
-      border: 3px solid #334460;
-      border-radius: 12px;
+      background: rgba(12, 19, 31, 0.92);
+      border: 4px solid #3b4e6d;
+      border-radius: 14px;
       padding: 10px 16px;
-      width: 320px;
-      max-width: 50vw;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      width: 380px;
+      max-width: 55vw;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
     }
     .task-bar-label {
       font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #79a8d9;
+      letter-spacing: 1.2px;
+      color: #92bce3;
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
     }
     .task-bar-bg {
-      background: #141c2c;
-      height: 18px;
-      border-radius: 9px;
+      background: #111a28;
+      height: 22px;
+      border-radius: 11px;
       overflow: hidden;
-      border: 2px solid #23344d;
+      border: 2px solid #28374d;
+      position: relative;
     }
     .task-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #1ad85d, #42ff84);
-      transition: width 0.4s ease;
-      box-shadow: 0 0 10px #42ff84;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1ed760,
+        #1ed760 12px,
+        #2ae86f 12px,
+        #2ae86f 24px
+      );
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 16px #2ae86f;
     }
     .task-list {
       margin-top: 10px;
-      font-size: 12px;
+      font-size: 13px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
       line-height: 1.5;
     }
     .task-item {
-      color: #dfecf7;
+      color: #e2edff;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .task-item.done {
-      color: #557088;
+      color: #627896;
       text-decoration: line-through;
     }
     .task-item.done::before {
       content: '✔';
-      color: #42ff84;
+      color: #2ae86f;
       font-weight: bold;
     }
     .task-item:not(.done)::before {
       content: '●';
-      color: #ffdf40;
+      color: #facc15;
     }
+
     .room-badge {
-      background: rgba(10, 16, 28, 0.85);
-      border: 2px solid #334460;
-      border-radius: 20px;
-      padding: 8px 18px;
-      font-size: 16px;
-      font-weight: 800;
+      background: rgba(12, 19, 31, 0.92);
+      border: 3px solid #3b4e6d;
+      border-radius: 24px;
+      padding: 8px 22px;
+      font-size: 18px;
       letter-spacing: 1.5px;
-      color: #00f0ff;
-      text-shadow: 0 0 8px rgba(0,240,255,0.4);
+      color: #38bdf8;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
       text-transform: uppercase;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.5);
     }
+
     .hud-controls-top {
       display: flex;
       gap: 10px;
       pointer-events: auto;
     }
     .hud-btn {
-      background: rgba(20, 32, 54, 0.85);
-      border: 2px solid #4a668f;
+      background: #1e2c44;
+      border: 3px solid #4a638b;
       color: #fff;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 800;
       cursor: pointer;
-      font-size: 13px;
-      transition: all 0.2s;
+      font-size: 14px;
+      transition: all 0.15s ease-out;
+      font-family: inherit;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
     }
     .hud-btn:hover {
-      background: #2f4973;
-      border-color: #00f0ff;
+      background: #2b3e5f;
+      border-color: #38bdf8;
       transform: translateY(-2px);
+    }
+    .hud-btn:active {
+      transform: translateY(1px);
     }
 
     /* Reticle */
@@ -145,116 +191,185 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(0, 0, 0, 0.8);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 8px #fff;
       pointer-events: none;
+      z-index: 8;
     }
 
-    /* Prompt Action */
-    #action-prompt {
-      position: absolute;
-      bottom: 25%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.85);
-      border: 2px solid #00f0ff;
-      padding: 10px 24px;
-      border-radius: 30px;
-      font-size: 16px;
-      font-weight: bold;
-      color: #fff;
-      display: none;
-      box-shadow: 0 0 15px rgba(0,240,255,0.4);
-      pointer-events: auto;
-      cursor: pointer;
-      animation: pulse 1.2s infinite alternate;
-    }
-    @keyframes pulse {
-      0% { transform: translateX(-50%) scale(1); }
-      100% { transform: translateX(-50%) scale(1.06); }
-    }
-
-    /* Report & Emergency Floating Buttons */
+    /* Action Buttons (USE, REPORT, KILL, VENT, SABOTAGE) */
     .action-buttons-wrap {
       position: absolute;
       bottom: 24px;
       right: 24px;
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      align-items: flex-end;
+      gap: 14px;
       pointer-events: auto;
     }
     .big-circle-btn {
-      width: 80px;
-      height: 80px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
-      border: 4px solid #fff;
-      color: #fff;
-      font-weight: 900;
-      font-size: 13px;
+      border: 5px solid #ffffff;
+      color: #ffffff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
-      transition: all 0.2s;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+      transition: all 0.15s ease;
       text-transform: uppercase;
+      line-height: 1.1;
+      position: relative;
     }
-    .big-circle-btn:active {
+    .big-circle-btn span.subtext {
+      font-size: 10px;
+      opacity: 0.85;
+      font-family: 'Nunito', sans-serif;
+    }
+    .big-circle-btn:active:not(:disabled) {
       transform: scale(0.92);
     }
+    .big-circle-btn:disabled {
+      filter: grayscale(80%) brightness(0.6);
+      cursor: not-allowed;
+      border-color: #718096;
+    }
+
     #btn-report {
-      background: radial-gradient(circle, #e62323, #8a0c0c);
+      background: radial-gradient(circle, #ff2a2a, #990505);
+      border-color: #fff;
       display: none;
-      animation: alertPulse 0.8s infinite alternate;
+      animation: alertPulse 0.7s infinite alternate;
     }
     #btn-use {
-      background: radial-gradient(circle, #0ea5e9, #0369a1);
+      background: radial-gradient(circle, #0284c7, #034875);
       display: none;
     }
-    @keyframes alertPulse {
-      0% { box-shadow: 0 0 10px #ff2222; }
-      100% { box-shadow: 0 0 25px #ff2222; }
+    #btn-kill {
+      background: radial-gradient(circle, #e11d48, #881337);
+      display: none;
+    }
+    #btn-vent {
+      background: radial-gradient(circle, #64748b, #334155);
+      display: none;
+    }
+    #btn-sabotage {
+      background: radial-gradient(circle, #d97706, #78350f);
+      display: none;
     }
 
-    /* Mini-map */
+    @keyframes alertPulse {
+      0% { box-shadow: 0 0 10px #ff2222; transform: scale(1); }
+      100% { box-shadow: 0 0 35px #ff2222; transform: scale(1.05); }
+    }
+
+    /* Cooldown ring / text inside circle buttons */
+    .cooldown-text {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    /* Prompt Action */
+    #action-prompt {
+      position: absolute;
+      bottom: 24%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(8, 14, 25, 0.92);
+      border: 3px solid #38bdf8;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: #fff;
+      display: none;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+      pointer-events: auto;
+      cursor: pointer;
+      animation: promptBob 1.2s infinite ease-in-out alternate;
+    }
+    @keyframes promptBob {
+      0% { transform: translateX(-50%) translateY(0); }
+      100% { transform: translateX(-50%) translateY(-6px); }
+    }
+
+    /* Minimap & Map Overlay */
     #minimap {
       position: absolute;
-      bottom: 20px;
-      left: 20px;
-      width: 150px;
-      height: 120px;
-      background: rgba(10, 16, 28, 0.8);
-      border: 2px solid #334460;
-      border-radius: 10px;
-      pointer-events: none;
+      bottom: 24px;
+      left: 24px;
+      width: 180px;
+      height: 140px;
+      background: rgba(10, 16, 28, 0.88);
+      border: 3px solid #334a6e;
+      border-radius: 16px;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      transition: transform 0.15s;
+    }
+    #minimap:hover {
+      transform: scale(1.04);
+      border-color: #38bdf8;
+    }
+    #btn-map-toggle {
+      position: absolute;
+      bottom: 172px;
+      left: 24px;
+      pointer-events: auto;
     }
 
-    /* Modal Popups (Meetings, Tasks, Screens) */
+    /* Fullscreen Big Map */
+    #big-map-modal {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(3, 7, 18, 0.9);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    #big-map-canvas {
+      background: #090e18;
+      border: 4px solid #3b5072;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.25);
+    }
+
+    /* Modals */
     .modal-overlay {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(3, 7, 18, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 15, 0.9);
+      backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
       justify-content: center;
       align-items: center;
     }
     .modal-card {
-      background: #111a2e;
-      border: 3px solid #283e66;
-      border-radius: 16px;
+      background: #111a2d;
+      border: 4px solid #2a3c5a;
+      border-radius: 20px;
       width: 90%;
-      max-width: 760px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+      max-width: 820px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.9);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -265,33 +380,38 @@
       to { transform: scale(1); opacity: 1; }
     }
     .modal-header {
-      background: #17243d;
-      padding: 14px 20px;
+      background: #17243c;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid #283e66;
+      border-bottom: 3px solid #2a3c5a;
     }
     .modal-header h2 {
-      font-size: 20px;
-      letter-spacing: 1px;
-      color: #00f0ff;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     .close-btn {
       background: none;
       border: none;
-      color: #88a0c0;
-      font-size: 24px;
+      color: #94a3b8;
+      font-size: 32px;
       font-weight: bold;
       cursor: pointer;
       line-height: 1;
+      font-family: inherit;
+      transition: color 0.15s;
     }
-    .close-btn:hover { color: #fff; }
+    .close-btn:hover { color: #ff5555; }
 
     /* Emergency Meeting UI */
     #meeting-modal .modal-card {
-      height: 80vh;
-      max-height: 620px;
+      height: 84vh;
+      max-height: 680px;
     }
     .meeting-body {
       display: flex;
@@ -299,60 +419,81 @@
       overflow: hidden;
     }
     .crew-panel {
-      flex: 1.2;
-      padding: 16px;
-      border-right: 2px solid #283e66;
+      flex: 1.3;
+      padding: 18px;
+      border-right: 3px solid #2a3c5a;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       overflow-y: auto;
     }
     .crew-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #18253e;
-      border: 2px solid #24385a;
-      border-radius: 10px;
-      padding: 8px 12px;
-      transition: all 0.2s;
+      background: #19263f;
+      border: 3px solid #2b4066;
+      border-radius: 14px;
+      padding: 10px 14px;
+      transition: all 0.15s;
+      position: relative;
     }
     .crew-row:hover:not(.dead) {
-      border-color: #00f0ff;
-      background: #1f3154;
+      border-color: #38bdf8;
+      background: #223455;
     }
     .crew-row.dead {
-      opacity: 0.4;
-      filter: grayscale(80%);
+      opacity: 0.45;
+      filter: grayscale(85%);
+      background: #131a26;
+      border-color: #202b3a;
     }
     .crew-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .crew-avatar {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 2px solid #fff;
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
     .crew-name {
-      font-weight: 700;
-      font-size: 15px;
+      font-size: 17px;
+      letter-spacing: 0.8px;
+    }
+    .crew-row-votes {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-right: 8px;
+    }
+    .vote-token {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid #fff;
     }
     .vote-btn {
-      background: #dc2626;
-      border: 2px solid #ef4444;
+      background: #ef4444;
+      border: 2px solid #f87171;
       color: #fff;
-      font-weight: bold;
-      border-radius: 8px;
-      padding: 6px 14px;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 8px 16px;
       cursor: pointer;
-      transition: transform 0.1s;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
     }
     .vote-btn:hover {
-      transform: scale(1.05);
-      background: #ef4444;
+      transform: scale(1.06);
+      background: #dc2626;
     }
     .vote-btn:disabled {
       background: #475569;
@@ -360,315 +501,547 @@
       cursor: not-allowed;
       transform: none;
     }
+
     .chat-panel {
-      flex: 1.2;
+      flex: 1.1;
       display: flex;
       flex-direction: column;
-      background: #0d1525;
+      background: #0b121e;
     }
     .chat-messages {
       flex: 1;
-      padding: 14px;
+      padding: 16px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
+      gap: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
     }
     .chat-bubble {
-      background: #1a2740;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border-left: 4px solid #00f0ff;
+      background: #17243c;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 5px solid #38bdf8;
       word-break: break-word;
+      animation: popIn 0.2s ease-out;
     }
     .chat-bubble .sender {
-      font-weight: 800;
-      font-size: 12px;
+      font-weight: 900;
+      font-size: 13px;
       margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .chat-input-row {
       display: flex;
-      padding: 10px;
-      gap: 8px;
-      border-top: 2px solid #283e66;
-      background: #111a2e;
+      padding: 12px;
+      gap: 10px;
+      border-top: 3px solid #2a3c5a;
+      background: #111a2d;
     }
     .chat-input-row input {
       flex: 1;
-      background: #090e1a;
-      border: 1px solid #2a3c5a;
-      border-radius: 6px;
-      padding: 8px 12px;
+      background: #0a101b;
+      border: 2px solid #2e4368;
+      border-radius: 10px;
+      padding: 10px 14px;
       color: #fff;
       outline: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
     }
     .chat-input-row input:focus {
-      border-color: #00f0ff;
+      border-color: #38bdf8;
     }
+    .quick-chat-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #0e1726;
+      border-top: 1px solid #1c2b42;
+      overflow-x: auto;
+    }
+    .quick-chat-chip {
+      background: #1b2940;
+      border: 1px solid #3b5072;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.1s;
+    }
+    .quick-chat-chip:hover {
+      background: #2b3e5f;
+    }
+
     .meeting-footer {
-      padding: 10px 16px;
-      background: #131d33;
-      border-top: 2px solid #283e66;
+      padding: 12px 20px;
+      background: #141f33;
+      border-top: 3px solid #2a3c5a;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    /* Tasks Modals */
-    .task-content {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-    /* Electrical Wire Task */
-    .wires-board {
-      width: 320px;
-      height: 220px;
-      background: #1e293b;
-      border: 4px solid #334155;
-      border-radius: 12px;
-      position: relative;
-      display: flex;
-      justify-content: space-between;
-      padding: 20px 15px;
-    }
-    .wire-column {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .wire-pin {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 3px solid #fff;
-      cursor: pointer;
-      transition: transform 0.1s;
-    }
-    .wire-pin:hover { transform: scale(1.15); }
-    .wire-pin.active { outline: 3px solid #fff; }
-    #wire-svg {
+    /* Kill Cutscene Overlay */
+    #kill-cutscene {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      background: #000;
+      z-index: 180;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-    /* MedBay Scan Task */
-    .scan-circle {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      border: 6px dashed #00f0ff;
+    .kill-anim-box {
+      position: relative;
+      width: 400px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .kill-stabsfx {
+      position: absolute;
+      font-size: 80px;
+      color: #ff0044;
+      font-weight: 900;
+      transform: rotate(-15deg) scale(0);
+      animation: stabZoom 0.4s 0.3s forwards cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes stabZoom {
+      to { transform: rotate(-15deg) scale(1.4); }
+    }
+
+    /* Start / Role Reveal Screen */
+    #role-reveal-modal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .role-title {
+      font-size: 58px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+      animation: rolePulse 1s infinite alternate;
+    }
+    .role-crewmate {
+      color: #00f0ff;
+      text-shadow: 0 0 35px #00f0ff;
+    }
+    .role-impostor {
+      color: #ff1a1a;
+      text-shadow: 0 0 35px #ff1a1a;
+    }
+    .role-desc {
+      font-size: 20px;
+      font-family: 'Nunito', sans-serif;
+      max-width: 520px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    @keyframes rolePulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* Task: Shields Prime */
+    .shields-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      gap: 16px;
+      margin: 15px auto;
+    }
+    .shield-hex {
+      width: 80px;
+      height: 80px;
+      background: #ef4444;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      color: #00f0ff;
-      animation: spinScan 6s linear infinite;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
-    @keyframes spinScan { 100% { transform: rotate(360deg); } }
+    .shield-hex.prime {
+      background: #22c55e;
+      box-shadow: 0 0 16px #22c55e;
+    }
+    .shield-hex:active { transform: scale(0.92); }
 
-    /* Progress standard */
-    .meter-bar {
-      width: 100%;
-      height: 24px;
-      background: #0f172a;
+    /* Task: Asteroids */
+    #asteroid-canvas {
+      background: #040812;
+      border: 3px solid #334d70;
       border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid #334155;
-    }
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
-      transition: width 0.2s;
+      cursor: crosshair;
     }
 
-    /* Start / Win / Lose Screens */
+    /* Task: Swipe Card */
+    .card-reader {
+      width: 320px;
+      height: 220px;
+      background: #1e293b;
+      border: 4px solid #334155;
+      border-radius: 14px;
+      position: relative;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-slot {
+      width: 100%;
+      height: 16px;
+      background: #090d16;
+      border-radius: 8px;
+      border: 2px solid #475569;
+    }
+    .crew-card {
+      width: 140px;
+      height: 90px;
+      background: linear-gradient(135deg, #38bdf8, #0369a1);
+      border-radius: 10px;
+      border: 2px solid #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px;
+      cursor: grab;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      user-select: none;
+    }
+
+    /* Generic Standard Popups */
     .screen-card {
       text-align: center;
-      padding: 36px 28px;
-      max-width: 500px;
+      padding: 40px 32px;
+      max-width: 520px;
     }
     .screen-title {
-      font-size: 34px;
-      font-weight: 900;
-      margin-bottom: 12px;
-      letter-spacing: 2px;
+      font-size: 38px;
+      letter-spacing: 2.5px;
+      margin-bottom: 14px;
       text-transform: uppercase;
     }
-    .victory-title { color: #42ff84; text-shadow: 0 0 15px rgba(66,255,132,0.5); }
-    .defeat-title { color: #ef4444; text-shadow: 0 0 15px rgba(239,68,68,0.5); }
+    .victory-title { color: #22c55e; text-shadow: 0 0 25px rgba(34,197,94,0.6); }
+    .defeat-title { color: #ef4444; text-shadow: 0 0 25px rgba(239,68,68,0.6); }
     .screen-desc {
-      font-size: 15px;
+      font-size: 16px;
+      font-family: 'Nunito', sans-serif;
       color: #94a3b8;
       line-height: 1.6;
       margin-bottom: 24px;
     }
     .btn-main {
-      background: linear-gradient(135deg, #0ea5e9, #0284c7);
-      border: none;
-      padding: 14px 34px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: 3px solid #38bdf8;
+      padding: 14px 38px;
       color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      border-radius: 30px;
+      font-size: 18px;
+      border-radius: 40px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(14,165,233,0.4);
+      font-family: inherit;
+      box-shadow: 0 8px 24px rgba(2,132,199,0.4);
       transition: all 0.2s;
     }
     .btn-main:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 8px 25px rgba(14,165,233,0.6);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(56,189,248,0.6);
     }
 
     /* Mobile Joystick */
     #mobile-controls {
       position: absolute;
-      bottom: 20px;
-      left: 20px;
-      width: 130px;
-      height: 130px;
+      bottom: 24px;
+      left: 24px;
+      width: 140px;
+      height: 140px;
       background: rgba(255, 255, 255, 0.08);
-      border: 2px dashed rgba(255,255,255,0.25);
+      border: 3px dashed rgba(255,255,255,0.25);
       border-radius: 50%;
-      z-index: 20;
+      z-index: 25;
       display: none;
       touch-action: none;
     }
     #joystick-nub {
-      width: 50px;
-      height: 50px;
-      background: rgba(0, 240, 255, 0.6);
-      border: 2px solid #fff;
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle, #38bdf8, #0284c7);
+      border: 3px solid #fff;
       border-radius: 50%;
       position: absolute;
-      top: 40px;
-      left: 40px;
+      top: 43px;
+      left: 43px;
       pointer-events: none;
     }
 
-    /* Ejection cutscene overlay */
-    #ejection-banner {
+    /* Ejection Cutscene Overlay */
+    #ejection-cutscene {
       position: absolute;
-      top: 40%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 26px;
-      font-weight: 900;
-      text-align: center;
-      background: rgba(0,0,0,0.85);
-      border: 3px solid #ff4444;
-      padding: 18px 32px;
-      border-radius: 12px;
-      z-index: 150;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #020409;
+      z-index: 160;
       display: none;
-      animation: popIn 0.3s;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .star-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .eject-character {
+      width: 90px;
+      height: 120px;
+      position: absolute;
+      left: -120px;
+      animation: floatAcross 6s linear forwards;
+    }
+    @keyframes floatAcross {
+      0% { left: -120px; top: 45%; transform: rotate(0deg); }
+      50% { top: 52%; transform: rotate(360deg); }
+      100% { left: 110%; top: 40%; transform: rotate(720deg); }
+    }
+    #ejection-banner-text {
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: #fff;
+      z-index: 10;
+      text-align: center;
+      max-width: 80%;
+      line-height: 1.4;
+      opacity: 0;
+      animation: fadeInText 1s 1.2s forwards;
+    }
+    @keyframes fadeInText { to { opacity: 1; } }
+
+    /* Custom Role Selector for Replayability */
+    .role-select-box {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .role-tab {
+      background: #18263f;
+      border: 2px solid #334d75;
+      padding: 8px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #94a3b8;
+      transition: all 0.2s;
+    }
+    .role-tab.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+      transform: scale(1.05);
     }
 
     @media (max-width: 768px) {
-      .task-bar-container { width: 200px; padding: 6px 10px; }
+      .task-bar-container { width: 220px; padding: 6px 10px; }
       .task-list { display: none; }
-      .room-badge { font-size: 12px; padding: 6px 12px; }
+      .room-badge { font-size: 13px; padding: 6px 14px; }
       .meeting-body { flex-direction: column; }
-      .crew-panel { border-right: none; border-bottom: 2px solid #283e66; max-height: 40%; }
-      #meeting-modal .modal-card { height: 92vh; }
+      .crew-panel { border-right: none; border-bottom: 3px solid #2a3c5a; max-height: 38%; }
+      #meeting-modal .modal-card { height: 95vh; }
       #mobile-controls { display: block; }
+      .big-circle-btn { width: 72px; height: 72px; font-size: 12px; }
     }
   </style>
 </head>
 <body>
   <div id="canvas-container"></div>
+  <div id="vignette"></div>
+  <div id="sabotage-overlay"></div>
 
-  <!-- HUD -->
+  <!-- HUD Overlay -->
   <div id="hud">
     <div class="hud-top">
       <div class="task-bar-container">
         <div class="task-bar-label">
           <span>TOTAL TASKS COMPLETED</span>
-          <span id="task-count-text">0 / 3</span>
+          <span id="task-count-text">0 / 5</span>
         </div>
         <div class="task-bar-bg">
           <div id="task-progress" class="task-bar-fill"></div>
         </div>
-        <div class="task-list">
-          <div id="task-todo-wires" class="task-item">Electrical: Fix Wiring</div>
-          <div id="task-todo-scan" class="task-item">MedBay: Submit Scan</div>
-          <div id="task-todo-download" class="task-item">Cafeteria: Download Data</div>
+        <div class="task-list" id="task-items-list">
+          <div id="task-item-wires" class="task-item">Electrical: Fix Wiring (0/4)</div>
+          <div id="task-item-scan" class="task-item">MedBay: Submit Biometric Scan</div>
+          <div id="task-item-card" class="task-item">Admin: Swipe ID Card</div>
+          <div id="task-item-download" class="task-item">Cafeteria: Download Ship Logs</div>
+          <div id="task-item-shields" class="task-item">Shields: Prime Protective Shields</div>
         </div>
       </div>
+
       <div id="current-room-text" class="room-badge">Cafeteria</div>
+
       <div class="hud-controls-top">
         <button id="btn-sound" class="hud-btn">SFX: ON</button>
-        <button id="btn-how" class="hud-btn">Help</button>
+        <button id="btn-map-top" class="hud-btn">🗺️ MAP [M]</button>
       </div>
     </div>
 
-    <!-- On-screen Action Prompts -->
+    <!-- Center Interaction Prompts -->
     <div id="action-prompt">PRESS [E] TO INTERACT</div>
 
+    <!-- Action Buttons Cluster (Right Bottom) -->
     <div class="action-buttons-wrap">
-      <button id="btn-report" class="big-circle-btn">DEAD BODY<br>REPORT</button>
-      <button id="btn-use" class="big-circle-btn">USE</button>
+      <button id="btn-sabotage" class="big-circle-btn">
+        SABOTAGE
+        <span class="subtext">O2 / LIGHTS</span>
+      </button>
+      <button id="btn-vent" class="big-circle-btn">
+        VENT
+        <span class="subtext">[SPACE]</span>
+      </button>
+      <button id="btn-kill" class="big-circle-btn">
+        KILL
+        <span id="kill-cd-text" class="cooldown-text"></span>
+      </button>
+      <button id="btn-report" class="big-circle-btn">
+        DEAD BODY<br>REPORT
+      </button>
+      <button id="btn-use" class="big-circle-btn">
+        USE
+        <span class="subtext">[E]</span>
+      </button>
     </div>
 
-    <canvas id="minimap" width="150" height="120"></canvas>
+    <!-- 2D Mini-Radar -->
+    <canvas id="minimap" width="180" height="140" title="Click to enlarge map"></canvas>
   </div>
 
   <div id="crosshair"></div>
 
-  <!-- Mobile Onscreen Joystick -->
+  <!-- Mobile Touch Controller -->
   <div id="mobile-controls">
     <div id="joystick-nub"></div>
   </div>
 
-  <!-- Ejection Banner -->
-  <div id="ejection-banner"></div>
+  <!-- Big Interactive Map Modal -->
+  <div id="big-map-modal">
+    <div style="margin-bottom: 12px; display:flex; gap:20px; align-items:center;">
+      <h2 style="color:#38bdf8; font-size:24px;">SKELD SHIP SURVEILLANCE MAP</h2>
+      <button class="hud-btn" onclick="closeBigMap()">CLOSE MAP [M]</button>
+    </div>
+    <canvas id="big-map-canvas" width="680" height="480"></canvas>
+  </div>
 
-  <!-- START MODAL -->
+  <!-- INTRO / ROLE SELECTION MODAL -->
   <div id="start-modal" class="modal-overlay" style="display: flex;">
     <div class="modal-card screen-card">
-      <h1 class="screen-title" style="color:#00f0ff;">SPACE IMPOSTOR 3D</h1>
+      <h1 class="screen-title" style="color:#38bdf8;">SPACE IMPOSTOR 3D</h1>
       <p class="screen-desc">
-        You are a <b>Crewmate</b> aboard the spaceship.<br>
-        Complete all <b>3 tasks</b> or identify and eject the secret <b>Impostor</b> before they eliminate the crew!
+        Welcome aboard <b>The Skeld</b>! Authentic Among Us mechanics: real crew tasks, emergency meetings, AI bot discussions, vents, and Impostor sabotage.
       </p>
-      <div style="background:#18253e; padding:12px; border-radius:8px; margin-bottom:20px; font-size:13px; text-align:left;">
-        🕹️ <b>WASD / Touch Joystick:</b> Move<br>
-        🖱️ <b>Mouse / Swipe:</b> Look around (Click canvas to lock mouse)<br>
-        ⚡ <b>[E] or USE button:</b> Do tasks & hit the Cafeteria Meeting button<br>
-        🚨 <b>REPORT:</b> Call emergency when dead body is nearby
+
+      <div class="role-select-box">
+        <div id="tab-crew" class="role-tab active" onclick="selectRole(false)">Play as CREWMATE</div>
+        <div id="tab-imp" class="role-tab" onclick="selectRole(true)">Play as IMPOSTOR</div>
       </div>
-      <button id="btn-start-game" class="btn-main">START MISSION</button>
+
+      <div style="background:#16233b; padding:14px; border-radius:12px; margin-bottom:24px; font-size:13.5px; text-align:left; font-family:'Nunito', sans-serif;">
+        🎮 <b>WASD / Touch Joystick:</b> Walk around<br>
+        🖱️ <b>Mouse / Swipe:</b> Look (Click canvas for mouse lock)<br>
+        ⚡ <b>[E] / USE button:</b> Fix tasks or press Emergency Button<br>
+        💀 <b>[Q] / KILL button:</b> (Impostor) Eliminate nearby crew<br>
+        🌀 <b>[SPACE] / VENT:</b> (Impostor) Sneak between room vents<br>
+        🚨 <b>REPORT button:</b> Trigger emergency meeting upon spotting dead body
+      </div>
+
+      <button id="btn-start-game" class="btn-main">START GAME</button>
     </div>
   </div>
 
-  <!-- EMERGENCY MEETING MODAL -->
+  <!-- ROLE REVEAL INTRO CINEMATIC -->
+  <div id="role-reveal-modal">
+    <div id="role-reveal-title" class="role-title role-crewmate">CREWMATE</div>
+    <div id="role-reveal-desc" class="role-desc">There is 1 Impostor among us. Complete tasks or eject the impostor!</div>
+  </div>
+
+  <!-- KILL CUTSCENE MODAL -->
+  <div id="kill-cutscene">
+    <div class="kill-anim-box">
+      <div id="kill-victim-icon" style="font-size:70px;">👨‍🚀</div>
+      <div id="kill-stab-text" class="kill-stabsfx">SLASH!</div>
+      <div id="kill-killer-icon" style="font-size:70px;">🔪</div>
+    </div>
+  </div>
+
+  <!-- EJECTION CUTSCENE MODAL -->
+  <div id="ejection-cutscene">
+    <div class="star-bg" id="star-field"></div>
+    <div id="ejection-banner-text">Red was ejected.<br>They were The Impostor.</div>
+    <div class="eject-character" id="ejected-svg">
+      <svg viewBox="0 0 100 130" width="90" height="120">
+        <ellipse cx="50" cy="65" rx="30" ry="42" fill="#ef4444" stroke="#000" stroke-width="6"/>
+        <rect x="18" y="45" width="16" height="42" rx="8" fill="#ef4444" stroke="#000" stroke-width="6"/>
+        <ellipse cx="64" cy="54" rx="20" ry="14" fill="#9ae6b4" stroke="#000" stroke-width="5"/>
+        <ellipse cx="38" cy="105" rx="10" ry="14" fill="#ef4444" stroke="#000" stroke-width="5"/>
+        <ellipse cx="62" cy="105" rx="10" ry="14" fill="#ef4444" stroke="#000" stroke-width="5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- EMERGENCY MEETING & DISCUSSION MODAL -->
   <div id="meeting-modal" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="meeting-title">🚨 EMERGENCY MEETING</h2>
-        <span id="meeting-timer" style="color:#f59e0b; font-weight:800; font-size:15px;">Voting ends: 25s</span>
+        <span id="meeting-timer" style="color:#fbbf24; font-weight:900; font-size:16px;">Voting ends: 30s</span>
       </div>
       <div class="meeting-body">
-        <div class="crew-panel" id="crew-vote-list">
-          <!-- Populated in JS -->
-        </div>
+        <div class="crew-panel" id="crew-vote-list"></div>
         <div class="chat-panel">
           <div class="chat-messages" id="chat-box"></div>
+          <div class="quick-chat-bar">
+            <span class="quick-chat-chip" onclick="quickChat('Where was the body?')">"Where?"</span>
+            <span class="quick-chat-chip" onclick="quickChat('Who did it?')">"Who?"</span>
+            <span class="quick-chat-chip" onclick="quickChat('I was doing tasks!')">"Doing tasks"</span>
+            <span class="quick-chat-chip" onclick="quickChat('I saw Red vent!')">"Red is sus!"</span>
+            <span class="quick-chat-chip" onclick="quickChat('Let us skip this vote.')">"Skip vote"</span>
+          </div>
           <div class="chat-input-row">
-            <input type="text" id="chat-input" placeholder="Type clue or ask 'who' / 'where'..." maxlength="60" />
+            <input type="text" id="chat-input" placeholder="Type message, accuse someone..." maxlength="70" />
             <button id="btn-send-chat" class="hud-btn" style="background:#0284c7;">SEND</button>
           </div>
         </div>
       </div>
       <div class="meeting-footer">
-        <span style="font-size:13px; color:#8ba2c4;">Cast your vote or Skip to survive.</span>
+        <span style="font-size:13.5px; color:#94a3b8; font-family:'Nunito', sans-serif;">Cast vote or Skip. Highest vote gets ejected into space.</span>
         <button id="btn-skip-vote" class="hud-btn" style="background:#475569;">SKIP VOTE</button>
       </div>
     </div>
@@ -676,17 +1049,17 @@
 
   <!-- TASK 1: WIRING MODAL -->
   <div id="task-wires-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 420px;">
+    <div class="modal-card" style="max-width: 440px;">
       <div class="modal-header">
         <h2>⚡ ELECTRICAL: FIX WIRES</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
-      <div class="task-content">
-        <p style="font-size:13px; color:#94a3b8;">Click a wire on the left, then click its matching color on the right.</p>
-        <div class="wires-board" id="wire-board">
-          <svg id="wire-svg"></svg>
-          <div class="wire-column" id="wires-left"></div>
-          <div class="wire-column" id="wires-right"></div>
+      <div style="padding: 24px; display:flex; flex-direction:column; align-items:center;">
+        <p style="font-size:13px; color:#94a3b8; margin-bottom:16px; font-family:'Nunito';">Connect matching colored wire terminals from left to right.</p>
+        <div style="width:340px; height:240px; background:#1b2538; border:4px solid #334460; border-radius:14px; position:relative; display:flex; justify-content:space-between; padding:25px 20px;" id="wire-board">
+          <svg id="wire-svg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></svg>
+          <div style="display:flex; flex-direction:column; justify-content:space-between;" id="wires-left"></div>
+          <div style="display:flex; flex-direction:column; justify-content:space-between;" id="wires-right"></div>
         </div>
       </div>
     </div>
@@ -694,48 +1067,104 @@
 
   <!-- TASK 2: MEDBAY SCAN MODAL -->
   <div id="task-scan-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 400px;">
+    <div class="modal-card" style="max-width: 420px;">
       <div class="modal-header">
         <h2>🔬 MEDBAY: BIOMETRIC SCAN</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
-      <div class="task-content">
-        <div class="scan-circle" id="scan-spinner">SCANNING</div>
-        <div style="width:100%; text-align:center;">
-          <div class="meter-bar">
-            <div id="scan-progress-bar" class="meter-fill"></div>
-          </div>
-          <p id="scan-status-text" style="font-size:13px; margin-top:8px; color:#94a3b8;">Stand still on the scanner pad...</p>
+      <div style="padding: 24px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px;">
+        <div style="width:130px; height:130px; border-radius:50%; border:5px dashed #38bdf8; display:flex; align-items:center; justify-content:center; color:#38bdf8; font-size:16px; font-weight:bold; animation: spinScan 6s linear infinite;" id="scan-spinner">
+          VERIFYING
         </div>
-        <button id="btn-run-scan" class="btn-main" style="padding:10px 24px; font-size:14px;">BEGIN SCAN</button>
+        <div style="width:100%;">
+          <div style="background:#0b111c; height:22px; border-radius:11px; overflow:hidden; border:2px solid #29384d;">
+            <div id="scan-progress-bar" style="background:#06b6d4; height:100%; width:0%; transition:width 0.15s;"></div>
+          </div>
+          <p id="scan-status-text" style="font-size:13px; color:#94a3b8; margin-top:8px; font-family:'Nunito';">Stand still on the scanner pad...</p>
+        </div>
+        <button id="btn-run-scan" class="btn-main" style="padding:10px 28px; font-size:15px;">START SCAN</button>
       </div>
     </div>
   </div>
 
-  <!-- TASK 3: CAFETERIA DOWNLOAD MODAL -->
+  <!-- TASK 3: SWIPE CARD (ADMIN) -->
+  <div id="task-card-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2>💳 ADMIN: SWIPE CARD</h2>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div style="padding:24px; display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <p id="card-status-text" style="font-size:14px; color:#38bdf8;">Please swipe card through reader.</p>
+        <div class="card-reader" id="card-reader-box">
+          <div class="card-slot"></div>
+          <div id="wallet-card" class="crew-card">
+            <div>SKELD CREW ID</div>
+            <div style="font-size:10px; color:#e0f2fe;">CARD NO: 9942</div>
+            <div style="font-size:9px; text-align:right;">CREW PASS</div>
+          </div>
+          <div style="font-size:11px; color:#64748b; font-family:'Nunito';">SWIPE LEFT TO RIGHT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK 4: DOWNLOAD DATA -->
   <div id="task-download-modal" class="modal-overlay">
     <div class="modal-card" style="max-width: 420px;">
       <div class="modal-header">
-        <h2>💾 CAFETERIA: DOWNLOAD DATA</h2>
+        <h2>💾 CAFETERIA: SHIP LOGS</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
-      <div class="task-content">
-        <p style="font-size:13px; color:#94a3b8;">Transfer ship diagnostic telemetry to local drive.</p>
-        <div class="meter-bar">
-          <div id="download-progress-bar" class="meter-fill"></div>
+      <div style="padding:24px; display:flex; flex-direction:column; align-items:center; gap:18px;">
+        <p style="font-size:14px; color:#94a3b8; font-family:'Nunito';">Download diagnostics and telemetry to portable drive.</p>
+        <div style="width:100%; background:#0b111c; height:22px; border-radius:11px; overflow:hidden; border:2px solid #29384d;">
+          <div id="download-progress-bar" style="background:#3b82f6; height:100%; width:0%; transition:width 0.2s;"></div>
         </div>
-        <p id="download-status-text" style="font-size:13px; color:#7dd3fc;">Waiting to start transfer...</p>
-        <button id="btn-run-download" class="btn-main">START DOWNLOAD</button>
+        <p id="download-status-text" style="font-size:13px; color:#38bdf8;">Ready for transfer.</p>
+        <button id="btn-run-download" class="btn-main" style="padding:10px 28px; font-size:15px;">START DOWNLOAD</button>
       </div>
     </div>
   </div>
 
-  <!-- GAME OVER MODAL -->
+  <!-- TASK 5: SHIELDS (PRIME) -->
+  <div id="task-shields-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2>🛡️ SHIELDS: PRIME SHIELDS</h2>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div style="padding:24px; text-align:center;">
+        <p style="font-size:13.5px; color:#94a3b8; margin-bottom:12px; font-family:'Nunito';">Click all red shield nodes to activate protective barrier.</p>
+        <div class="shields-grid" id="shields-grid-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SABOTAGE MENU MODAL (FOR IMPOSTOR) -->
+  <div id="sabotage-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 450px;">
+      <div class="modal-header">
+        <h2 style="color:#f87171;">⚠️ SHIP SABOTAGE MENU</h2>
+        <button class="close-btn" onclick="closeAllModals()">&times;</button>
+      </div>
+      <div style="padding:24px; display:flex; flex-direction:column; gap:16px;">
+        <button class="btn-main" style="background:linear-gradient(135deg, #ef4444, #991b1b);" onclick="triggerSabotage('O2')">
+          🚨 CRITICAL O2 DEPLETION (40s TIMER)
+        </button>
+        <button class="btn-main" style="background:linear-gradient(135deg, #f59e0b, #b45309);" onclick="triggerSabotage('LIGHTS')">
+          💡 SABOTAGE SHIP LIGHTS (DIM CREW VISIBILITY)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER / VICTORY MODAL -->
   <div id="gameover-modal" class="modal-overlay">
     <div class="modal-card screen-card">
       <h1 id="gameover-title" class="screen-title victory-title">VICTORY</h1>
       <p id="gameover-subtitle" class="screen-desc">All tasks completed and the ship is safe!</p>
-      <p id="impostor-reveal" style="margin-bottom:20px; font-weight:bold; color:#f87171;"></p>
+      <p id="impostor-reveal" style="margin-bottom:24px; font-weight:bold; font-size:18px; color:#f87171;"></p>
       <button id="btn-restart" class="btn-main">PLAY AGAIN</button>
     </div>
   </div>
@@ -745,21 +1174,17 @@
 
   <script>
     /* =====================================================================
-       AUDIO SYNTHESIZER (Web Audio API)
+       SYNTHESIZED AUDIO (Web Audio API)
        ===================================================================== */
     let audioCtx = null;
     let soundEnabled = true;
 
     function initAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    function playBeep(freq, type = 'sine', duration = 0.1, vol = 0.2, pitchEnd = null) {
+    function playTone(freq, type = 'sine', duration = 0.12, vol = 0.25, endFreq = null) {
       if (!soundEnabled) return;
       initAudio();
       try {
@@ -767,11 +1192,9 @@
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        if (pitchEnd) {
-          osc.frequency.exponentialRampToValueAtTime(pitchEnd, audioCtx.currentTime + duration);
-        }
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
         gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
@@ -780,28 +1203,32 @@
     }
 
     const Sound = {
-      footstep() { playBeep(90 + Math.random() * 30, 'triangle', 0.06, 0.05); },
-      interact() { playBeep(520, 'sine', 0.12, 0.2, 880); },
+      footstep() { playTone(80 + Math.random() * 40, 'triangle', 0.05, 0.06); },
+      interact() { playTone(600, 'sine', 0.1, 0.2, 900); },
       taskDone() {
-        setTimeout(() => playBeep(440, 'triangle', 0.1, 0.25), 0);
-        setTimeout(() => playBeep(554, 'triangle', 0.1, 0.25), 100);
-        setTimeout(() => playBeep(659, 'triangle', 0.15, 0.3), 200);
-        setTimeout(() => playBeep(880, 'triangle', 0.35, 0.35), 300);
+        [440, 554, 659, 880].forEach((f, i) => setTimeout(() => playTone(f, 'sine', 0.15, 0.25), i * 90));
       },
       alarm() {
-        playBeep(400, 'sawtooth', 0.25, 0.35, 200);
-        setTimeout(() => playBeep(400, 'sawtooth', 0.25, 0.35, 200), 280);
+        playTone(380, 'sawtooth', 0.3, 0.35, 180);
+        setTimeout(() => playTone(380, 'sawtooth', 0.3, 0.35, 180), 300);
       },
-      vote() { playBeep(600, 'sine', 0.08, 0.2, 300); },
-      chat() { playBeep(700, 'sine', 0.05, 0.15); },
       kill() {
-        playBeep(140, 'sawtooth', 0.4, 0.4, 50);
+        playTone(180, 'sawtooth', 0.45, 0.5, 40);
+        setTimeout(() => playTone(120, 'square', 0.3, 0.4, 30), 100);
       },
+      vent() {
+        playTone(200, 'sine', 0.25, 0.3, 80);
+      },
+      eject() {
+        playTone(220, 'sine', 1.2, 0.3, 60);
+      },
+      vote() { playTone(720, 'sine', 0.07, 0.18, 360); },
+      chat() { playTone(880, 'sine', 0.06, 0.14); },
       victory() {
-        [523, 659, 783, 1046].forEach((f, i) => setTimeout(() => playBeep(f, 'sine', 0.25, 0.3), i * 160));
+        [523, 659, 783, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'sine', 0.3, 0.3), i * 140));
       },
       defeat() {
-        [400, 370, 340, 290].forEach((f, i) => setTimeout(() => playBeep(f, 'sawtooth', 0.35, 0.3), i * 200));
+        [440, 415, 392, 349].forEach((f, i) => setTimeout(() => playTone(f, 'sawtooth', 0.4, 0.35), i * 220));
       }
     };
 
@@ -809,70 +1236,76 @@
        GAME CONFIG & STATE
        ===================================================================== */
     const CONFIG = {
-      playerSpeed: 11,
-      botSpeed: 4.5,
-      killCooldownMax: 24, // Impostor bot kill interval
+      playerSpeed: 10.5,
+      botSpeed: 4.8,
+      killCooldownTime: 22,
     };
 
     const Game = {
       isPaused: true,
       hasStarted: false,
       isGameOver: false,
-      meetingActive: false,
-      meetingTimer: 0,
-      activeModal: null,
+      playerIsImpostor: false,
+      killCooldown: 0,
       tasks: {
         wires: false,
         scan: false,
-        download: false
+        card: false,
+        download: false,
+        shields: false
       },
-      tasksCompletedCount: 0,
-      killTimer: 18,
-      playerColor: '#00f0ff',
+      sabotage: null,
+      sabotageTimer: 0,
+      lightsOut: false,
       deadBodies: [],
+      inVent: false,
+      currentVentIdx: 0,
       impostorIndex: -1
     };
 
+    // 8 Shipmates matching Among Us colors
     const CREW_PROFILES = [
-      { id: 'player', name: 'Cyan (You)', color: '#00f0ff', isBot: false, isImpostor: false, isAlive: true },
-      { id: 'bot-red', name: 'Red', color: '#ef4444', isBot: true, isImpostor: false, isAlive: true },
-      { id: 'bot-blue', name: 'Blue', color: '#2563eb', isBot: true, isImpostor: false, isAlive: true },
-      { id: 'bot-green', name: 'Green', color: '#16a34a', isBot: true, isImpostor: false, isAlive: true },
-      { id: 'bot-yellow', name: 'Yellow', color: '#eab308', isBot: true, isImpostor: false, isAlive: true }
+      { id: 'player', name: 'Cyan (You)', color: '#00f0ff', hex: 0x00f0ff, isBot: false, isImpostor: false, isAlive: true },
+      { id: 'bot-red', name: 'Red', color: '#ef4444', hex: 0xef4444, isBot: true, isImpostor: false, isAlive: true },
+      { id: 'bot-blue', name: 'Blue', color: '#2563eb', hex: 0x2563eb, isBot: true, isImpostor: false, isAlive: true },
+      { id: 'bot-green', name: 'Green', color: '#16a34a', hex: 0x16a34a, isBot: true, isImpostor: false, isAlive: true },
+      { id: 'bot-yellow', name: 'Yellow', color: '#eab308', hex: 0xeab308, isBot: true, isImpostor: false, isAlive: true },
+      { id: 'bot-orange', name: 'Orange', color: '#f97316', hex: 0xf97316, isBot: true, isImpostor: false, isAlive: true },
+      { id: 'bot-purple', name: 'Purple', color: '#a855f7', hex: 0xa855f7, isBot: true, isImpostor: false, isAlive: true },
+      { id: 'bot-white', name: 'White', color: '#f8fafc', hex: 0xf8fafc, isBot: true, isImpostor: false, isAlive: true }
     ];
 
     /* =====================================================================
-       THREE.JS SETUP & ROOMS
+       3D SCENE & THE SKELD MAP LAYOUT
        ===================================================================== */
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060913);
-    scene.fog = new THREE.FogExp2(0x060913, 0.025);
+    scene.background = new THREE.Color(0x02050b);
+    scene.fog = new THREE.FogExp2(0x02050b, 0.022);
 
-    const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 150);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 180);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    // Lights
-    const ambientLight = new THREE.AmbientLight(0xd9e5ff, 0.65);
+    const ambientLight = new THREE.AmbientLight(0xdde9ff, 0.7);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.45);
-    dirLight.position.set(20, 40, 20);
-    scene.add(dirLight);
+    const mainSun = new THREE.DirectionalLight(0xffffff, 0.4);
+    mainSun.position.set(30, 50, 30);
+    scene.add(mainSun);
 
-    // Materials
-    const floorMat = new THREE.MeshStandardMaterial({ color: 0x223048, roughness: 0.7, metalness: 0.15 });
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x3b4c68, roughness: 0.8 });
-    const wallAccentMat = new THREE.MeshStandardMaterial({ color: 0x1f2b3e });
-    const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x151f30, roughness: 0.9 });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x88ccff, transparent: true, opacity: 0.35, roughness: 0.1 });
+    // Colliders
+    const colliders = [];
 
-    const colliders = []; // Box3 colliders
+    // Base Materials
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x22324b, roughness: 0.65, metalness: 0.2 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x364966, roughness: 0.7 });
+    const wallBorderMat = new THREE.MeshStandardMaterial({ color: 0x1b283d });
+    const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x121b29, roughness: 0.9 });
 
     function addWall(x, z, width, depth, height = 5) {
       const wallGeo = new THREE.BoxGeometry(width, height, depth);
@@ -882,412 +1315,439 @@
       wall.receiveShadow = true;
       scene.add(wall);
 
-      const box = new THREE.Box3().setFromObject(wall);
-      colliders.push(box);
+      colliders.push(new THREE.Box3().setFromObject(wall));
 
-      // Accent baseboard
-      const trimGeo = new THREE.BoxGeometry(width + 0.05, 0.3, depth + 0.05);
-      const trim = new THREE.Mesh(trimGeo, wallAccentMat);
-      trim.position.set(x, 0.15, z);
+      // Floor skirting border
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(width + 0.08, 0.35, depth + 0.08), wallBorderMat);
+      trim.position.set(x, 0.175, z);
       scene.add(trim);
       return wall;
     }
 
-    // Room Layout
-    // 1. Cafeteria: Center [-16 to 16, -28 to -4]
-    // 2. Central Hub Hallway: [-6 to 6, -4 to 12]
-    // 3. MedBay: West [-34 to -12, 10 to 30]
-    // 4. Electrical: East [12 to 34, 10 to 30]
+    function createRoomFloor(x, z, w, d, col = 0x22324b) {
+      const mat = floorMat.clone();
+      mat.color.setHex(col);
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+      f.rotation.x = -Math.PI / 2;
+      f.position.set(x, 0, z);
+      f.receiveShadow = true;
+      scene.add(f);
 
-    function buildSpaceship() {
-      // Large Floor Planes
-      const createFloor = (x, z, w, d, col = 0x223048) => {
-        const mat = floorMat.clone();
-        mat.color.setHex(col);
-        const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
-        f.rotation.x = -Math.PI / 2;
-        f.position.set(x, 0, z);
-        f.receiveShadow = true;
-        scene.add(f);
+      const c = new THREE.Mesh(new THREE.PlaneGeometry(w, d), ceilingMat);
+      c.rotation.x = Math.PI / 2;
+      c.position.set(x, 5, z);
+      scene.add(c);
+    }
 
-        // Ceiling
-        const c = new THREE.Mesh(new THREE.PlaneGeometry(w, d), ceilingMat);
-        c.rotation.x = Math.PI / 2;
-        c.position.set(x, 5, z);
-        scene.add(c);
-      };
+    function addCeilingLamp(x, z, color = 0x88d5ff, intensity = 1.8, dist = 26) {
+      const pl = new THREE.PointLight(color, intensity, dist);
+      pl.position.set(x, 4.4, z);
+      scene.add(pl);
 
-      // Floors
-      createFloor(0, -16, 32, 24, 0x24324a); // Cafeteria
-      createFloor(0, 4, 12, 16, 0x1d273a);   // Hub Hallway
-      createFloor(-23, 18, 22, 20, 0x193b3f); // MedBay (Teal Tint)
-      createFloor(23, 18, 22, 20, 0x3d3522);  // Electrical (Yellowish Tint)
+      const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.15, 14), new THREE.MeshBasicMaterial({ color }));
+      lamp.position.set(x, 4.92, z);
+      scene.add(lamp);
+    }
 
-      // Point Lights in Rooms
-      const addRoomLight = (x, z, color, intensity = 1.6, dist = 28) => {
-        const pl = new THREE.PointLight(color, intensity, dist);
-        pl.position.set(x, 4.2, z);
-        scene.add(pl);
-        // glowing ceiling fixture
-        const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.2, 12), new THREE.MeshBasicMaterial({ color }));
-        lamp.position.set(x, 4.9, z);
-        scene.add(lamp);
-      };
-      addRoomLight(0, -16, 0x90dbff, 1.8);
-      addRoomLight(0, 4, 0xffffff, 1.2, 18);
-      addRoomLight(-23, 18, 0x00f0ff, 1.9);
-      addRoomLight(23, 18, 0xffb84d, 1.9);
+    // Build authentic multi-room Skeld Layout
+    function buildTheSkeld() {
+      // 1. Cafeteria (Center North)
+      createRoomFloor(0, -22, 34, 26, 0x243752);
+      addCeilingLamp(0, -22, 0x90e0ef, 2.0, 32);
 
-      // --- CAFETERIA WALLS ---
-      addWall(0, -28.5, 33, 1);    // North
-      addWall(-16.5, -16, 1, 25);  // West
-      addWall(16.5, -16, 1, 25);   // East
-      addWall(-11, -3.5, 11, 1);   // South Left
-      addWall(11, -3.5, 11, 1);    // South Right
+      // Cafeteria Walls
+      addWall(0, -35.5, 35, 1);    // North
+      addWall(-17.5, -22, 1, 27);  // West
+      addWall(17.5, -22, 1, 27);   // East
+      addWall(-11.5, -8.5, 12, 1); // South Left
+      addWall(11.5, -8.5, 12, 1);  // South Right
 
-      // --- HUB HALLWAY WALLS ---
-      addWall(-6.5, 4, 1, 14);     // West
-      addWall(6.5, 4, 1, 14);      // East
+      // 2. Central Corridor Hallway
+      createRoomFloor(0, 4, 12, 24, 0x1b283b);
+      addCeilingLamp(0, 4, 0xffffff, 1.4, 20);
+      addWall(-6.5, 4, 1, 24);
+      addWall(6.5, 4, 1, 24);
 
-      // --- MEDBAY WALLS ---
-      addWall(-23, 28.5, 23, 1);   // South
-      addWall(-34.5, 18, 1, 21);   // West
-      addWall(-23, 7.5, 23, 1);    // North
-      addWall(-11.5, 23.5, 1, 10); // East Bottom
-      // Opening to MedBay from Hub at z: 11 to 15
+      // 3. MedBay (West)
+      createRoomFloor(-24, 20, 22, 20, 0x173a44);
+      addCeilingLamp(-24, 20, 0x2dd4bf, 2.0, 26);
+      addWall(-24, 30.5, 23, 1);   // South
+      addWall(-35.5, 20, 1, 21);   // West
+      addWall(-24, 9.5, 23, 1);    // North
+      addWall(-12.5, 25.5, 1, 10); // East lower
 
-      // --- ELECTRICAL WALLS ---
-      addWall(23, 28.5, 23, 1);    // South
-      addWall(34.5, 18, 1, 21);    // East
-      addWall(23, 7.5, 23, 1);     // North
-      addWall(11.5, 23.5, 1, 10);  // West Bottom
-      // Opening to Electrical from Hub at z: 11 to 15
+      // 4. Electrical (East)
+      createRoomFloor(24, 20, 22, 20, 0x3d351e);
+      addCeilingLamp(24, 20, 0xfacc15, 2.0, 26);
+      addWall(24, 30.5, 23, 1);    // South
+      addWall(35.5, 20, 1, 21);    // East
+      addWall(24, 9.5, 23, 1);     // North
+      addWall(12.5, 25.5, 1, 10);  // West lower
+
+      // 5. Admin Room (South East)
+      createRoomFloor(24, -2, 18, 16, 0x28304a);
+      addCeilingLamp(24, -2, 0x818cf8, 1.8, 22);
+      addWall(24, -10.5, 19, 1);
+      addWall(33.5, -2, 1, 17);
+      addWall(24, 6.5, 19, 1);
+
+      // 6. Shields Room (South West)
+      createRoomFloor(-24, -2, 18, 16, 0x1f3c30);
+      addCeilingLamp(-24, -2, 0x34d399, 1.8, 22);
+      addWall(-24, -10.5, 19, 1);
+      addWall(-33.5, -2, 1, 17);
+      addWall(-24, 6.5, 19, 1);
     }
 
     /* =====================================================================
-       INTERACTIVE PROPS & CREWMATE MODELS
+       INTERACTABLES & TASK STATIONS
        ===================================================================== */
     const interactables = [];
 
-    // Cafeteria Emergency Table & Button
-    function buildCafeteriaTable() {
+    // Cafeteria Emergency Table & Red Button
+    function buildEmergencyTable() {
       const tableGroup = new THREE.Group();
-      tableGroup.position.set(0, 0, -16);
+      tableGroup.position.set(0, 0, -22);
 
-      // Table base
-      const baseGeo = new THREE.CylinderGeometry(4.5, 4.8, 1.2, 24);
-      const baseMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.3, roughness: 0.4 });
-      const base = new THREE.Mesh(baseGeo, baseMat);
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.8, 5.0, 1.2, 28),
+        new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.3 })
+      );
       base.position.y = 0.6;
-      base.receiveShadow = true;
       base.castShadow = true;
       tableGroup.add(base);
 
-      // Glass center
-      const centerGlass = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 1.25, 20), glassMat);
-      centerGlass.position.y = 0.63;
-      tableGroup.add(centerGlass);
+      // Glass Center
+      const glass = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.2, 2.2, 1.25, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 })
+      );
+      glass.position.y = 0.63;
+      tableGroup.add(glass);
 
-      // Big Emergency Button Box
-      const buttonBase = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 1.2), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
-      buttonBase.position.y = 1.35;
-      tableGroup.add(buttonBase);
+      // Button Plinth
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.45, 1.2), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+      plinth.position.y = 1.35;
+      tableGroup.add(plinth);
 
-      const btnGeo = new THREE.CylinderGeometry(0.4, 0.45, 0.35, 16);
-      const btnMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.2, emissive: 0x7f1d1d });
-      const btn = new THREE.Mesh(btnGeo, btnMat);
-      btn.position.y = 1.6;
-      btn.castShadow = true;
+      // Emergency Button
+      const btn = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.42, 0.45, 0.4, 20),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x7f1d1d, roughness: 0.2 })
+      );
+      btn.position.y = 1.65;
       tableGroup.add(btn);
 
-      // Ring glow
-      const ringGeo = new THREE.RingGeometry(0.5, 0.65, 20);
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xff0000, side: THREE.DoubleSide });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.y = 1.57;
-      tableGroup.add(ring);
-
       scene.add(tableGroup);
+      colliders.push(new THREE.Box3(new THREE.Vector3(-4.8, 0, -26.8), new THREE.Vector3(4.8, 3, -17.2)));
 
-      // Collider for table
-      colliders.push(new THREE.Box3(new THREE.Vector3(-4.5, 0, -20.5), new THREE.Vector3(4.5, 3, -11.5)));
-
-      // Interactive definition
       interactables.push({
         id: 'emergency-button',
         name: 'EMERGENCY MEETING BUTTON',
-        pos: new THREE.Vector3(0, 1.6, -16),
-        radius: 3.5,
+        pos: new THREE.Vector3(0, 1.6, -22),
+        radius: 3.8,
         action: triggerEmergencyMeeting
       });
     }
 
-    // Cafeteria Download Console
+    // Cafeteria Data Download Terminal
     function buildDownloadConsole() {
-      const consoleMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(1.4, 2.2, 0.8),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 })
-      );
-      consoleMesh.position.set(-14.8, 1.1, -26.5);
-      consoleMesh.castShadow = true;
-      scene.add(consoleMesh);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.4, 0.8), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+      m.position.set(-15.8, 1.2, -33);
+      m.castShadow = true;
+      scene.add(m);
 
-      const screenMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.9, 0.7),
-        new THREE.MeshBasicMaterial({ color: 0x00f0ff })
-      );
-      screenMesh.position.set(-14.8, 1.45, -26.09);
-      scene.add(screenMesh);
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.7), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+      screen.position.set(-15.8, 1.55, -32.58);
+      scene.add(screen);
 
-      colliders.push(new THREE.Box3().setFromObject(consoleMesh));
-
+      colliders.push(new THREE.Box3().setFromObject(m));
       interactables.push({
         id: 'task-download',
         name: 'DOWNLOAD DATA [E]',
-        pos: new THREE.Vector3(-14.8, 1.1, -25.5),
-        radius: 2.8,
+        pos: new THREE.Vector3(-15.8, 1.2, -31.8),
+        radius: 3.0,
         action: openDownloadTask
       });
     }
 
-    // MedBay Scanner Pad
+    // MedBay Biometric Scanner Pad
     function buildMedBayScanner() {
-      const padGroup = new THREE.Group();
-      padGroup.position.set(-25, 0.05, 20);
+      const g = new THREE.Group();
+      g.position.set(-26, 0.05, 22);
 
-      const padGeo = new THREE.CylinderGeometry(2, 2.2, 0.15, 24);
-      const padMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, metalness: 0.5 });
-      const pad = new THREE.Mesh(padGeo, padMat);
-      padGroup.add(pad);
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.4, 0.16, 28), new THREE.MeshStandardMaterial({ color: 0x0f766e }));
+      g.add(pad);
 
-      const ringGeo = new THREE.RingGeometry(1.2, 1.6, 24);
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(1.4, 1.8, 28), new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide }));
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.09;
-      padGroup.add(ring);
+      g.add(ring);
 
-      scene.add(padGroup);
-
+      scene.add(g);
       interactables.push({
         id: 'task-scan',
         name: 'MEDBAY SCANNER [E]',
-        pos: new THREE.Vector3(-25, 1, 20),
-        radius: 3.0,
+        pos: new THREE.Vector3(-26, 1, 22),
+        radius: 3.2,
         action: openScanTask
       });
     }
 
-    // Electrical Wiring Panel
+    // Electrical Wiring Terminal
     function buildElectricalPanel() {
-      const panel = new THREE.Mesh(
-        new THREE.BoxGeometry(1.6, 2.2, 0.6),
-        new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.3 })
-      );
-      panel.position.set(33.5, 1.5, 18);
-      panel.castShadow = true;
-      scene.add(panel);
+      const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.4, 0.6), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      p.position.set(34.2, 1.5, 20);
+      scene.add(p);
 
-      const face = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.2, 1.4),
-        new THREE.MeshBasicMaterial({ color: 0xf59e0b })
-      );
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.5), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
       face.rotation.y = -Math.PI / 2;
-      face.position.set(33.19, 1.5, 18);
+      face.position.set(33.88, 1.5, 20);
       scene.add(face);
 
-      colliders.push(new THREE.Box3().setFromObject(panel));
-
+      colliders.push(new THREE.Box3().setFromObject(p));
       interactables.push({
         id: 'task-wires',
         name: 'FIX WIRING [E]',
-        pos: new THREE.Vector3(31.8, 1.5, 18),
-        radius: 2.8,
+        pos: new THREE.Vector3(32.4, 1.5, 20),
+        radius: 3.0,
         action: openWiresTask
       });
     }
 
+    // Admin Card Swipe Terminal
+    function buildAdminCardTerminal() {
+      const t = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 0.8), new THREE.MeshStandardMaterial({ color: 0x273549 }));
+      t.position.set(32.2, 1.1, -2);
+      scene.add(t);
+
+      const slot = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.15), new THREE.MeshBasicMaterial({ color: 0x00f0ff }));
+      slot.rotation.y = -Math.PI / 2;
+      slot.position.set(31.48, 1.3, -2);
+      scene.add(slot);
+
+      colliders.push(new THREE.Box3().setFromObject(t));
+      interactables.push({
+        id: 'task-card',
+        name: 'SWIPE CARD [E]',
+        pos: new THREE.Vector3(30.2, 1.1, -2),
+        radius: 3.0,
+        action: openCardTask
+      });
+    }
+
+    // Shields Activation Node
+    function buildShieldsNode() {
+      const s = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.4, 1.0, 16), new THREE.MeshStandardMaterial({ color: 0x164e63 }));
+      s.position.set(-25, 0.5, -2);
+      scene.add(s);
+
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+      beacon.position.set(-25, 1.2, -2);
+      scene.add(beacon);
+
+      colliders.push(new THREE.Box3().setFromObject(s));
+      interactables.push({
+        id: 'task-shields',
+        name: 'PRIME SHIELDS [E]',
+        pos: new THREE.Vector3(-25, 1, -2),
+        radius: 3.2,
+        action: openShieldsTask
+      });
+    }
+
     /* =====================================================================
-       CREWMATE 3D CHARACTER CREATION
+       VENT SYSTEM (FOR IMPOSTOR)
        ===================================================================== */
-    function createCrewmateMesh(colorHex) {
-      const group = new THREE.Group();
-      const mainMat = new THREE.MeshStandardMaterial({
-        color: colorHex,
-        roughness: 0.35,
-        metalness: 0.1
-      });
+    const VENTS = [
+      { id: 'vent-cafe', pos: new THREE.Vector3(14, 0.05, -31), room: 'Cafeteria' },
+      { id: 'vent-elec', pos: new THREE.Vector3(30, 0.05, 26), room: 'Electrical' },
+      { id: 'vent-med', pos: new THREE.Vector3(-30, 0.05, 26), room: 'MedBay' },
+      { id: 'vent-admin', pos: new THREE.Vector3(30, 0.05, 4), room: 'Admin' }
+    ];
 
-      // Bean Body (Capsule/Cylinder + Spheres)
-      const bodyHeight = 1.3;
-      const bodyRadius = 0.65;
-      const bodyGeo = new THREE.CylinderGeometry(bodyRadius, bodyRadius, bodyHeight, 20);
-      const body = new THREE.Mesh(bodyGeo, mainMat);
-      body.position.y = 1.25;
+    function buildVentGrates() {
+      VENTS.forEach(v => {
+        const grate = new THREE.Mesh(
+          new THREE.BoxGeometry(1.8, 0.08, 1.8),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.3 })
+        );
+        grate.position.copy(v.pos);
+        scene.add(grate);
+
+        // Slits
+        for (let s = -0.6; s <= 0.6; s += 0.3) {
+          const slit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.09, 0.08), new THREE.MeshBasicMaterial({ color: 0x05070d }));
+          slit.position.set(v.pos.x, 0.06, v.pos.z + s);
+          scene.add(slit);
+        }
+      });
+    }
+
+    /* =====================================================================
+       CREWMATE 3D CHARACTER FACTORY
+       ===================================================================== */
+    function createCrewmate3D(colorHex) {
+      const charGroup = new THREE.Group();
+      const suitMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.1 });
+
+      // Body Capsule
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.25, 22), suitMat);
+      body.position.y = 1.28;
       body.castShadow = true;
-      group.add(body);
+      charGroup.add(body);
 
-      const topHead = new THREE.Mesh(new THREE.SphereGeometry(bodyRadius, 20, 16), mainMat);
-      topHead.position.y = 1.25 + bodyHeight / 2;
-      topHead.castShadow = true;
-      group.add(topHead);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.68, 22, 18), suitMat);
+      head.position.y = 1.9;
+      head.castShadow = true;
+      charGroup.add(head);
 
-      const bottomPelvis = new THREE.Mesh(new THREE.SphereGeometry(bodyRadius, 20, 16), mainMat);
-      bottomPelvis.position.y = 1.25 - bodyHeight / 2;
-      bottomPelvis.castShadow = true;
-      group.add(bottomPelvis);
+      const bottom = new THREE.Mesh(new THREE.SphereGeometry(0.68, 22, 18), suitMat);
+      bottom.position.y = 0.66;
+      bottom.castShadow = true;
+      charGroup.add(bottom);
 
-      // Visor
-      const visorGeo = new THREE.BoxGeometry(0.7, 0.45, 0.45);
-      const visorMat = new THREE.MeshStandardMaterial({
-        color: 0x9be8ff,
-        metalness: 0.8,
-        roughness: 0.15,
-        emissive: 0x113344
-      });
-      const visor = new THREE.Mesh(visorGeo, visorMat);
-      visor.position.set(0, 1.8, 0.52);
+      // Glass Visor
+      const visor = new THREE.Mesh(
+        new THREE.BoxGeometry(0.72, 0.48, 0.44),
+        new THREE.MeshStandardMaterial({ color: 0xa5f3fc, metalness: 0.85, roughness: 0.12, emissive: 0x083344 })
+      );
+      visor.position.set(0, 1.8, 0.54);
       visor.castShadow = true;
-      group.add(visor);
+      charGroup.add(visor);
 
       // Backpack
-      const packGeo = new THREE.BoxGeometry(0.75, 1.0, 0.35);
-      const pack = new THREE.Mesh(packGeo, mainMat);
-      pack.position.set(0, 1.25, -0.65);
+      const pack = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.05, 0.4), suitMat);
+      pack.position.set(0, 1.25, -0.66);
       pack.castShadow = true;
-      group.add(pack);
+      charGroup.add(pack);
 
-      // Legs
+      // Legs with swing pivot
       const legGeo = new THREE.CylinderGeometry(0.24, 0.22, 0.65, 14);
-      const leftLeg = new THREE.Mesh(legGeo, mainMat);
-      leftLeg.position.set(-0.33, 0.35, 0);
+
+      const leftLeg = new THREE.Mesh(legGeo, suitMat);
+      leftLeg.position.set(-0.34, 0.35, 0);
       leftLeg.castShadow = true;
-      group.add(leftLeg);
+      charGroup.add(leftLeg);
 
-      const rightLeg = new THREE.Mesh(legGeo, mainMat);
-      rightLeg.position.set(0.33, 0.35, 0);
+      const rightLeg = new THREE.Mesh(legGeo, suitMat);
+      rightLeg.position.set(0.34, 0.35, 0);
       rightLeg.castShadow = true;
-      group.add(rightLeg);
+      charGroup.add(rightLeg);
 
-      group.userData.leftLeg = leftLeg;
-      group.userData.rightLeg = rightLeg;
+      charGroup.userData.leftLeg = leftLeg;
+      charGroup.userData.rightLeg = rightLeg;
 
-      return group;
+      return charGroup;
     }
 
-    function createDeadBodyMesh(colorHex) {
-      const group = new THREE.Group();
-      const mainMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.4 });
+    function createDeadBodyProp(colorHex) {
+      const g = new THREE.Group();
+      const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.72, 20), new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.4 }));
+      lower.position.y = 0.36;
+      g.add(lower);
 
-      // Lower half
-      const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.7, 18), mainMat);
-      lower.position.y = 0.35;
-      group.add(lower);
+      const meat = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 20), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
+      meat.position.y = 0.74;
+      g.add(meat);
 
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.1, 18), new THREE.MeshStandardMaterial({ color: 0x881111 }));
-      cap.position.y = 0.72;
-      group.add(cap);
+      // White Bone sticking up
+      const boneMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9 });
+      const boneStem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.6), boneMat);
+      boneStem.position.y = 0.98;
+      g.add(boneStem);
 
-      // Bone
-      const boneMat = new THREE.MeshStandardMaterial({ color: 0xeeeeee });
-      const boneStick = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.6), boneMat);
-      boneStick.position.y = 0.95;
-      group.add(boneStick);
+      const knob1 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), boneMat);
+      knob1.position.set(-0.08, 1.25, 0);
+      g.add(knob1);
 
-      const boneJoint1 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), boneMat);
-      boneJoint1.position.set(-0.08, 1.22, 0);
-      group.add(boneJoint1);
+      const knob2 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), boneMat);
+      knob2.position.set(0.08, 1.25, 0);
+      g.add(knob2);
 
-      const boneJoint2 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), boneMat);
-      boneJoint2.position.set(0.08, 1.22, 0);
-      group.add(boneJoint2);
-
-      return group;
+      return g;
     }
 
     /* =====================================================================
-       BOT AGENTS & WAYPOINTS
+       WAYPOINTS & BOT AI
        ===================================================================== */
     const WAYPOINTS = [
       // Cafeteria
-      new THREE.Vector3(-8, 0, -22),
-      new THREE.Vector3(8, 0, -22),
-      new THREE.Vector3(-10, 0, -10),
-      new THREE.Vector3(10, 0, -10),
-      // Hub
-      new THREE.Vector3(0, 0, 4),
-      new THREE.Vector3(0, 0, 14),
+      new THREE.Vector3(-8, 0, -28),
+      new THREE.Vector3(8, 0, -28),
+      new THREE.Vector3(-10, 0, -14),
+      new THREE.Vector3(10, 0, -14),
+      // Corridor
+      new THREE.Vector3(0, 0, -2),
+      new THREE.Vector3(0, 0, 10),
+      new THREE.Vector3(0, 0, 22),
       // MedBay
-      new THREE.Vector3(-22, 0, 14),
-      new THREE.Vector3(-28, 0, 24),
+      new THREE.Vector3(-24, 0, 16),
+      new THREE.Vector3(-30, 0, 24),
       new THREE.Vector3(-18, 0, 24),
       // Electrical
-      new THREE.Vector3(22, 0, 14),
-      new THREE.Vector3(28, 0, 24),
+      new THREE.Vector3(24, 0, 16),
+      new THREE.Vector3(30, 0, 24),
       new THREE.Vector3(18, 0, 24),
+      // Admin
+      new THREE.Vector3(26, 0, -4),
+      // Shields
+      new THREE.Vector3(-26, 0, -4)
     ];
 
     const bots = [];
 
     function setupBots() {
-      // Pick 1 of the 4 bots as Impostor
-      const impostorBotIndex = 1 + Math.floor(Math.random() * 4); // index 1 to 4 in CREW_PROFILES
-      CREW_PROFILES[impostorBotIndex].isImpostor = true;
-      Game.impostorIndex = impostorBotIndex;
+      // If player is crewmate, randomly pick bot as Impostor. If player chose Impostor, player is the one!
+      if (!Game.playerIsImpostor) {
+        Game.impostorIndex = 1 + Math.floor(Math.random() * (CREW_PROFILES.length - 1));
+        CREW_PROFILES[Game.impostorIndex].isImpostor = true;
+      } else {
+        CREW_PROFILES[0].isImpostor = true;
+        Game.impostorIndex = 0;
+      }
 
-      const botStarts = [
-        new THREE.Vector3(-6, 0, -14),
-        new THREE.Vector3(6, 0, -14),
-        new THREE.Vector3(-20, 0, 18),
-        new THREE.Vector3(20, 0, 18)
-      ];
-
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i < CREW_PROFILES.length; i++) {
         const profile = CREW_PROFILES[i];
-        const mesh = createCrewmateMesh(profile.color);
-        mesh.position.copy(botStarts[i - 1]);
+        const mesh = createCrewmate3D(profile.hex);
+        const wp = WAYPOINTS[i % WAYPOINTS.length];
+        mesh.position.copy(wp);
         scene.add(mesh);
 
         bots.push({
           profile: profile,
           mesh: mesh,
-          targetPos: getRandomWaypoint(),
+          targetPos: WAYPOINTS[(i + 2) % WAYPOINTS.length].clone(),
           state: 'walk',
           pauseTimer: 0,
-          walkAnimTimer: Math.random() * 5
+          walkAnimTimer: Math.random() * 10
         });
       }
     }
 
-    function getRandomWaypoint() {
-      return WAYPOINTS[Math.floor(Math.random() * WAYPOINTS.length)].clone();
-    }
-
     function getRoomName(pos) {
-      if (pos.z < -4) return 'Cafeteria';
-      if (pos.x < -8 && pos.z > 8) return 'MedBay';
-      if (pos.x > 8 && pos.z > 8) return 'Electrical';
-      return 'Corridors';
+      if (pos.z < -10) return 'Cafeteria';
+      if (pos.x < -12 && pos.z > 8) return 'MedBay';
+      if (pos.x > 12 && pos.z > 8) return 'Electrical';
+      if (pos.x > 12 && pos.z <= 8) return 'Admin';
+      if (pos.x < -12 && pos.z <= 8) return 'Shields';
+      return 'Corridor';
     }
 
     /* =====================================================================
-       PLAYER CONTROLS & PHYSICS
+       PLAYER LOCOMOTION & CONTROLS
        ===================================================================== */
     const player = {
-      pos: new THREE.Vector3(0, 1.8, -8),
-      vel: new THREE.Vector3(),
+      pos: new THREE.Vector3(0, 1.8, -16),
       yaw: 0,
       pitch: 0,
-      radius: 0.7,
-      onGround: true,
-      lastFootstepTime: 0
+      radius: 0.65,
+      lastStep: 0
     };
 
     const keys = {};
     let isPointerLocked = false;
 
-    // Pointer Lock setup
     renderer.domElement.addEventListener('click', () => {
       if (!Game.isPaused && !isPointerLocked) {
         renderer.domElement.requestPointerLock();
@@ -1300,36 +1760,30 @@
 
     document.addEventListener('mousemove', (e) => {
       if (!isPointerLocked || Game.isPaused) return;
-      const sensitivity = 0.0024;
-      player.yaw -= e.movementX * sensitivity;
-      player.pitch -= e.movementY * sensitivity;
+      const sens = 0.0022;
+      player.yaw -= e.movementX * sens;
+      player.pitch -= e.movementY * sens;
       player.pitch = Math.max(-Math.PI / 2.3, Math.min(Math.PI / 2.3, player.pitch));
     });
 
     window.addEventListener('keydown', (e) => {
       keys[e.code] = true;
-      if ((e.code === 'KeyE' || e.code === 'Space') && !Game.isPaused) {
-        handlePlayerInteract();
+      if (Game.isPaused) {
+        if (e.code === 'Escape') closeAllModals();
+        return;
       }
-      if (e.code === 'Escape') {
-        closeAllModals();
-      }
+      if (e.code === 'KeyE') handlePlayerInteract();
+      if (e.code === 'KeyQ') attemptKill();
+      if (e.code === 'Space') attemptVent();
+      if (e.code === 'KeyM') toggleBigMap();
     });
 
     window.addEventListener('keyup', (e) => {
       keys[e.code] = false;
     });
 
-    // Mobile Virtual Joystick & Touch Look
-    const touchState = {
-      moveId: null,
-      moveOrigin: { x: 0, y: 0 },
-      moveVector: { x: 0, y: 0 },
-      lookId: null,
-      lookPrev: { x: 0, y: 0 }
-    };
-
-    const joyZone = document.getElementById('mobile-controls');
+    // Touch Joystick Controls
+    const touchState = { moveId: null, origin: { x:0, y:0 }, vec: { x:0, y:0 }, lookId: null, lookPrev: { x:0, y:0 } };
     const joyNub = document.getElementById('joystick-nub');
 
     window.addEventListener('touchstart', (e) => {
@@ -1337,8 +1791,8 @@
         const t = e.changedTouches[i];
         if (t.clientX < window.innerWidth * 0.45 && touchState.moveId === null) {
           touchState.moveId = t.identifier;
-          touchState.moveOrigin = { x: t.clientX, y: t.clientY };
-          touchState.moveVector = { x: 0, y: 0 };
+          touchState.origin = { x: t.clientX, y: t.clientY };
+          touchState.vec = { x: 0, y: 0 };
         } else if (t.clientX >= window.innerWidth * 0.45 && touchState.lookId === null) {
           touchState.lookId = t.identifier;
           touchState.lookPrev = { x: t.clientX, y: t.clientY };
@@ -1350,15 +1804,12 @@
       for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
         if (t.identifier === touchState.moveId) {
-          const dx = t.clientX - touchState.moveOrigin.x;
-          const dy = t.clientY - touchState.moveOrigin.y;
+          const dx = t.clientX - touchState.origin.x;
+          const dy = t.clientY - touchState.origin.y;
           const dist = Math.min(45, Math.hypot(dx, dy));
           const angle = Math.atan2(dy, dx);
-          touchState.moveVector = {
-            x: (Math.cos(angle) * dist) / 45,
-            y: (Math.sin(angle) * dist) / 45
-          };
-          joyNub.style.transform = `translate(${touchState.moveVector.x * 35}px, ${touchState.moveVector.y * 35}px)`;
+          touchState.vec = { x: (Math.cos(angle) * dist) / 45, y: (Math.sin(angle) * dist) / 45 };
+          joyNub.style.transform = `translate(${touchState.vec.x * 35}px, ${touchState.vec.y * 35}px)`;
         } else if (t.identifier === touchState.lookId && !Game.isPaused) {
           const dx = t.clientX - touchState.lookPrev.x;
           const dy = t.clientY - touchState.lookPrev.y;
@@ -1370,157 +1821,129 @@
       }
     }, { passive: false });
 
-    const resetTouches = (e) => {
+    const endTouch = (e) => {
       for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
         if (t.identifier === touchState.moveId) {
           touchState.moveId = null;
-          touchState.moveVector = { x: 0, y: 0 };
+          touchState.vec = { x: 0, y: 0 };
           joyNub.style.transform = `translate(0px, 0px)`;
         }
-        if (t.identifier === touchState.lookId) {
-          touchState.lookId = null;
-        }
+        if (t.identifier === touchState.lookId) touchState.lookId = null;
       }
     };
-    window.addEventListener('touchend', resetTouches);
-    window.addEventListener('touchcancel', resetTouches);
+    window.addEventListener('touchend', endTouch);
+    window.addEventListener('touchcancel', endTouch);
 
-    // Collision Detection
-    function checkPlayerWallCollision(newPos) {
+    function checkCollision(pos) {
       const pBox = new THREE.Box3(
-        new THREE.Vector3(newPos.x - player.radius, 0, newPos.z - player.radius),
-        new THREE.Vector3(newPos.x + player.radius, 3, newPos.z + player.radius)
+        new THREE.Vector3(pos.x - player.radius, 0, pos.z - player.radius),
+        new THREE.Vector3(pos.x + player.radius, 3, pos.z + player.radius)
       );
-
-      for (let box of colliders) {
-        if (pBox.intersectsBox(box)) {
-          return true;
-        }
+      for (let b of colliders) {
+        if (pBox.intersectsBox(b)) return true;
       }
       return false;
     }
 
     function updatePlayerMovement(delta) {
-      if (Game.isPaused) return;
+      if (Game.inVent) return; // Player hidden inside vent
 
       let moveX = 0;
       let moveZ = 0;
-
       if (keys['KeyW'] || keys['ArrowUp']) moveZ -= 1;
       if (keys['KeyS'] || keys['ArrowDown']) moveZ += 1;
       if (keys['KeyA'] || keys['ArrowLeft']) moveX -= 1;
       if (keys['KeyD'] || keys['ArrowRight']) moveX += 1;
 
-      // Mobile joystick input
       if (touchState.moveId !== null) {
-        moveX += touchState.moveVector.x;
-        moveZ += touchState.moveVector.y;
+        moveX += touchState.vec.x;
+        moveZ += touchState.vec.y;
       }
 
-      const inputLen = Math.hypot(moveX, moveZ);
-      if (inputLen > 0.01) {
-        // Normalize
-        const normX = moveX / Math.max(1, inputLen);
-        const normZ = moveZ / Math.max(1, inputLen);
+      const len = Math.hypot(moveX, moveZ);
+      if (len > 0.01) {
+        const nx = moveX / Math.max(1, len);
+        const nz = moveZ / Math.max(1, len);
 
-        // Transform by camera yaw
-        const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
-        const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
-
-        const moveDir = new THREE.Vector3()
-          .addScaledVector(forward, -normZ)
-          .addScaledVector(right, normX)
-          .normalize();
+        const fwd = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+        const side = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+        const moveDir = new THREE.Vector3().addScaledVector(fwd, -nz).addScaledVector(side, nx).normalize();
 
         const step = CONFIG.playerSpeed * delta;
-        const targetPos = player.pos.clone().addScaledVector(moveDir, step);
+        const target = player.pos.clone().addScaledVector(moveDir, step);
 
-        // Slide along X and Z independently for smooth wall sliding
-        const posXAttempt = player.pos.clone();
-        posXAttempt.x = targetPos.x;
-        if (!checkPlayerWallCollision(posXAttempt)) {
-          player.pos.x = targetPos.x;
-        }
+        // Slide check
+        const testX = player.pos.clone();
+        testX.x = target.x;
+        if (!checkCollision(testX)) player.pos.x = target.x;
 
-        const posZAttempt = player.pos.clone();
-        posZAttempt.z = targetPos.z;
-        if (!checkPlayerWallCollision(posZAttempt)) {
-          player.pos.z = targetPos.z;
-        }
+        const testZ = player.pos.clone();
+        testZ.z = target.z;
+        if (!checkCollision(testZ)) player.pos.z = target.z;
 
-        // Footsteps SFX
-        if (performance.now() - player.lastFootstepTime > 320) {
+        if (performance.now() - player.lastStep > 320) {
           Sound.footstep();
-          player.lastFootstepTime = performance.now();
+          player.lastStep = performance.now();
         }
       }
 
-      // Update Camera
       camera.position.set(player.pos.x, player.pos.y, player.pos.z);
-      const euler = new THREE.Euler(player.pitch, player.yaw, 0, 'YXZ');
-      camera.quaternion.setFromEuler(euler);
+      camera.quaternion.setFromEuler(new THREE.Euler(player.pitch, player.yaw, 0, 'YXZ'));
 
-      // Update room badge
-      const room = getRoomName(player.pos);
-      document.getElementById('current-room-text').innerText = room;
+      document.getElementById('current-room-text').innerText = getRoomName(player.pos);
     }
 
     /* =====================================================================
-       BOT AI, WANDERING & IMPOSTOR KILL MECHANIC
+       BOT ROUTINES & AI BEHAVIOR
        ===================================================================== */
+    let botKillCooldown = 20;
+
     function updateBots(delta) {
-      if (Game.isPaused) return;
+      botKillCooldown -= delta;
 
-      // Impostor kill logic cooldown
-      Game.killTimer -= delta;
-
-      bots.forEach((bot, idx) => {
+      bots.forEach((bot) => {
         if (!bot.profile.isAlive) return;
 
-        // Bot leg animation
-        bot.walkAnimTimer += delta * 10;
+        bot.walkAnimTimer += delta * 12;
         if (bot.state === 'walk') {
-          bot.mesh.userData.leftLeg.rotation.x = Math.sin(bot.walkAnimTimer) * 0.6;
-          bot.mesh.userData.rightLeg.rotation.x = -Math.sin(bot.walkAnimTimer) * 0.6;
+          bot.mesh.userData.leftLeg.rotation.x = Math.sin(bot.walkAnimTimer) * 0.7;
+          bot.mesh.userData.rightLeg.rotation.x = -Math.sin(bot.walkAnimTimer) * 0.7;
         } else {
           bot.mesh.userData.leftLeg.rotation.x = 0;
           bot.mesh.userData.rightLeg.rotation.x = 0;
         }
 
-        // Behavior: wander
-        const currentPos = bot.mesh.position;
-        const target = bot.targetPos;
-        const distToTarget = currentPos.distanceTo(target);
+        const bPos = bot.mesh.position;
+        const dist = bPos.distanceTo(bot.targetPos);
 
         if (bot.state === 'walk') {
-          if (distToTarget < 1.2) {
+          if (dist < 1.4) {
             bot.state = 'idle';
-            bot.pauseTimer = 2 + Math.random() * 4;
+            bot.pauseTimer = 2.5 + Math.random() * 4;
           } else {
-            const dir = target.clone().sub(currentPos).normalize();
-            currentPos.addScaledVector(dir, CONFIG.botSpeed * delta);
+            const dir = bot.targetPos.clone().sub(bPos).normalize();
+            bPos.addScaledVector(dir, CONFIG.botSpeed * delta);
             bot.mesh.rotation.y = Math.atan2(dir.x, dir.z);
           }
         } else if (bot.state === 'idle') {
           bot.pauseTimer -= delta;
           if (bot.pauseTimer <= 0) {
-            bot.targetPos = getRandomWaypoint();
+            bot.targetPos = WAYPOINTS[Math.floor(Math.random() * WAYPOINTS.length)].clone();
             bot.state = 'walk';
           }
         }
 
-        // Impostor Kill Check: If this bot is impostor, alone with a victim, kill them!
-        if (bot.profile.isImpostor && Game.killTimer <= 0) {
-          // Check for nearby crewmates (excluding player or including player if alone!)
-          bots.forEach((otherBot) => {
-            if (otherBot !== bot && otherBot.profile.isAlive) {
-              const d = bot.mesh.position.distanceTo(otherBot.mesh.position);
-              // Only kill if no player is watching right in the same room
-              const playerDist = player.pos.distanceTo(otherBot.mesh.position);
-              if (d < 3.0 && playerDist > 14) {
-                killCrewmate(otherBot.profile);
-                Game.killTimer = CONFIG.killCooldownMax;
+        // Impostor Bot Auto-Kill
+        if (bot.profile.isImpostor && botKillCooldown <= 0) {
+          bots.forEach((other) => {
+            if (other !== bot && other.profile.isAlive) {
+              const d = bPos.distanceTo(other.mesh.position);
+              const pDist = player.pos.distanceTo(other.mesh.position);
+              // Only kill if player isn't staring right at them
+              if (d < 3.2 && pDist > 16) {
+                eliminateCrewmate(other.profile);
+                botKillCooldown = CONFIG.killCooldownTime;
               }
             }
           });
@@ -1528,126 +1951,239 @@
       });
     }
 
-    function killCrewmate(profile) {
-      profile.isAlive = false;
+    function eliminateCrewmate(victimProfile) {
+      victimProfile.isAlive = false;
       Sound.kill();
 
-      // Find the bot's mesh and hide it
-      const botObj = bots.find(b => b.profile.id === profile.id);
-      if (botObj) {
-        botObj.mesh.visible = false;
-        // Spawn dead body prop
-        const deadMesh = createDeadBodyMesh(profile.color);
-        deadMesh.position.copy(botObj.mesh.position);
-        deadMesh.position.y = 0;
-        scene.add(deadMesh);
+      const bot = bots.find(b => b.profile.id === victimProfile.id);
+      if (bot) {
+        bot.mesh.visible = false;
+        const deadProp = createDeadBodyProp(victimProfile.hex);
+        deadProp.position.copy(bot.mesh.position);
+        deadProp.position.y = 0;
+        scene.add(deadProp);
 
         Game.deadBodies.push({
-          profile: profile,
-          mesh: deadMesh,
-          pos: deadMesh.position.clone()
+          profile: victimProfile,
+          mesh: deadProp,
+          pos: deadProp.position.clone()
         });
       }
     }
 
     /* =====================================================================
-       INTERACTION SYSTEM & TASKS
+       IMPOSTOR ACTIONS: KILL, VENT, SABOTAGE
        ===================================================================== */
-    let currentInteractable = null;
-    let nearbyDeadBody = null;
+    function updateImpostorUI(delta) {
+      if (Game.killCooldown > 0) {
+        Game.killCooldown -= delta;
+        document.getElementById('kill-cd-text').innerText = Math.ceil(Game.killCooldown);
+        document.getElementById('btn-kill').disabled = true;
+      } else {
+        document.getElementById('kill-cd-text').innerText = '';
+        document.getElementById('btn-kill').disabled = false;
+      }
 
-    function checkInteractions() {
-      if (Game.isPaused) return;
+      // Handle active Sabotage Countdown
+      if (Game.sabotage === 'O2') {
+        Game.sabotageTimer -= delta;
+        document.getElementById('action-prompt').innerText = `⚠️ CRITICAL O2 DEPLETION: ${Math.ceil(Game.sabotageTimer)}s`;
+        document.getElementById('action-prompt').style.display = 'block';
+        if (Game.sabotageTimer <= 0) {
+          triggerGameOver(Game.playerIsImpostor, 'Oxygen reached zero! Impostor wins by sabotage!');
+        }
+      }
+    }
+
+    function attemptKill() {
+      if (!Game.playerIsImpostor || Game.killCooldown > 0 || Game.inVent) return;
+
+      // Find closest alive bot
+      let nearestBot = null;
+      let minD = 4.2;
+
+      bots.forEach(b => {
+        if (b.profile.isAlive) {
+          const d = player.pos.distanceTo(b.mesh.position);
+          if (d < minD) {
+            minD = d;
+            nearestBot = b;
+          }
+        }
+      });
+
+      if (nearestBot) {
+        playKillCutscene(nearestBot.profile);
+        eliminateCrewmate(nearestBot.profile);
+        Game.killCooldown = CONFIG.killCooldownTime;
+
+        // Check if Impostor won by parity
+        const aliveCrew = CREW_PROFILES.filter(p => p.isAlive && !p.isImpostor).length;
+        if (aliveCrew <= 1) {
+          setTimeout(() => triggerGameOver(true, 'Impostor eliminated the crew! Impostor Victory!'), 1400);
+        }
+      }
+    }
+
+    function playKillCutscene(victim) {
+      const cutscene = document.getElementById('kill-cutscene');
+      cutscene.style.display = 'flex';
+      Sound.kill();
+
+      setTimeout(() => {
+        cutscene.style.display = 'none';
+      }, 1000);
+    }
+
+    function attemptVent() {
+      if (!Game.playerIsImpostor) return;
+
+      // Check proximity to any vent
+      let nearVentIdx = -1;
+      VENTS.forEach((v, idx) => {
+        if (player.pos.distanceTo(v.pos) < 3.2) nearVentIdx = idx;
+      });
+
+      if (nearVentIdx !== -1) {
+        Sound.vent();
+        if (!Game.inVent) {
+          // Hop INTO vent
+          Game.inVent = true;
+          Game.currentVentIdx = nearVentIdx;
+          player.pos.y = -5.0; // Hide underground
+          document.getElementById('btn-vent').innerText = 'EXIT VENT';
+        } else {
+          // Cycle to next vent or exit
+          Game.currentVentIdx = (Game.currentVentIdx + 1) % VENTS.length;
+          const nextV = VENTS[Game.currentVentIdx];
+          player.pos.set(nextV.pos.x, 1.8, nextV.pos.z);
+          Game.inVent = false;
+          document.getElementById('btn-vent').innerText = 'VENT';
+        }
+      }
+    }
+
+    function openSabotageModal() {
+      openModal('sabotage-modal');
+    }
+
+    function triggerSabotage(type) {
+      closeAllModals();
+      Sound.alarm();
+      Game.sabotage = type;
+      if (type === 'O2') {
+        Game.sabotageTimer = 40;
+        document.getElementById('sabotage-overlay').style.display = 'block';
+      } else if (type === 'LIGHTS') {
+        Game.lightsOut = true;
+        scene.fog.density = 0.08;
+        ambientLight.intensity = 0.15;
+        setTimeout(() => {
+          Game.lightsOut = false;
+          scene.fog.density = 0.022;
+          ambientLight.intensity = 0.7;
+        }, 15000);
+      }
+    }
+
+    /* =====================================================================
+       INTERACTION PROMPTS & HUD CHECKS
+       ===================================================================== */
+    let activeInteractable = null;
+    let nearbyBody = null;
+
+    function checkInteractionProximity() {
+      if (Game.isPaused || Game.inVent) return;
 
       const pPos = player.pos;
-      const promptEl = document.getElementById('action-prompt');
+      const prompt = document.getElementById('action-prompt');
       const useBtn = document.getElementById('btn-use');
-      const reportBtn = document.getElementById('btn-report');
+      const repBtn = document.getElementById('btn-report');
+      const killBtn = document.getElementById('btn-kill');
+      const ventBtn = document.getElementById('btn-vent');
+      const sabBtn = document.getElementById('btn-sabotage');
 
-      // Check nearby interactables (tasks or cafeteria button)
-      let foundInteract = null;
+      // Dead Body check
+      nearbyBody = null;
+      for (let b of Game.deadBodies) {
+        if (pPos.distanceTo(b.pos) < 5.0) {
+          nearbyBody = b;
+          break;
+        }
+      }
+      repBtn.style.display = nearbyBody ? 'flex' : 'none';
+
+      // Impostor UI buttons
+      if (Game.playerIsImpostor) {
+        killBtn.style.display = 'flex';
+        ventBtn.style.display = 'flex';
+        sabBtn.style.display = 'flex';
+      }
+
+      // Check task/emergency interactable
+      activeInteractable = null;
       for (let item of interactables) {
-        const d = pPos.distanceTo(item.pos);
-        if (d <= item.radius) {
-          foundInteract = item;
+        if (pPos.distanceTo(item.pos) <= item.radius) {
+          activeInteractable = item;
           break;
         }
       }
 
-      currentInteractable = foundInteract;
-      if (currentInteractable) {
-        promptEl.style.display = 'block';
-        promptEl.innerText = `${currentInteractable.name}`;
+      if (activeInteractable) {
+        prompt.style.display = 'block';
+        prompt.innerText = activeInteractable.name;
         useBtn.style.display = 'flex';
-      } else {
-        promptEl.style.display = 'none';
+      } else if (!Game.sabotage) {
+        prompt.style.display = 'none';
         useBtn.style.display = 'none';
-      }
-
-      // Check nearby dead body for REPORT button
-      nearbyDeadBody = null;
-      for (let body of Game.deadBodies) {
-        const d = pPos.distanceTo(body.pos);
-        if (d < 5.0) {
-          nearbyDeadBody = body;
-          break;
-        }
-      }
-
-      if (nearbyDeadBody) {
-        reportBtn.style.display = 'flex';
-      } else {
-        reportBtn.style.display = 'none';
       }
     }
 
     function handlePlayerInteract() {
-      if (nearbyDeadBody) {
-        triggerReportMeeting(nearbyDeadBody);
+      if (nearbyBody) {
+        triggerReportMeeting(nearbyBody);
         return;
       }
-      if (currentInteractable) {
-        currentInteractable.action();
+      if (activeInteractable) {
+        activeInteractable.action();
       }
     }
 
     document.getElementById('action-prompt').addEventListener('click', handlePlayerInteract);
     document.getElementById('btn-use').addEventListener('click', handlePlayerInteract);
-    document.getElementById('btn-report').addEventListener('click', () => {
-      if (nearbyDeadBody) triggerReportMeeting(nearbyDeadBody);
-    });
+    document.getElementById('btn-report').addEventListener('click', () => { if (nearbyBody) triggerReportMeeting(nearbyBody); });
+    document.getElementById('btn-kill').addEventListener('click', attemptKill);
+    document.getElementById('btn-vent').addEventListener('click', attemptVent);
+    document.getElementById('btn-sabotage').addEventListener('click', openSabotageModal);
 
     function updateTaskHUD() {
-      let completed = 0;
-      if (Game.tasks.wires) completed++;
-      if (Game.tasks.scan) completed++;
-      if (Game.tasks.download) completed++;
-      Game.tasksCompletedCount = completed;
+      let count = 0;
+      if (Game.tasks.wires) count++;
+      if (Game.tasks.scan) count++;
+      if (Game.tasks.card) count++;
+      if (Game.tasks.download) count++;
+      if (Game.tasks.shields) count++;
 
-      const percent = (completed / 3) * 100;
-      document.getElementById('task-progress').style.width = percent + '%';
-      document.getElementById('task-count-text').innerText = `${completed} / 3`;
+      const pct = (count / 5) * 100;
+      document.getElementById('task-progress').style.width = pct + '%';
+      document.getElementById('task-count-text').innerText = `${count} / 5`;
 
-      if (completed >= 3) {
-        setTimeout(() => triggerGameOver(true, 'All ship tasks have been completed!'), 500);
+      if (count >= 5) {
+        setTimeout(() => triggerGameOver(true, 'All ship repairs completed! Crewmates Win!'), 600);
       }
     }
 
-    /* --- TASK 1: WIRING --- */
+    /* =====================================================================
+       MINIGAME TASKS IMPLEMENTATIONS
+       ===================================================================== */
+    // 1. WIRING TASK
     const WIRE_COLORS = ['#ef4444', '#3b82f6', '#eab308', '#ec4899'];
     let selectedLeftPin = null;
     let connectedWires = {};
 
     function openWiresTask() {
-      if (Game.tasks.wires) {
-        alert('Electrical Wiring is already fixed!');
-        return;
-      }
+      if (Game.tasks.wires) return alert('Electrical wires already fixed!');
       openModal('task-wires-modal');
-      initWiresUI();
-    }
-
-    function initWiresUI() {
       const leftCol = document.getElementById('wires-left');
       const rightCol = document.getElementById('wires-right');
       const svg = document.getElementById('wire-svg');
@@ -1657,72 +2193,57 @@
       connectedWires = {};
       selectedLeftPin = null;
 
-      const leftShuffled = [...WIRE_COLORS];
+      const leftShuffled = [...WIRE_COLORS].sort(() => Math.random() - 0.5);
       const rightShuffled = [...WIRE_COLORS].sort(() => Math.random() - 0.5);
 
-      leftShuffled.forEach((col, i) => {
+      leftShuffled.forEach(col => {
         const pin = document.createElement('div');
-        pin.className = 'wire-pin';
-        pin.style.background = col;
+        pin.style.cssText = `width:30px; height:30px; border-radius:8px; background:${col}; border:3px solid #fff; cursor:pointer;`;
         pin.dataset.color = col;
-        pin.dataset.side = 'left';
-        pin.onclick = () => selectLeftWire(pin);
+        pin.onclick = () => {
+          if (connectedWires[col]) return;
+          selectedLeftPin = pin;
+          Sound.interact();
+        };
         leftCol.appendChild(pin);
       });
 
-      rightShuffled.forEach((col, i) => {
+      rightShuffled.forEach(col => {
         const pin = document.createElement('div');
-        pin.className = 'wire-pin';
-        pin.style.background = col;
+        pin.style.cssText = `width:30px; height:30px; border-radius:8px; background:${col}; border:3px solid #fff; cursor:pointer;`;
         pin.dataset.color = col;
-        pin.dataset.side = 'right';
-        pin.onclick = () => selectRightWire(pin);
+        pin.onclick = () => {
+          if (!selectedLeftPin) return;
+          if (selectedLeftPin.dataset.color === col) {
+            drawSvgLine(selectedLeftPin, pin, col);
+            connectedWires[col] = true;
+            selectedLeftPin = null;
+            Sound.interact();
+
+            if (Object.keys(connectedWires).length === 4) {
+              Game.tasks.wires = true;
+              document.getElementById('task-item-wires').classList.add('done');
+              Sound.taskDone();
+              updateTaskHUD();
+              setTimeout(closeAllModals, 600);
+            }
+          } else {
+            Sound.vote();
+            selectedLeftPin = null;
+          }
+        };
         rightCol.appendChild(pin);
       });
     }
 
-    function selectLeftWire(pin) {
-      if (connectedWires[pin.dataset.color]) return;
-      document.querySelectorAll('#wires-left .wire-pin').forEach(p => p.classList.remove('active'));
-      pin.classList.add('active');
-      selectedLeftPin = pin;
-      Sound.interact();
-    }
-
-    function selectRightWire(pin) {
-      if (!selectedLeftPin) return;
-      if (selectedLeftPin.dataset.color === pin.dataset.color) {
-        // Match! Draw SVG line
-        drawWireLine(selectedLeftPin, pin, pin.dataset.color);
-        connectedWires[pin.dataset.color] = true;
-        selectedLeftPin.classList.remove('active');
-        selectedLeftPin = null;
-        Sound.interact();
-
-        // Check complete
-        if (Object.keys(connectedWires).length === 4) {
-          Game.tasks.wires = true;
-          document.getElementById('task-todo-wires').classList.add('done');
-          Sound.taskDone();
-          updateTaskHUD();
-          setTimeout(() => closeAllModals(), 600);
-        }
-      } else {
-        // Mismatch
-        Sound.vote();
-        selectedLeftPin.classList.remove('active');
-        selectedLeftPin = null;
-      }
-    }
-
-    function drawWireLine(pin1, pin2, color) {
+    function drawSvgLine(p1, p2, color) {
       const board = document.getElementById('wire-board').getBoundingClientRect();
-      const b1 = pin1.getBoundingClientRect();
-      const b2 = pin2.getBoundingClientRect();
-      const x1 = b1.left + b1.width / 2 - board.left;
-      const y1 = b1.top + b1.height / 2 - board.top;
-      const x2 = b2.left + b2.width / 2 - board.left;
-      const y2 = b2.top + b2.height / 2 - board.top;
+      const b1 = p1.getBoundingClientRect();
+      const b2 = p2.getBoundingClientRect();
+      const x1 = b1.left + 15 - board.left;
+      const y1 = b1.top + 15 - board.top;
+      const x2 = b2.left + 15 - board.left;
+      const y2 = b2.top + 15 - board.top;
 
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('x1', x1);
@@ -1730,106 +2251,149 @@
       line.setAttribute('x2', x2);
       line.setAttribute('y2', y2);
       line.setAttribute('stroke', color);
-      line.setAttribute('stroke-width', '7');
+      line.setAttribute('stroke-width', '8');
       line.setAttribute('stroke-linecap', 'round');
       document.getElementById('wire-svg').appendChild(line);
     }
 
-    /* --- TASK 2: MEDBAY SCAN --- */
+    // 2. MEDBAY SCAN
     let scanInterval = null;
     function openScanTask() {
-      if (Game.tasks.scan) {
-        alert('MedBay Scan already completed!');
-        return;
-      }
+      if (Game.tasks.scan) return alert('Biometric scan already complete!');
       openModal('task-scan-modal');
-      const bar = document.getElementById('scan-progress-bar');
-      bar.style.width = '0%';
-      document.getElementById('scan-status-text').innerText = 'Step on scanner and press Begin Scan.';
+      document.getElementById('scan-progress-bar').style.width = '0%';
       document.getElementById('btn-run-scan').disabled = false;
     }
-
     document.getElementById('btn-run-scan').addEventListener('click', () => {
       const btn = document.getElementById('btn-run-scan');
       btn.disabled = true;
-      const bar = document.getElementById('scan-progress-bar');
-      const text = document.getElementById('scan-status-text');
-      let progress = 0;
-      text.innerText = 'Scanning biometrics: Height 3\'6", Weight 92lbs, Blood Type: O+';
+      let p = 0;
       Sound.interact();
-
       if (scanInterval) clearInterval(scanInterval);
       scanInterval = setInterval(() => {
-        progress += 4;
-        bar.style.width = progress + '%';
-        if (progress % 20 === 0) Sound.footstep();
-
-        if (progress >= 100) {
+        p += 5;
+        document.getElementById('scan-progress-bar').style.width = p + '%';
+        if (p % 20 === 0) Sound.footstep();
+        if (p >= 100) {
           clearInterval(scanInterval);
-          text.innerText = 'Scan Complete! Identity verified as Crewmate.';
           Game.tasks.scan = true;
-          document.getElementById('task-todo-scan').classList.add('done');
+          document.getElementById('task-item-scan').classList.add('done');
           Sound.taskDone();
           updateTaskHUD();
-          setTimeout(() => closeAllModals(), 800);
+          setTimeout(closeAllModals, 600);
+        }
+      }, 110);
+    });
+
+    // 3. ADMIN SWIPE CARD
+    let cardDragging = false;
+    let swipeStart = 0;
+    function openCardTask() {
+      if (Game.tasks.card) return alert('Card already verified!');
+      openModal('task-card-modal');
+      const card = document.getElementById('wallet-card');
+      card.style.transform = 'translateX(0px)';
+      document.getElementById('card-status-text').innerText = 'Please swipe card from left to right.';
+    }
+
+    const cardEl = document.getElementById('wallet-card');
+    cardEl.addEventListener('mousedown', (e) => {
+      cardDragging = true;
+      swipeStart = performance.now();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!cardDragging) return;
+      cardDragging = false;
+      const duration = performance.now() - swipeStart;
+      if (duration > 350 && duration < 900) {
+        document.getElementById('card-status-text').innerText = 'Accepted. Thank you!';
+        Game.tasks.card = true;
+        document.getElementById('task-item-card').classList.add('done');
+        Sound.taskDone();
+        updateTaskHUD();
+        setTimeout(closeAllModals, 700);
+      } else if (duration <= 350) {
+        document.getElementById('card-status-text').innerText = 'Too fast. Try again!';
+        Sound.vote();
+        cardEl.style.transform = 'translateX(0px)';
+      } else {
+        document.getElementById('card-status-text').innerText = 'Too slow. Try again!';
+        Sound.vote();
+        cardEl.style.transform = 'translateX(0px)';
+      }
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!cardDragging) return;
+      cardEl.style.transform = 'translateX(120px)';
+    });
+
+    // 4. DOWNLOAD DATA
+    let dlInterval = null;
+    function openDownloadTask() {
+      if (Game.tasks.download) return alert('Ship logs already uploaded!');
+      openModal('task-download-modal');
+      document.getElementById('download-progress-bar').style.width = '0%';
+      document.getElementById('btn-run-download').disabled = false;
+    }
+    document.getElementById('btn-run-download').addEventListener('click', () => {
+      document.getElementById('btn-run-download').disabled = true;
+      let p = 0;
+      Sound.interact();
+      if (dlInterval) clearInterval(dlInterval);
+      dlInterval = setInterval(() => {
+        p += 5;
+        document.getElementById('download-progress-bar').style.width = p + '%';
+        if (p >= 100) {
+          clearInterval(dlInterval);
+          Game.tasks.download = true;
+          document.getElementById('task-item-download').classList.add('done');
+          Sound.taskDone();
+          updateTaskHUD();
+          setTimeout(closeAllModals, 600);
         }
       }, 100);
     });
 
-    /* --- TASK 3: CAFETERIA DOWNLOAD --- */
-    let downloadInterval = null;
-    function openDownloadTask() {
-      if (Game.tasks.download) {
-        alert('Telemetry already downloaded!');
-        return;
+    // 5. SHIELDS TASK
+    function openShieldsTask() {
+      if (Game.tasks.shields) return alert('Shields already primed!');
+      openModal('task-shields-modal');
+      const grid = document.getElementById('shields-grid-box');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < 7; i++) {
+        const hex = document.createElement('div');
+        hex.className = 'shield-hex';
+        hex.onclick = () => {
+          hex.classList.add('prime');
+          Sound.interact();
+          const allPrime = document.querySelectorAll('.shield-hex.prime').length;
+          if (allPrime === 7) {
+            Game.tasks.shields = true;
+            document.getElementById('task-item-shields').classList.add('done');
+            Sound.taskDone();
+            updateTaskHUD();
+            setTimeout(closeAllModals, 600);
+          }
+        };
+        grid.appendChild(hex);
       }
-      openModal('task-download-modal');
-      const bar = document.getElementById('download-progress-bar');
-      bar.style.width = '0%';
-      document.getElementById('download-status-text').innerText = 'Ready to download diagnostic files.';
-      document.getElementById('btn-run-download').disabled = false;
     }
 
-    document.getElementById('btn-run-download').addEventListener('click', () => {
-      const btn = document.getElementById('btn-run-download');
-      btn.disabled = true;
-      const bar = document.getElementById('download-progress-bar');
-      const text = document.getElementById('download-status-text');
-      let progress = 0;
-      text.innerText = 'Downloading ship logs...';
-      Sound.interact();
-
-      if (downloadInterval) clearInterval(downloadInterval);
-      downloadInterval = setInterval(() => {
-        progress += 5;
-        bar.style.width = progress + '%';
-        if (progress >= 100) {
-          clearInterval(downloadInterval);
-          text.innerText = 'Download 100% Complete!';
-          Game.tasks.download = true;
-          document.getElementById('task-todo-download').classList.add('done');
-          Sound.taskDone();
-          updateTaskHUD();
-          setTimeout(() => closeAllModals(), 800);
-        }
-      }, 120);
-    });
-
     /* =====================================================================
-       EMERGENCY MEETING, AI CHAT & VOTING
+       EMERGENCY MEETINGS, SMART CHAT & EJECTION
        ===================================================================== */
     let meetingCountdown = null;
     let votesCast = {};
 
     function triggerEmergencyMeeting() {
-      startMeeting('EMERGENCY MEETING CALLED', 'A crew member called a meeting at the table!');
+      initiateMeeting('EMERGENCY MEETING CALLED', 'A crewmate called an emergency meeting at the table!');
+    }
+    function triggerReportMeeting(dead) {
+      initiateMeeting('DEAD BODY REPORTED!', `${dead.profile.name} was found dead in ${getRoomName(dead.pos)}!`);
     }
 
-    function triggerReportMeeting(deadBody) {
-      startMeeting(`DEAD BODY REPORTED!`, `${deadBody.profile.name} was found dead in ${getRoomName(deadBody.pos)}!`);
-    }
-
-    function startMeeting(title, logInfo) {
+    function initiateMeeting(title, log) {
       Game.isPaused = true;
       if (document.exitPointerLock) document.exitPointerLock();
 
@@ -1837,38 +2401,32 @@
       openModal('meeting-modal');
       document.getElementById('meeting-title').innerText = `🚨 ${title}`;
 
-      // Reset chat & populate initial bots chatter
-      const chatBox = document.getElementById('chat-box');
-      chatBox.innerHTML = '';
-      addChatMessage('SYSTEM', logInfo, '#94a3b8');
+      const chat = document.getElementById('chat-box');
+      chat.innerHTML = '';
+      addChatMessage('SYSTEM', log, '#94a3b8');
 
-      // Populate Crew list
-      renderVotingPanel();
+      renderMeetingVoters();
+      scheduleIntelligentBotChat();
 
-      // Bot dialogue script
-      scheduleBotDialogue();
-
-      // Voting timer
-      let secondsLeft = 25;
-      document.getElementById('meeting-timer').innerText = `Voting ends: ${secondsLeft}s`;
+      let sec = 30;
+      document.getElementById('meeting-timer').innerText = `Voting ends: ${sec}s`;
       if (meetingCountdown) clearInterval(meetingCountdown);
-
       meetingCountdown = setInterval(() => {
-        secondsLeft--;
-        document.getElementById('meeting-timer').innerText = `Voting ends: ${secondsLeft}s`;
-        if (secondsLeft <= 0) {
+        sec--;
+        document.getElementById('meeting-timer').innerText = `Voting ends: ${sec}s`;
+        if (sec <= 0) {
           clearInterval(meetingCountdown);
           tallyVotes();
         }
       }, 1000);
     }
 
-    function renderVotingPanel() {
-      const listEl = document.getElementById('crew-vote-list');
-      listEl.innerHTML = '';
+    function renderMeetingVoters() {
+      const list = document.getElementById('crew-vote-list');
+      list.innerHTML = '';
       votesCast = {};
 
-      CREW_PROFILES.forEach((p) => {
+      CREW_PROFILES.forEach(p => {
         const row = document.createElement('div');
         row.className = `crew-row ${p.isAlive ? '' : 'dead'}`;
 
@@ -1878,6 +2436,7 @@
         const dot = document.createElement('div');
         dot.className = 'crew-avatar';
         dot.style.background = p.color;
+        dot.innerText = p.isAlive ? '👨‍🚀' : '☠️';
 
         const name = document.createElement('div');
         name.className = 'crew-name';
@@ -1887,243 +2446,318 @@
         info.appendChild(name);
         row.appendChild(info);
 
-        if (p.isAlive && p.id !== 'player') {
-          const vBtn = document.createElement('button');
-          vBtn.className = 'vote-btn';
-          vBtn.innerText = 'VOTE';
-          vBtn.onclick = () => playerVote(p.id);
-          row.appendChild(vBtn);
-        } else if (!p.isAlive) {
-          const deadLabel = document.createElement('span');
-          deadLabel.style.color = '#ef4444';
-          deadLabel.style.fontWeight = 'bold';
-          deadLabel.innerText = '☠️ DEAD';
-          row.appendChild(deadLabel);
-        }
+        const vWrap = document.createElement('div');
+        vWrap.className = 'crew-row-votes';
+        vWrap.id = `votes-for-${p.id}`;
+        row.appendChild(vWrap);
 
-        listEl.appendChild(row);
+        if (p.isAlive && p.id !== 'player') {
+          const btn = document.createElement('button');
+          btn.className = 'vote-btn';
+          btn.innerText = 'VOTE';
+          btn.onclick = () => submitPlayerVote(p.id);
+          row.appendChild(btn);
+        }
+        list.appendChild(row);
       });
     }
 
     function addChatMessage(sender, text, color = '#38bdf8') {
-      const chatBox = document.getElementById('chat-box');
+      const box = document.getElementById('chat-box');
       const b = document.createElement('div');
       b.className = 'chat-bubble';
-      b.innerHTML = `<div class="sender" style="color:${color}">${sender}</div><div>${text}</div>`;
-      chatBox.appendChild(b);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      b.innerHTML = `<div class="sender" style="color:${color}">👨‍🚀 ${sender}</div><div>${text}</div>`;
+      box.appendChild(b);
+      box.scrollTop = box.scrollHeight;
       Sound.chat();
     }
 
-    function scheduleBotDialogue() {
+    function quickChat(text) {
+      document.getElementById('chat-input').value = text;
+      sendChatMessage();
+    }
+
+    document.getElementById('btn-send-chat').addEventListener('click', sendChatMessage);
+    document.getElementById('chat-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChatMessage(); });
+
+    function sendChatMessage() {
+      const inp = document.getElementById('chat-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+
+      addChatMessage(CREW_PROFILES[0].name, val, CREW_PROFILES[0].color);
+
+      // AI Contextual Response
+      setTimeout(() => {
+        const aliveBots = CREW_PROFILES.filter(p => p.isBot && p.isAlive);
+        if (aliveBots.length === 0) return;
+        const replier = aliveBots[Math.floor(Math.random() * aliveBots.length)];
+
+        const lower = val.toLowerCase();
+        if (lower.includes('where')) {
+          addChatMessage(replier.name, `I was finishing tasks in ${getRoomName(replier === CREW_PROFILES[1] ? WAYPOINTS[1] : WAYPOINTS[6])}!`, replier.color);
+        } else if (lower.includes('who') || lower.includes('sus')) {
+          const suspect = CREW_PROFILES[Game.impostorIndex];
+          addChatMessage(replier.name, `I think ${suspect.name} was faking wires!`, replier.color);
+        } else if (lower.includes('skip')) {
+          addChatMessage(replier.name, `I'm fine with skipping, not enough proof.`, replier.color);
+        } else {
+          addChatMessage(replier.name, `Let's make sure we don't vote out an innocent crewmate!`, replier.color);
+        }
+      }, 1000);
+    }
+
+    function scheduleIntelligentBotChat() {
       const aliveBots = CREW_PROFILES.filter(p => p.isBot && p.isAlive);
       const impostor = CREW_PROFILES[Game.impostorIndex];
 
       setTimeout(() => {
         if (aliveBots.length > 0) {
-          const b1 = aliveBots[0];
-          addChatMessage(b1.name, 'Where was everyone? I was in ' + (Math.random() > 0.5 ? 'Cafeteria' : 'Electrical') + '.', b1.color);
+          addChatMessage(aliveBots[0].name, 'Where was the body found? Anyone near MedBay?', aliveBots[0].color);
         }
       }, 1200);
 
       setTimeout(() => {
         if (aliveBots.length > 1) {
-          const b2 = aliveBots[1];
-          // If bot is impostor, try to deflect
-          if (b2.isImpostor) {
-            addChatMessage(b2.name, 'I was doing wires! Someone was following me!', b2.color);
+          const b = aliveBots[1];
+          if (b.isImpostor) {
+            addChatMessage(b.name, 'I was in Cafeteria downloading files all the time.', b.color);
           } else {
-            addChatMessage(b2.name, `I saw ${impostor.isAlive ? impostor.name : 'someone'} acting very sus in the hallway!`, b2.color);
+            addChatMessage(b.name, `I saw ${impostor.isAlive ? impostor.name : 'someone'} lingering by the vents!`, b.color);
           }
         }
-      }, 2600);
-
-      setTimeout(() => {
-        if (aliveBots.length > 2) {
-          const b3 = aliveBots[2];
-          addChatMessage(b3.name, 'Let us vote out the impostor or skip if not sure.', b3.color);
-        }
-      }, 4200);
+      }, 2800);
     }
 
-    // Dynamic Player Chat Input
-    document.getElementById('btn-send-chat').addEventListener('click', sendPlayerChat);
-    document.getElementById('chat-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') sendPlayerChat();
-    });
-
-    function sendPlayerChat() {
-      const input = document.getElementById('chat-input');
-      const val = input.value.trim();
-      if (!val) return;
-      input.value = '';
-
-      const playerProfile = CREW_PROFILES[0];
-      addChatMessage(playerProfile.name, val, playerProfile.color);
-
-      // Smart bot responses based on keywords
-      setTimeout(() => {
-        const lower = val.toLowerCase();
-        const aliveBots = CREW_PROFILES.filter(p => p.isBot && p.isAlive);
-        if (aliveBots.length === 0) return;
-        const responder = aliveBots[Math.floor(Math.random() * aliveBots.length)];
-
-        if (lower.includes('who') || lower.includes('where')) {
-          addChatMessage(responder.name, 'I think it could be ' + CREW_PROFILES[Game.impostorIndex].name + '!', responder.color);
-        } else if (lower.includes('red') || lower.includes('blue') || lower.includes('green') || lower.includes('yellow')) {
-          addChatMessage(responder.name, 'Good point, that matches where they were standing.', responder.color);
-        } else if (lower.includes('skip')) {
-          addChatMessage(responder.name, 'Agreed, skipping might be safer for now.', responder.color);
-        } else {
-          addChatMessage(responder.name, 'Keep your eyes open, we need to finish tasks!', responder.color);
-        }
-      }, 1000);
-    }
-
-    function playerVote(votedId) {
-      disableAllVoteButtons();
+    function submitPlayerVote(votedId) {
+      document.querySelectorAll('.vote-btn').forEach(b => b.disabled = true);
+      document.getElementById('btn-skip-vote').disabled = true;
       votesCast['player'] = votedId;
       Sound.vote();
 
-      // Bot random votes
-      simulateBotVotes();
-    }
-
-    document.getElementById('btn-skip-vote').addEventListener('click', () => {
-      disableAllVoteButtons();
-      votesCast['player'] = 'skip';
-      Sound.vote();
-      simulateBotVotes();
-    });
-
-    function disableAllVoteButtons() {
-      document.querySelectorAll('.vote-btn').forEach(b => b.disabled = true);
-      document.getElementById('btn-skip-vote').disabled = true;
-    }
-
-    function simulateBotVotes() {
-      // Bots cast votes
+      // Simulate bot votes
       CREW_PROFILES.filter(p => p.isBot && p.isAlive).forEach(b => {
-        // Bias towards voting the real impostor slightly, or skip
-        const aliveCandidates = CREW_PROFILES.filter(c => c.isAlive).map(c => c.id);
-        aliveCandidates.push('skip');
-
+        const pool = CREW_PROFILES.filter(c => c.isAlive).map(c => c.id);
+        pool.push('skip');
         if (b.isImpostor) {
-          // Impostor votes a crewmate
-          const crewTargets = aliveCandidates.filter(id => id !== b.id && id !== 'skip');
-          votesCast[b.id] = crewTargets[Math.floor(Math.random() * crewTargets.length)] || 'skip';
+          const targets = pool.filter(id => id !== b.id && id !== 'skip');
+          votesCast[b.id] = targets[Math.floor(Math.random() * targets.length)] || 'skip';
         } else {
-          // Crewmate bot might suspect the impostor with 45% chance
-          if (Math.random() < 0.45 && CREW_PROFILES[Game.impostorIndex].isAlive) {
+          // Crewmates have 50% chance to suspect impostor
+          if (Math.random() < 0.5 && CREW_PROFILES[Game.impostorIndex].isAlive) {
             votesCast[b.id] = CREW_PROFILES[Game.impostorIndex].id;
           } else {
-            votesCast[b.id] = aliveCandidates[Math.floor(Math.random() * aliveCandidates.length)];
+            votesCast[b.id] = pool[Math.floor(Math.random() * pool.length)];
           }
         }
       });
 
-      // Tally immediately after player voted
       if (meetingCountdown) clearInterval(meetingCountdown);
       setTimeout(tallyVotes, 1200);
     }
 
-    function tallyVotes() {
-      const counts = {};
-      Object.values(votesCast).forEach(v => {
-        counts[v] = (counts[v] || 0) + 1;
-      });
+    document.getElementById('btn-skip-vote').addEventListener('click', () => {
+      submitPlayerVote('skip');
+    });
 
-      let highestVotes = 0;
-      let ejectedId = null;
+    function tallyVotes() {
+      const tally = {};
+      Object.values(votesCast).forEach(v => tally[v] = (tally[v] || 0) + 1);
+
+      let maxV = 0;
+      let ejected = null;
       let tie = false;
 
-      for (let target in counts) {
-        if (counts[target] > highestVotes) {
-          highestVotes = counts[target];
-          ejectedId = target;
+      for (let t in tally) {
+        if (tally[t] > maxV) {
+          maxV = tally[t];
+          ejected = t;
           tie = false;
-        } else if (counts[target] === highestVotes) {
+        } else if (tally[t] === maxV) {
           tie = true;
         }
       }
 
       closeAllModals();
 
-      if (tie || !ejectedId || ejectedId === 'skip') {
-        showEjectionBanner('No one was ejected. (Tie or Skipped)');
-        resumeAfterMeeting();
+      if (tie || !ejected || ejected === 'skip') {
+        playEjectionCinematic(null);
       } else {
-        const victim = CREW_PROFILES.find(p => p.id === ejectedId);
+        const victim = CREW_PROFILES.find(p => p.id === ejected);
         victim.isAlive = false;
-
-        // Hide model if bot
-        const botObj = bots.find(b => b.profile.id === victim.id);
-        if (botObj) botObj.mesh.visible = false;
-
-        const isImp = victim.isImpostor;
-        const bannerText = `${victim.name} was ejected.<br><span style="color:${isImp ? '#42ff84' : '#ef4444'}">${isImp ? 'They were The Impostor!' : 'They were NOT The Impostor.'}</span>`;
-        showEjectionBanner(bannerText);
-
-        setTimeout(() => {
-          if (isImp) {
-            triggerGameOver(true, 'The Impostor was successfully identified and ejected!');
-          } else {
-            // Check remaining crew
-            const aliveCount = CREW_PROFILES.filter(p => p.isAlive).length;
-            if (aliveCount <= 2) {
-              triggerGameOver(false, 'The Impostor overpowered the remaining crew!');
-            } else {
-              resumeAfterMeeting();
-            }
-          }
-        }, 3200);
+        const bObj = bots.find(b => b.profile.id === victim.id);
+        if (bObj) bObj.mesh.visible = false;
+        playEjectionCinematic(victim);
       }
     }
 
-    function showEjectionBanner(html) {
-      const banner = document.getElementById('ejection-banner');
-      banner.innerHTML = html;
-      banner.style.display = 'block';
-      setTimeout(() => {
-        banner.style.display = 'none';
-      }, 3000);
-    }
+    function playEjectionCinematic(victim) {
+      const screen = document.getElementById('ejection-cutscene');
+      const text = document.getElementById('ejection-banner-text');
+      screen.style.display = 'flex';
+      Sound.eject();
 
-    function resumeAfterMeeting() {
+      if (!victim) {
+        text.innerHTML = 'No one was ejected.<br>(Skipped / Tie)';
+      } else {
+        const wasImp = victim.isImpostor;
+        text.innerHTML = `${victim.name} was ejected.<br><span style="color:${wasImp ? '#22c55e' : '#ef4444'}">${wasImp ? 'They were The Impostor!' : 'They were NOT The Impostor.'}</span>`;
+      }
+
       setTimeout(() => {
-        Game.isPaused = false;
-        // Reset player position back to cafeteria table
-        player.pos.set(0, 1.8, -10);
-      }, 3000);
+        screen.style.display = 'none';
+
+        if (victim && victim.isImpostor) {
+          triggerGameOver(true, 'The Impostor was successfully identified and ejected into space!');
+        } else {
+          const aliveCrew = CREW_PROFILES.filter(p => p.isAlive && !p.isImpostor).length;
+          if (aliveCrew <= 1) {
+            triggerGameOver(false, 'The Impostor has overpowered the remaining crew!');
+          } else {
+            // Respawn players at Cafeteria
+            player.pos.set(0, 1.8, -16);
+            Game.isPaused = false;
+          }
+        }
+      }, 5000);
     }
 
     /* =====================================================================
-       MODAL SYSTEM & GAME SCREENS
+       2D RADAR & FULLSCREEN MAP
+       ===================================================================== */
+    const miniCanvas = document.getElementById('minimap');
+    const miniCtx = miniCanvas.getContext('2d');
+    const bigCanvas = document.getElementById('big-map-canvas');
+    const bigCtx = bigCanvas.getContext('2d');
+
+    function drawMapOnCanvas(ctx, w, h, isBig = false) {
+      ctx.clearRect(0, 0, w, h);
+      const toX = (wx) => ((wx + 38) / 76) * w;
+      const toY = (wz) => ((wz + 38) / 76) * h;
+
+      // Draw Ship Rooms
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = isBig ? 3 : 1.5;
+
+      // Cafeteria
+      ctx.fillRect(toX(-17), toY(-35), (34/76)*w, (26/76)*h);
+      ctx.strokeRect(toX(-17), toY(-35), (34/76)*w, (26/76)*h);
+
+      // Corridor
+      ctx.fillRect(toX(-6), toY(-8), (12/76)*w, (24/76)*h);
+
+      // MedBay
+      ctx.fillRect(toX(-35), toY(10), (22/76)*w, (20/76)*h);
+      ctx.strokeRect(toX(-35), toY(10), (22/76)*w, (20/76)*h);
+
+      // Electrical
+      ctx.fillRect(toX(13), toY(10), (22/76)*w, (20/76)*h);
+      ctx.strokeRect(toX(13), toY(10), (22/76)*w, (20/76)*h);
+
+      // Admin & Shields
+      ctx.fillRect(toX(15), toY(-10), (18/76)*w, (16/76)*h);
+      ctx.fillRect(toX(-33), toY(-10), (18/76)*w, (16/76)*h);
+
+      // Room Labels on Big Map
+      if (isBig) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 14px Fredoka One';
+        ctx.fillText('CAFETERIA', toX(-6), toY(-22));
+        ctx.fillText('MEDBAY', toX(-28), toY(20));
+        ctx.fillText('ELECTRICAL', toX(18), toY(20));
+        ctx.fillText('ADMIN', toX(20), toY(-2));
+        ctx.fillText('SHIELDS', toX(-28), toY(-2));
+      }
+
+      // Draw Tasks / Yellow Exclamation marks
+      ctx.fillStyle = '#facc15';
+      interactables.forEach(t => {
+        if (t.id !== 'emergency-button') {
+          ctx.beginPath();
+          ctx.arc(toX(t.pos.x), toY(t.pos.z), isBig ? 6 : 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Draw Vents (if impostor)
+      if (Game.playerIsImpostor) {
+        ctx.fillStyle = '#ef4444';
+        VENTS.forEach(v => {
+          ctx.beginPath();
+          ctx.arc(toX(v.pos.x), toY(v.pos.z), isBig ? 6 : 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Draw Bots (Admin map view or radar)
+      bots.forEach(b => {
+        if (b.profile.isAlive) {
+          ctx.fillStyle = b.profile.color;
+          ctx.beginPath();
+          ctx.arc(toX(b.mesh.position.x), toY(b.mesh.position.z), isBig ? 5 : 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Draw Player
+      ctx.fillStyle = '#00f0ff';
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(toX(player.pos.x), toY(player.pos.z), isBig ? 7 : 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function toggleBigMap() {
+      const modal = document.getElementById('big-map-modal');
+      if (modal.style.display === 'flex') {
+        closeBigMap();
+      } else {
+        openModal('big-map-modal');
+        drawMapOnCanvas(bigCtx, 680, 480, true);
+      }
+    }
+    function closeBigMap() {
+      document.getElementById('big-map-modal').style.display = 'none';
+      if (Game.hasStarted && !Game.isGameOver) Game.isPaused = false;
+    }
+
+    miniCanvas.addEventListener('click', toggleBigMap);
+    document.getElementById('btn-map-top').addEventListener('click', toggleBigMap);
+
+    /* =====================================================================
+       MODALS & GAME FLOW
        ===================================================================== */
     function openModal(id) {
       closeAllModals();
       document.getElementById(id).style.display = 'flex';
-      Game.activeModal = id;
       Game.isPaused = true;
       if (document.exitPointerLock) document.exitPointerLock();
     }
 
     function closeAllModals() {
       document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
-      Game.activeModal = null;
-      if (Game.hasStarted && !Game.isGameOver && !Game.meetingActive) {
-        Game.isPaused = false;
-      }
+      document.getElementById('big-map-modal').style.display = 'none';
+      if (Game.hasStarted && !Game.isGameOver) Game.isPaused = false;
     }
 
-    function triggerGameOver(isWin, reason) {
+    function selectRole(isImp) {
+      Game.playerIsImpostor = isImp;
+      document.getElementById('tab-crew').classList.toggle('active', !isImp);
+      document.getElementById('tab-imp').classList.toggle('active', isImp);
+    }
+
+    function triggerGameOver(isWin, msg) {
       Game.isGameOver = true;
       Game.isPaused = true;
       if (document.exitPointerLock) document.exitPointerLock();
 
       const title = document.getElementById('gameover-title');
       const desc = document.getElementById('gameover-subtitle');
-      const impText = document.getElementById('impostor-reveal');
+      const impReveal = document.getElementById('impostor-reveal');
 
       if (isWin) {
         Sound.victory();
@@ -2135,125 +2769,84 @@
         title.className = 'screen-title defeat-title';
       }
 
-      desc.innerText = reason;
-      const impostor = CREW_PROFILES[Game.impostorIndex];
-      impText.innerText = `The Impostor was: ${impostor ? impostor.name : 'Unknown'}`;
-
+      desc.innerText = msg;
+      const realImp = CREW_PROFILES.find(p => p.isImpostor);
+      impReveal.innerText = `The Impostor was: ${realImp ? realImp.name : 'Unknown'}`;
       document.getElementById('gameover-modal').style.display = 'flex';
     }
 
-    // Buttons on Start / End
     document.getElementById('btn-start-game').addEventListener('click', () => {
       initAudio();
       closeAllModals();
-      Game.hasStarted = true;
-      Game.isPaused = false;
-    });
 
-    document.getElementById('btn-restart').addEventListener('click', () => {
-      window.location.reload();
+      // Show Cinematic Role Card
+      const card = document.getElementById('role-reveal-modal');
+      const rTitle = document.getElementById('role-reveal-title');
+      const rDesc = document.getElementById('role-reveal-desc');
+      card.style.display = 'flex';
+
+      if (Game.playerIsImpostor) {
+        rTitle.innerText = 'IMPOSTOR';
+        rTitle.className = 'role-title role-impostor';
+        rDesc.innerText = 'Sabotage and eliminate everyone aboard The Skeld!';
+        Sound.alarm();
+      } else {
+        rTitle.innerText = 'CREWMATE';
+        rTitle.className = 'role-title role-crewmate';
+        rDesc.innerText = 'There is 1 Impostor among us. Complete all tasks or eject them!';
+        Sound.victory();
+      }
+
+      setTimeout(() => {
+        card.style.display = 'none';
+        Game.hasStarted = true;
+        Game.isPaused = false;
+      }, 2500);
     });
 
     document.getElementById('btn-sound').addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       document.getElementById('btn-sound').innerText = `SFX: ${soundEnabled ? 'ON' : 'OFF'}`;
     });
-
-    document.getElementById('btn-how').addEventListener('click', () => {
-      openModal('start-modal');
-    });
+    document.getElementById('btn-restart').addEventListener('click', () => window.location.reload());
 
     /* =====================================================================
-       2D MINIMAP RENDERING
-       ===================================================================== */
-    const minimapCanvas = document.getElementById('minimap');
-    const mmCtx = minimapCanvas.getContext('2d');
-
-    function drawMinimap() {
-      mmCtx.clearRect(0, 0, 150, 120);
-
-      // World bounds mapping (-35 to +35 in X, -30 to +30 in Z)
-      const toMapX = (worldX) => ((worldX + 35) / 70) * 150;
-      const toMapY = (worldZ) => ((worldZ + 30) / 60) * 120;
-
-      // Draw Rooms
-      mmCtx.fillStyle = '#1e293b';
-      // Cafeteria
-      mmCtx.fillRect(toMapX(-16), toMapY(-28), ((32)/70)*150, ((24)/60)*120);
-      // Hallway
-      mmCtx.fillRect(toMapX(-6), toMapY(-4), ((12)/70)*150, ((16)/60)*120);
-      // MedBay
-      mmCtx.fillRect(toMapX(-34), toMapY(8), ((22)/70)*150, ((20)/60)*120);
-      // Electrical
-      mmCtx.fillRect(toMapX(12), toMapY(8), ((22)/70)*150, ((20)/60)*120);
-
-      // Draw Task Markers
-      mmCtx.fillStyle = '#ffdf40';
-      interactables.forEach(task => {
-        if (task.id !== 'emergency-button') {
-          mmCtx.beginPath();
-          mmCtx.arc(toMapX(task.pos.x), toMapY(task.pos.z), 3, 0, Math.PI * 2);
-          mmCtx.fill();
-        }
-      });
-
-      // Draw bots (if alive)
-      bots.forEach(b => {
-        if (b.profile.isAlive) {
-          mmCtx.fillStyle = b.profile.color;
-          mmCtx.beginPath();
-          mmCtx.arc(toMapX(b.mesh.position.x), toMapY(b.mesh.position.z), 2.5, 0, Math.PI * 2);
-          mmCtx.fill();
-        }
-      });
-
-      // Draw Player (Cyan Dot with outline)
-      mmCtx.fillStyle = '#00f0ff';
-      mmCtx.strokeStyle = '#fff';
-      mmCtx.lineWidth = 1.5;
-      mmCtx.beginPath();
-      mmCtx.arc(toMapX(player.pos.x), toMapY(player.pos.z), 4, 0, Math.PI * 2);
-      mmCtx.fill();
-      mmCtx.stroke();
-    }
-
-    /* =====================================================================
-       INITIALIZATION & MAIN GAME LOOP
+       INITIALIZE & RUNTIME LOOP
        ===================================================================== */
     function init() {
-      buildSpaceship();
-      buildCafeteriaTable();
+      buildTheSkeld();
+      buildEmergencyTable();
       buildDownloadConsole();
       buildMedBayScanner();
       buildElectricalPanel();
+      buildAdminCardTerminal();
+      buildShieldsNode();
+      buildVentGrates();
       setupBots();
       updateTaskHUD();
 
-      window.addEventListener('resize', onWindowResize);
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
     }
 
-    function onWindowResize() {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-
-    let lastTime = performance.now();
-
+    let lastFrame = performance.now();
     function animate() {
       requestAnimationFrame(animate);
-
       const now = performance.now();
-      const delta = Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
+      const delta = Math.min((now - lastFrame) / 1000, 0.1);
+      lastFrame = now;
 
       if (!Game.isPaused) {
         updatePlayerMovement(delta);
         updateBots(delta);
-        checkInteractions();
+        checkInteractionProximity();
+        if (Game.playerIsImpostor) updateImpostorUI(delta);
       }
 
-      drawMinimap();
+      drawMapOnCanvas(miniCtx, 180, 140, false);
       renderer.render(scene, camera);
     }
 
