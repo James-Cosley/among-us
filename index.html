@@ -33,7 +33,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #090b10;
+      background: #06080d;
       font-family: 'Fredoka One', cursive, sans-serif;
       color: #fff;
     }
@@ -46,30 +46,23 @@
       height: 100%;
       display: block;
       z-index: 1;
-      background: #07090e;
+      background: #06080d;
+      cursor: crosshair;
     }
 
-    /* Ambient Post-FX - subtle vignette that never blinds the player */
-    #vignette {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 4;
-      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.4);
-    }
-
+    /* Sabotage alarm flash overlay */
     #sabotage-overlay {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
       z-index: 5;
-      background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 35%, rgba(220, 38, 38, 0.45) 90%);
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.05) 40%, rgba(220, 38, 38, 0.35) 90%);
       display: none;
       animation: sabPulse 1s infinite alternate ease-in-out;
     }
     @keyframes sabPulse {
-      0% { opacity: 0.2; }
-      100% { opacity: 0.75; }
+      0% { opacity: 0.15; }
+      100% { opacity: 0.65; }
     }
 
     #death-flash {
@@ -77,7 +70,7 @@
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
       z-index: 60;
-      background: rgba(220, 38, 38, 0.6);
+      background: rgba(220, 38, 38, 0.65);
       opacity: 0;
       transition: opacity 0.25s;
     }
@@ -103,12 +96,12 @@
     }
 
     .task-bar-container {
-      background: rgba(27, 34, 46, 0.94);
-      border: 3px solid #4a576e;
+      background: rgba(24, 32, 45, 0.94);
+      border: 3px solid #475569;
       border-radius: 12px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       width: 380px;
-      max-width: 46vw;
+      max-width: 48vw;
       box-shadow: 0 8px 24px rgba(0,0,0,0.6);
       pointer-events: auto;
     }
@@ -144,10 +137,10 @@
 
     .task-list {
       margin-top: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: 'Nunito', sans-serif;
       font-weight: 800;
-      line-height: 1.4;
+      line-height: 1.45;
       text-shadow: 0 1px 3px rgba(0,0,0,0.9);
     }
     .task-item {
@@ -177,10 +170,10 @@
       gap: 6px;
     }
     .room-badge {
-      background: rgba(30, 39, 53, 0.95);
-      border: 3px solid #57657e;
+      background: rgba(30, 41, 59, 0.95);
+      border: 3px solid #64748b;
       border-radius: 20px;
-      padding: 6px 22px;
+      padding: 6px 24px;
       font-size: 16px;
       letter-spacing: 1.2px;
       color: #ffffff;
@@ -218,8 +211,8 @@
       pointer-events: auto;
     }
     .hud-btn {
-      background: #252d3d;
-      border: 2.5px solid #48566e;
+      background: #242f40;
+      border: 2.5px solid #4a5c78;
       color: #fff;
       padding: 7px 14px;
       border-radius: 12px;
@@ -234,7 +227,7 @@
       transition: transform 0.1s, background 0.15s;
     }
     .hud-btn:hover {
-      background: #364257;
+      background: #36445c;
       border-color: var(--cyan);
       transform: translateY(-2px);
     }
@@ -243,8 +236,8 @@
     /* Action Buttons Cluster */
     .action-buttons-wrap {
       position: absolute;
-      bottom: 20px;
-      right: 20px;
+      bottom: 22px;
+      right: 22px;
       display: flex;
       align-items: flex-end;
       gap: 14px;
@@ -252,8 +245,8 @@
       z-index: 30;
     }
     .big-circle-btn {
-      width: 86px;
-      height: 86px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       border: 4px solid #ffffff;
       color: #ffffff;
@@ -335,9 +328,9 @@
       bottom: 22%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(22, 29, 41, 0.95);
+      background: rgba(22, 30, 44, 0.95);
       border: 3px solid var(--cyan);
-      padding: 9px 24px;
+      padding: 10px 26px;
       border-radius: 30px;
       font-size: 15px;
       letter-spacing: 1px;
@@ -358,12 +351,12 @@
     /* Mini-radar map */
     #minimap {
       position: absolute;
-      bottom: 20px;
-      left: 20px;
-      width: 210px;
-      height: 150px;
-      background: rgba(24, 31, 44, 0.95);
-      border: 3.5px solid #4b586e;
+      bottom: 22px;
+      left: 22px;
+      width: 220px;
+      height: 155px;
+      background: rgba(22, 29, 41, 0.95);
+      border: 3.5px solid #4a5c78;
       border-radius: 16px;
       cursor: pointer;
       pointer-events: auto;
@@ -376,10 +369,10 @@
     }
     .minimap-legend {
       position: absolute;
-      bottom: 176px;
-      left: 20px;
+      bottom: 184px;
+      left: 22px;
       font-size: 11px;
-      background: rgba(24, 31, 44, 0.9);
+      background: rgba(22, 29, 41, 0.9);
       padding: 4px 10px;
       border-radius: 8px;
       color: #cbd5e1;
@@ -399,7 +392,7 @@
       backdrop-filter: blur(8px);
     }
     #big-map-canvas {
-      background: #1e2634;
+      background: #1b2332;
       border: 4px solid #4f5f7a;
       border-radius: 20px;
       box-shadow: 0 0 50px rgba(56, 189, 248, 0.35);
@@ -407,11 +400,11 @@
       max-height: 82vh;
     }
 
-    /* Generic Modals */
+    /* Modals */
     .modal-overlay {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(10, 14, 20, 0.92);
+      background: rgba(8, 11, 16, 0.92);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
@@ -419,8 +412,8 @@
       align-items: center;
     }
     .modal-card {
-      background: #1e2635;
-      border: 4px solid #435169;
+      background: #1d2535;
+      border: 4px solid #41516d;
       border-radius: 22px;
       width: 90%;
       max-width: 820px;
@@ -435,12 +428,12 @@
       to { transform: scale(1); opacity: 1; }
     }
     .modal-header {
-      background: #273245;
+      background: #253145;
       padding: 16px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #435169;
+      border-bottom: 3px solid #41516d;
     }
     .modal-header h2 {
       font-size: 20px;
@@ -468,7 +461,7 @@
       display: flex;
       gap: 8px;
       padding: 12px 20px 0;
-      background: #1e2635;
+      background: #1d2535;
       border-bottom: 2px solid #364358;
     }
     .wardrobe-tab {
@@ -530,7 +523,7 @@
     .crew-panel {
       flex: 1.35;
       padding: 16px;
-      border-right: 3px solid #435169;
+      border-right: 3px solid #41516d;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -540,8 +533,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #263143;
-      border: 3px solid #41516d;
+      background: #242f40;
+      border: 3px solid #3f4f6b;
       border-radius: 14px;
       padding: 10px 14px;
       transition: all 0.15s;
@@ -549,13 +542,13 @@
     }
     .crew-row:hover:not(.dead) {
       border-color: var(--cyan);
-      background: #313e54;
+      background: #303d52;
     }
     .crew-row.dead {
       opacity: 0.45;
       filter: grayscale(85%);
-      background: #1b222e;
-      border-color: #2e3848;
+      background: #19212d;
+      border-color: #2a3546;
     }
     .crew-info {
       display: flex;
@@ -585,13 +578,6 @@
       flex-wrap: wrap;
       max-width: 100px;
     }
-    .vote-token {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid #000;
-      box-shadow: 0 0 5px rgba(0,0,0,0.5);
-    }
     .vote-btn {
       background: #dc2626;
       border: 2px solid #f87171;
@@ -613,7 +599,7 @@
       flex: 1.15;
       display: flex;
       flex-direction: column;
-      background: #171e2a;
+      background: #151c27;
     }
     .chat-messages {
       flex: 1;
@@ -626,7 +612,7 @@
       font-size: 13.5px;
     }
     .chat-bubble {
-      background: #253043;
+      background: #232e3f;
       padding: 8px 12px;
       border-radius: 12px;
       border-left: 5px solid var(--cyan);
@@ -644,13 +630,13 @@
       display: flex;
       padding: 10px;
       gap: 8px;
-      border-top: 3px solid #435169;
-      background: #202938;
+      border-top: 3px solid #41516d;
+      background: #1f2736;
     }
     .chat-input-row input {
       flex: 1;
-      background: #151c27;
-      border: 2px solid #41506a;
+      background: #131924;
+      border: 2px solid #3d4c65;
       border-radius: 10px;
       padding: 9px 12px;
       color: #fff;
@@ -663,13 +649,13 @@
       display: flex;
       gap: 6px;
       padding: 6px 10px;
-      background: #1b2330;
+      background: #19212f;
       border-top: 1px solid #334054;
       overflow-x: auto;
     }
     .quick-chat-chip {
-      background: #293447;
-      border: 1px solid #495a75;
+      background: #273347;
+      border: 1px solid #455673;
       border-radius: 12px;
       padding: 5px 12px;
       font-size: 11px;
@@ -678,8 +664,8 @@
     }
     .meeting-footer {
       padding: 12px 18px;
-      background: #212b3b;
-      border-top: 3px solid #435169;
+      background: #1f2736;
+      border-top: 3px solid #41516d;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -689,7 +675,7 @@
     #kill-cutscene {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #0b0e14;
+      background: #090c12;
       z-index: 180;
       display: none;
       flex-direction: column;
@@ -707,7 +693,7 @@
     #role-reveal-modal {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #0b0e14;
+      background: #090c12;
       z-index: 200;
       display: none;
       flex-direction: column;
@@ -754,7 +740,7 @@
     #ejection-cutscene {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #090c12;
+      background: #080a10;
       z-index: 160;
       display: none;
       align-items: center;
@@ -765,7 +751,7 @@
     .star-bg {
       position: absolute;
       width: 100%; height: 100%;
-      background: radial-gradient(circle, #1a2230 0%, #080a10 100%);
+      background: radial-gradient(circle, #18212e 0%, #07090e 100%);
       overflow: hidden;
     }
     .star-dot {
@@ -810,7 +796,7 @@
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(12, 16, 24, 0.96);
+      background: rgba(10, 14, 22, 0.96);
       z-index: 130;
       flex-direction: column;
       align-items: center;
@@ -827,8 +813,8 @@
       max-height: 520px;
     }
     .cctv-screen {
-      background: #1b2332;
-      border: 3px solid #4a5975;
+      background: #19212d;
+      border: 3px solid #475771;
       border-radius: 12px;
       position: relative;
       overflow: hidden;
@@ -863,12 +849,12 @@
       50% { opacity: 0.2; }
     }
 
-    /* Admin Table Room Count Modal */
+    /* Admin Table Live Occupancy Modal */
     #admin-table-modal {
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(12, 16, 24, 0.95);
+      background: rgba(10, 14, 22, 0.95);
       z-index: 130;
       flex-direction: column;
       align-items: center;
@@ -885,8 +871,8 @@
     .manifold-btn {
       width: 75px;
       height: 75px;
-      background: #283446;
-      border: 3px solid #495b77;
+      background: #253143;
+      border: 3px solid #455773;
       border-radius: 12px;
       color: #38bdf8;
       font-size: 26px;
@@ -915,9 +901,9 @@
       width: 120px;
       height: 120px;
       border-radius: 50%;
-      border: 6px solid #576885;
+      border: 6px solid #546580;
       position: relative;
-      background: #1e2634;
+      background: #1c2432;
     }
     .dist-pointer {
       position: absolute;
@@ -941,8 +927,8 @@
     .card-reader {
       width: 380px;
       height: 250px;
-      background: #263143;
-      border: 4px solid #455571;
+      background: #242f40;
+      border: 4px solid #43526c;
       border-radius: 18px;
       position: relative;
       padding: 16px;
@@ -955,9 +941,9 @@
     .card-slot {
       width: 100%;
       height: 20px;
-      background: #151c27;
+      background: #131924;
       border-radius: 10px;
-      border: 2px solid #3d4c65;
+      border: 2px solid #39475e;
     }
     .crew-card {
       width: 160px;
@@ -981,9 +967,9 @@
     #sabotage-modal .modal-card { max-width: 680px; }
     .sabotage-map-wrap {
       position: relative;
-      background: #1e2635;
+      background: #1d2535;
       border-radius: 16px;
-      border: 3px solid #43526e;
+      border: 3px solid #404f69;
       margin: 14px;
       overflow: hidden;
     }
@@ -1015,8 +1001,8 @@
     .breaker-switch {
       width: 54px;
       height: 120px;
-      background: #263244;
-      border: 3px solid #455571;
+      background: #242f40;
+      border: 3px solid #43526c;
       border-radius: 14px;
       position: relative;
       cursor: pointer;
@@ -1115,7 +1101,7 @@
       top: 80px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(71, 85, 105, 0.5);
+      background: rgba(71, 85, 105, 0.65);
       border: 2px solid #94a3b8;
       padding: 6px 18px;
       border-radius: 20px;
@@ -1143,7 +1129,7 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: #2e3b4e;
+      background: #2b3749;
       border: 3px solid #fff;
       color: #fff;
       font-size: 28px;
@@ -1159,7 +1145,7 @@
       .task-list { display: none; }
       .room-badge { font-size: 13px; padding: 5px 14px; }
       .meeting-body { flex-direction: column; }
-      .crew-panel { border-right: none; border-bottom: 3px solid #435169; max-height: 40%; }
+      .crew-panel { border-right: none; border-bottom: 3px solid #41516d; max-height: 40%; }
       #meeting-modal .modal-card { height: 96vh; }
       #mobile-controls { display: block; }
       .big-circle-btn { width: 72px; height: 72px; font-size: 11px; }
@@ -1169,7 +1155,6 @@
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
-  <div id="vignette"></div>
   <div id="sabotage-overlay"></div>
   <div id="death-flash"></div>
 
@@ -1250,7 +1235,7 @@
     </div>
 
     <!-- 2D Mini-Radar -->
-    <canvas id="minimap" width="210" height="150" title="Click to enlarge Skeld map"></canvas>
+    <canvas id="minimap" width="220" height="155" title="Click to enlarge Skeld map"></canvas>
     <div class="minimap-legend">Click radar to enlarge</div>
   </div>
 
@@ -1273,7 +1258,7 @@
     <div class="modal-card screen-card">
       <h1 class="screen-title" style="color:#e2e8f0;">AMONG US ONLINE</h1>
       <p class="screen-desc">
-        Authentic Skeld Space Station: Bright crisp visuals, clear visibility, authentic Among Us bean characters, live cafeteria meetings, tasks, and imposter sabotages!
+        Authentic replica of The Skeld: crystal-clear field of view, no dark blindness circle, full interactive tasks, vents, live cafeteria emergency meetings, sabotage, and smooth mouse or keyboard movement!
       </p>
 
       <div style="display:flex; justify-content:center; gap:12px; margin-bottom:18px;">
@@ -1281,8 +1266,8 @@
         <div id="tab-imp" class="hud-btn" style="background:#262d3a; border-color:#48566e;" onclick="selectRole(true)">🔪 PLAY IMPOSTOR</div>
       </div>
 
-      <div style="background:#17202e; border:2px solid #3b4961; padding:12px; border-radius:14px; margin-bottom:20px; font-size:13px; text-align:left; font-family:'Nunito', sans-serif; line-height:1.6; color:#cbd5e1;">
-        🕹️ <b>WASD / Arrow Keys / Click / Touch:</b> Move astronaut smoothly around The Skeld<br>
+      <div style="background:#151d2a; border:2px solid #36445c; padding:12px; border-radius:14px; margin-bottom:20px; font-size:13px; text-align:left; font-family:'Nunito', sans-serif; line-height:1.6; color:#cbd5e1;">
+        🕹️ <b>Controls:</b> WASD / Arrows OR click & hold mouse to move anywhere on The Skeld<br>
         ⚡ <b>[E] or USE:</b> Fix ship tasks, access Cams / Admin Table or call Emergency Meeting<br>
         💀 <b>[Q] or KILL:</b> Eliminate crewmates when playing as Impostor<br>
         🌀 <b>[SPACE] or VENT:</b> Jump into vents & hop between connected rooms<br>
@@ -1350,7 +1335,7 @@
       <h2 style="color:#facc15;">ADMIN OCCUPANCY SCANNER</h2>
       <button class="hud-btn" onclick="closeAllModals()">LEAVE ADMIN TABLE</button>
     </div>
-    <canvas id="admin-table-canvas" width="760" height="500" style="background:#1b2332; border:4px solid #4a5975; border-radius:18px;"></canvas>
+    <canvas id="admin-table-canvas" width="760" height="500" style="background:#19212e; border:4px solid #43546e; border-radius:18px;"></canvas>
   </div>
 
   <!-- EMERGENCY MEETING & DISCUSSION MODAL -->
@@ -1663,15 +1648,12 @@
     ];
 
     /* =====================================================================
-       CONFIG & GAME STATE (Bright, Crisp Vision)
+       CONFIG & GAME STATE - Full Visibility (No black blindness circle)
        ===================================================================== */
     const CONFIG = {
-      playerSpeed: 240,
+      playerSpeed: 245,
       botSpeed: 115,
-      killCooldownTime: 22,
-      crewVisionRadius: 650,
-      impVisionRadius: 750,
-      lightsSabotageVision: 240
+      killCooldownTime: 22
     };
 
     const Game = {
@@ -1714,41 +1696,41 @@
     ];
 
     /* =====================================================================
-       2D SKELD BLUEPRINT GEOMETRY (Authentic Among Us Skeld Colors)
+       2D SKELD BLUEPRINT GEOMETRY & ROOM PROPS
        ===================================================================== */
     const MAP_WIDTH = 2600;
     const MAP_HEIGHT = 1900;
 
     const ROOMS = [
-      { name: 'Cafeteria', x: 1050, y: 150, w: 500, h: 360, color: '#3b4556' },
-      { name: 'Weapons', x: 1750, y: 160, w: 320, h: 280, color: '#374152' },
-      { name: 'O2', x: 1620, y: 520, w: 220, h: 200, color: '#353e4f' },
-      { name: 'Navigation', x: 2150, y: 700, w: 300, h: 340, color: '#3b4557' },
-      { name: 'Shields', x: 1700, y: 1200, w: 320, h: 280, color: '#374152' },
-      { name: 'Communications', x: 1400, y: 1350, w: 260, h: 220, color: '#343d4d' },
-      { name: 'Storage', x: 1050, y: 1050, w: 460, h: 420, color: '#3f495c' },
-      { name: 'Admin', x: 1600, y: 800, w: 300, h: 260, color: '#384253' },
-      { name: 'Electrical', x: 680, y: 920, w: 320, h: 300, color: '#3d475a' },
-      { name: 'Lower Engine', x: 220, y: 1100, w: 320, h: 280, color: '#374152' },
-      { name: 'Security', x: 440, y: 680, w: 240, h: 220, color: '#353e4f' },
-      { name: 'Reactor', x: 100, y: 650, w: 280, h: 360, color: '#3b4557' },
-      { name: 'Upper Engine', x: 220, y: 280, w: 320, h: 280, color: '#374152' },
-      { name: 'MedBay', x: 680, y: 460, w: 300, h: 260, color: '#364051' },
+      { name: 'Cafeteria', x: 1050, y: 150, w: 500, h: 360, color: '#3d4758', accent: '#303947' },
+      { name: 'Weapons', x: 1750, y: 160, w: 320, h: 280, color: '#374152', accent: '#2c3442' },
+      { name: 'O2', x: 1620, y: 520, w: 220, h: 200, color: '#353e4f', accent: '#2a3240' },
+      { name: 'Navigation', x: 2150, y: 700, w: 300, h: 340, color: '#3b4557', accent: '#2f3847' },
+      { name: 'Shields', x: 1700, y: 1200, w: 320, h: 280, color: '#374152', accent: '#2c3442' },
+      { name: 'Communications', x: 1400, y: 1350, w: 260, h: 220, color: '#343d4d', accent: '#29313e' },
+      { name: 'Storage', x: 1050, y: 1050, w: 460, h: 420, color: '#3f495c', accent: '#313a4a' },
+      { name: 'Admin', x: 1600, y: 800, w: 300, h: 260, color: '#384253', accent: '#2c3543' },
+      { name: 'Electrical', x: 680, y: 920, w: 320, h: 300, color: '#3d475a', accent: '#2f3747' },
+      { name: 'Lower Engine', x: 220, y: 1100, w: 320, h: 280, color: '#374152', accent: '#2b3341' },
+      { name: 'Security', x: 440, y: 680, w: 240, h: 220, color: '#353e4f', accent: '#2a3240' },
+      { name: 'Reactor', x: 100, y: 650, w: 280, h: 360, color: '#3b4557', accent: '#2e3746' },
+      { name: 'Upper Engine', x: 220, y: 280, w: 320, h: 280, color: '#374152', accent: '#2b3341' },
+      { name: 'MedBay', x: 680, y: 460, w: 300, h: 260, color: '#364051', accent: '#2a3341' },
 
       // Corridors Connecting the Rooms
-      { name: 'Hallway', x: 1240, y: 510, w: 120, h: 540, color: '#2f3747' },
-      { name: 'Hallway', x: 1550, y: 280, w: 200, h: 100, color: '#2f3747' },
-      { name: 'Hallway', x: 1850, y: 440, w: 120, h: 260, color: '#2f3747' },
-      { name: 'Hallway', x: 1900, y: 880, w: 250, h: 100, color: '#2f3747' },
-      { name: 'Hallway', x: 1850, y: 980, w: 120, h: 220, color: '#2f3747' },
-      { name: 'Hallway', x: 1510, y: 1200, w: 190, h: 100, color: '#2f3747' },
-      { name: 'Hallway', x: 800, y: 1220, w: 250, h: 100, color: '#2f3747' },
-      { name: 'Hallway', x: 540, y: 1200, w: 140, h: 100, color: '#2f3747' },
-      { name: 'Hallway', x: 220, y: 560, w: 120, h: 540, color: '#2f3747' },
-      { name: 'Hallway', x: 380, y: 760, w: 300, h: 90, color: '#2f3747' },
-      { name: 'Hallway', x: 540, y: 380, w: 140, h: 100, color: '#2f3747' },
-      { name: 'Hallway', x: 980, y: 540, w: 260, h: 90, color: '#2f3747' },
-      { name: 'Hallway', x: 1360, y: 900, w: 240, h: 90, color: '#2f3747' }
+      { name: 'Hallway', x: 1240, y: 510, w: 120, h: 540, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 1550, y: 280, w: 200, h: 100, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 1850, y: 440, w: 120, h: 260, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 1900, y: 880, w: 250, h: 100, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 1850, y: 980, w: 120, h: 220, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 1510, y: 1200, w: 190, h: 100, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 800, y: 1220, w: 250, h: 100, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 540, y: 1200, w: 140, h: 100, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 220, y: 560, w: 120, h: 540, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 380, y: 760, w: 300, h: 90, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 540, y: 380, w: 140, h: 100, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 980, y: 540, w: 260, h: 90, color: '#2f3747', accent: '#242b38' },
+      { name: 'Hallway', x: 1360, y: 900, w: 240, h: 90, color: '#2f3747', accent: '#242b38' }
     ];
 
     const WALL_SEGMENTS = [];
@@ -1828,17 +1810,17 @@
        INTERACTIVE OBJECTS & TASKS
        ===================================================================== */
     const INTERACTABLES = [
-      { id: 'emergency-button', name: 'EMERGENCY TABLE [E]', x: 1300, y: 330, r: 48, action: () => triggerEmergencyMeeting() },
-      { id: 'task-wires', name: 'ELECTRICAL: FIX WIRES [E]', x: 740, y: 960, r: 42, action: () => openWiresTask() },
-      { id: 'task-distributor', name: 'CALIBRATE DISTRIBUTOR [E]', x: 940, y: 1140, r: 42, action: () => openDistributorTask() },
-      { id: 'task-scan', name: 'MEDBAY: BIOMETRIC SCAN [E]', x: 800, y: 550, r: 46, action: () => openScanTask() },
-      { id: 'task-card', name: 'ADMIN: SWIPE CARD [E]', x: 1780, y: 920, r: 42, action: () => openCardTask() },
-      { id: 'admin-table', name: 'ADMIN OCCUPANCY TABLE [E]', x: 1700, y: 880, r: 46, action: () => openAdminTableModal() },
-      { id: 'task-manifolds', name: 'REACTOR: UNLOCK MANIFOLDS [E]', x: 180, y: 720, r: 44, action: () => openManifoldsTask() },
-      { id: 'task-shields', name: 'SHIELDS: PRIME SHIELDS [E]', x: 1860, y: 1340, r: 44, action: () => openShieldsTask() },
-      { id: 'task-asteroids', name: 'WEAPONS: CLEAR ASTEROIDS [E]', x: 1980, y: 220, r: 44, action: () => openAsteroidsTask() },
-      { id: 'security-cams', name: 'SECURITY SURVEILLANCE CAMS [E]', x: 550, y: 740, r: 44, action: () => openSecurityCCTV() },
-      { id: 'fix-lights', name: 'ELECTRICAL: FIX LIGHTS [E]', x: 820, y: 950, r: 42, action: () => openFixLightsModal() }
+      { id: 'emergency-button', name: 'EMERGENCY TABLE [E]', x: 1300, y: 330, r: 60, action: () => triggerEmergencyMeeting() },
+      { id: 'task-wires', name: 'ELECTRICAL: FIX WIRES [E]', x: 740, y: 960, r: 52, action: () => openWiresTask() },
+      { id: 'task-distributor', name: 'CALIBRATE DISTRIBUTOR [E]', x: 940, y: 1140, r: 52, action: () => openDistributorTask() },
+      { id: 'task-scan', name: 'MEDBAY: BIOMETRIC SCAN [E]', x: 800, y: 550, r: 56, action: () => openScanTask() },
+      { id: 'task-card', name: 'ADMIN: SWIPE CARD [E]', x: 1780, y: 920, r: 52, action: () => openCardTask() },
+      { id: 'admin-table', name: 'ADMIN OCCUPANCY TABLE [E]', x: 1700, y: 880, r: 56, action: () => openAdminTableModal() },
+      { id: 'task-manifolds', name: 'REACTOR: UNLOCK MANIFOLDS [E]', x: 180, y: 720, r: 54, action: () => openManifoldsTask() },
+      { id: 'task-shields', name: 'SHIELDS: PRIME SHIELDS [E]', x: 1860, y: 1340, r: 54, action: () => openShieldsTask() },
+      { id: 'task-asteroids', name: 'WEAPONS: CLEAR ASTEROIDS [E]', x: 1980, y: 220, r: 54, action: () => openAsteroidsTask() },
+      { id: 'security-cams', name: 'SECURITY SURVEILLANCE CAMS [E]', x: 550, y: 740, r: 54, action: () => openSecurityCCTV() },
+      { id: 'fix-lights', name: 'ELECTRICAL: FIX LIGHTS [E]', x: 820, y: 950, r: 52, action: () => openFixLightsModal() }
     ];
 
     const VENTS = [
@@ -1862,6 +1844,12 @@
       facingLeft: false,
       walkTimer: 0,
       isMoving: false
+    };
+
+    const mouseControl = {
+      isDown: false,
+      worldX: 1300,
+      worldY: 400
     };
 
     const WAYPOINTS = [
@@ -1921,8 +1909,8 @@
         ctx.globalAlpha = 0.55;
       }
 
-      const legCycle = Math.sin(walkTimer * 12);
-      const bob = Math.abs(legCycle) * 3;
+      const legCycle = Math.sin(walkTimer * 14);
+      const bob = Math.abs(legCycle) * 3.5;
 
       // Backpack
       ctx.fillStyle = colorObj.shadow;
@@ -1996,7 +1984,7 @@
       // Player / Bot Name Tag above head
       if (showName && nameText) {
         ctx.save();
-        ctx.font = 'bold 12px Nunito, sans-serif';
+        ctx.font = '900 13px Nunito, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#ffffff';
         ctx.shadowColor = '#000000';
@@ -2131,72 +2119,6 @@
     }
 
     /* =====================================================================
-       2D LINE-OF-SIGHT / VISIBILITY RAYCASTING
-       ===================================================================== */
-    function getLineIntersection(p1, p2, p3, p4) {
-      const d = (p4.y - p3.y) * (p2.x - p1.x) - (p4.x - p3.x) * (p2.y - p1.y);
-      if (d === 0) return null;
-      const ua = ((p4.x - p3.x) * (p1.y - p3.y) - (p4.y - p3.y) * (p1.x - p3.x)) / d;
-      const ub = ((p2.x - p1.x) * (p1.y - p3.y) - (p2.y - p1.y) * (p1.x - p3.x)) / d;
-      if (ua >= 0 && ua <= 1 && ub >= 0 && ub <= 1) {
-        return {
-          x: p1.x + ua * (p2.x - p1.x),
-          y: p1.y + ua * (p2.y - p1.y),
-          dist: ua
-        };
-      }
-      return null;
-    }
-
-    function calculateVisionPolygon(originX, originY, radius) {
-      if (Game.isPlayerGhost) return null;
-
-      const angles = [];
-      const eps = 0.0001;
-
-      WALL_SEGMENTS.forEach(w => {
-        [ {x: w.x1, y: w.y1}, {x: w.x2, y: w.y2} ].forEach(pt => {
-          const dx = pt.x - originX;
-          const dy = pt.y - originY;
-          if (Math.hypot(dx, dy) <= radius * 1.3) {
-            const a = Math.atan2(dy, dx);
-            angles.push(a - eps, a, a + eps);
-          }
-        });
-      });
-
-      const samples = 48;
-      for (let i = 0; i < samples; i++) {
-        angles.push((i / samples) * Math.PI * 2);
-      }
-
-      angles.sort((a, b) => a - b);
-
-      const points = [];
-      angles.forEach(ang => {
-        const dest = {
-          x: originX + Math.cos(ang) * radius,
-          y: originY + Math.sin(ang) * radius
-        };
-
-        let closest = dest;
-        let minD = 1;
-
-        WALL_SEGMENTS.forEach(w => {
-          const hit = getLineIntersection({ x: originX, y: originY }, dest, { x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 });
-          if (hit && hit.dist < minD) {
-            minD = hit.dist;
-            closest = hit;
-          }
-        });
-
-        points.push(closest);
-      });
-
-      return points;
-    }
-
-    /* =====================================================================
        COLLISION RESOLUTION
        ===================================================================== */
     function checkCircleSegmentCollision(cx, cy, r, seg) {
@@ -2234,7 +2156,7 @@
     }
 
     /* =====================================================================
-       INPUT HANDLING
+       INPUT HANDLING (WASD, Arrows & Mouse Click/Hold to Walk)
        ===================================================================== */
     const keys = {};
 
@@ -2253,6 +2175,32 @@
     window.addEventListener('keyup', (e) => {
       keys[e.code] = false;
     });
+
+    // Mouse movement: In amongus-online.net, holding mouse moves astronaut towards cursor!
+    const canvasEl = document.getElementById('game-canvas');
+    canvasEl.addEventListener('mousedown', (e) => {
+      if (e.button === 0) {
+        mouseControl.isDown = true;
+        updateMouseWorldPos(e.clientX, e.clientY);
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (mouseControl.isDown) {
+        updateMouseWorldPos(e.clientX, e.clientY);
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      mouseControl.isDown = false;
+    });
+
+    function updateMouseWorldPos(screenX, screenY) {
+      const cx = canvasEl.width / 2;
+      const cy = canvasEl.height / 2;
+      mouseControl.worldX = player.x + (screenX - cx);
+      mouseControl.worldY = player.y + (screenY - cy);
+    }
 
     const touchState = { moveId: null, origin: { x:0, y:0 }, vec: { x:0, y:0 } };
     const joyNub = document.getElementById('joystick-nub');
@@ -2315,6 +2263,17 @@
       if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
       if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
 
+      // Mouse drag to move (Among Us replica signature)
+      if (mouseControl.isDown && !Game.isPaused) {
+        const mdx = mouseControl.worldX - player.x;
+        const mdy = mouseControl.worldY - player.y;
+        const mdist = Math.hypot(mdx, mdy);
+        if (mdist > 20) {
+          mx = mdx / mdist;
+          my = mdy / mdist;
+        }
+      }
+
       if (touchState.moveId !== null) {
         mx += touchState.vec.x;
         my += touchState.vec.y;
@@ -2335,7 +2294,7 @@
 
         resolveCollisions(player);
 
-        if (Math.sin(player.walkTimer * 12) > 0.85) {
+        if (Math.sin(player.walkTimer * 14) > 0.88) {
           Sound.footstep();
         }
       } else {
@@ -2462,7 +2421,7 @@
       if (!Game.playerIsImpostor || Game.killCooldown > 0 || Game.inVent) return;
 
       let nearestBot = null;
-      let minD = 54;
+      let minD = 56;
 
       bots.forEach(b => {
         if (b.profile.isAlive) {
@@ -2715,7 +2674,7 @@
     }
 
     /* =====================================================================
-       MINI-GAMES
+       MINI-GAMES (WIRES, DISTRIBUTOR, SCAN, CARD, MANIFOLDS, SHIELDS, ASTEROIDS, BREAKERS)
        ===================================================================== */
     // 1. WIRING TASK
     const WIRE_COLORS = ['#ef4444', '#3b82f6', '#eab308', '#ec4899'];
@@ -3132,7 +3091,7 @@
 
       ctx.strokeStyle = '#64748b';
       ctx.lineWidth = 3;
-      ctx.fillStyle = '#293548';
+      ctx.fillStyle = '#242e40';
 
       const rooms = [
         { name: 'CAFETERIA', x: 260, y: 30, w: 240, h: 120 },
@@ -3150,7 +3109,7 @@
         ctx.fillStyle = '#cbd5e1';
         ctx.font = 'bold 13px Fredoka One';
         ctx.fillText(r.name, r.x + 10, r.y + 24);
-        ctx.fillStyle = '#293548';
+        ctx.fillStyle = '#242e40';
       });
 
       const counts = {};
@@ -3424,8 +3383,8 @@
       const toX = (x) => (x / MAP_WIDTH) * w;
       const toY = (y) => (y / MAP_HEIGHT) * h;
 
-      ctx.fillStyle = '#2f384a';
-      ctx.strokeStyle = '#5f718f';
+      ctx.fillStyle = '#273142';
+      ctx.strokeStyle = '#5a6d8c';
       ctx.lineWidth = isBig ? 3.5 : 2;
 
       ROOMS.forEach(r => {
@@ -3435,7 +3394,7 @@
           ctx.fillStyle = '#cbd5e1';
           ctx.font = 'bold 12px Fredoka One';
           ctx.fillText(r.name.toUpperCase(), toX(r.x + 10), toY(r.y + 24));
-          ctx.fillStyle = '#2f384a';
+          ctx.fillStyle = '#273142';
         }
       });
 
@@ -3637,7 +3596,7 @@
     document.getElementById('btn-restart').addEventListener('click', () => window.location.reload());
 
     /* =====================================================================
-       CANVAS RENDERING ENGINE (Bright, Crisp, Authentic Skeld)
+       CANVAS RENDERING ENGINE (Authentic Among Us Skeld - Fully Visible)
        ===================================================================== */
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
@@ -3658,35 +3617,112 @@
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Draw subtle space backdrop stars
-      ctx.fillStyle = '#0a0d14';
-      ctx.fillRect(-600, -600, MAP_WIDTH + 1200, MAP_HEIGHT + 1200);
+      // Deep space backdrop stars
+      ctx.fillStyle = '#06090e';
+      ctx.fillRect(-700, -700, MAP_WIDTH + 1400, MAP_HEIGHT + 1400);
 
-      // 1. Draw Skeld Rooms Floors with Authentic Steel Tiles
+      // Draw starry space backdrop windows outside hull
+      ctx.fillStyle = '#ffffff';
+      for (let s = 0; s < 120; s++) {
+        const sx = ((s * 137) % (MAP_WIDTH + 1200)) - 600;
+        const sy = ((s * 251) % (MAP_HEIGHT + 1200)) - 600;
+        ctx.fillRect(sx, sy, (s % 3 === 0) ? 2.5 : 1.5, (s % 3 === 0) ? 2.5 : 1.5);
+      }
+
+      // 1. Draw Skeld Rooms Floors with Authentic Steel Tiles & Trims
       ROOMS.forEach(r => {
         ctx.fillStyle = r.color;
         ctx.fillRect(r.x, r.y, r.w, r.h);
 
+        // Floor inset border
+        ctx.strokeStyle = r.accent;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(r.x + 4, r.y + 4, r.w - 8, r.h - 8);
+
         // Crisp steel tile grid lines
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
         ctx.lineWidth = 1.5;
-        for (let x = r.x; x < r.x + r.w; x += 70) {
+        for (let x = r.x; x < r.x + r.w; x += 65) {
           ctx.beginPath(); ctx.moveTo(x, r.y); ctx.lineTo(x, r.y + r.h); ctx.stroke();
         }
-        for (let y = r.y; y < r.y + r.h; y += 70) {
+        for (let y = r.y; y < r.y + r.h; y += 65) {
           ctx.beginPath(); ctx.moveTo(r.x, y); ctx.lineTo(r.x + r.w, y); ctx.stroke();
         }
 
         // Room Labels on Floor
         if (r.name !== 'Hallway') {
           ctx.save();
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
-          ctx.font = '900 32px Fredoka One, cursive';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+          ctx.font = '900 34px Fredoka One, cursive';
           ctx.textAlign = 'center';
-          ctx.fillText(r.name.toUpperCase(), r.x + r.w / 2, r.y + r.h / 2 + 10);
+          ctx.fillText(r.name.toUpperCase(), r.x + r.w / 2, r.y + r.h / 2 + 12);
           ctx.restore();
         }
       });
+
+      // Authentic Among Us Room Furniture & Details
+      // 1. MedBay Scanner Pad with holographic glow
+      ctx.save();
+      const medBay = { x: 800, y: 550 };
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 4;
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.15)';
+      ctx.beginPath();
+      ctx.arc(medBay.x, medBay.y, 36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(medBay.x, medBay.y, 24 + Math.sin(performance.now() * 0.005) * 4, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Admin Conference Table
+      ctx.save();
+      ctx.fillStyle = '#263447';
+      ctx.strokeStyle = '#536b8e';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(1680, 860, 140, 70, 20);
+      ctx.fill();
+      ctx.stroke();
+      // Holographic green mini-map on admin table
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.45)';
+      ctx.beginPath();
+      ctx.arc(1750, 895, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Reactor Pulsing Core
+      ctx.save();
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(240, 830, 48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const corePulse = Math.sin(performance.now() * 0.004) * 8;
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(240, 830, 26 + corePulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 4. Weapons Cannons & Starfield Cockpit in Navigation
+      ctx.save();
+      ctx.fillStyle = '#1e2838';
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(2230, 740, 140, 50, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(2250, 750, 30, 25);
+      ctx.fillRect(2310, 750, 30, 25);
+      ctx.restore();
 
       // 2. Draw Skeld Outer Walls (Thick double-outlined hull)
       ctx.strokeStyle = '#60708b';
@@ -3748,6 +3784,12 @@
           ctx.stroke();
         } else {
           // Bright yellow task terminal with pulsing highlight
+          const isNear = Math.hypot(player.x - t.x, player.y - t.y) <= t.r;
+          ctx.save();
+          if (isNear) {
+            ctx.shadowColor = '#facc15';
+            ctx.shadowBlur = 16;
+          }
           ctx.fillStyle = '#facc15';
           ctx.strokeStyle = '#000000';
           ctx.lineWidth = 3;
@@ -3760,6 +3802,7 @@
           ctx.font = 'bold 12px Fredoka One';
           ctx.textAlign = 'center';
           ctx.fillText('!', t.x, t.y + 4);
+          ctx.restore();
         }
       });
 
@@ -3780,42 +3823,19 @@
 
       ctx.restore();
 
-      // 8. Vision Overlay - Only darkens slightly outside field of view, keeping play fully visible!
-      if (!Game.isPlayerGhost) {
-        const visionRadius = Game.lightsOut ? CONFIG.lightsSabotageVision : (Game.playerIsImpostor ? CONFIG.impVisionRadius : CONFIG.crewVisionRadius);
-        const poly = calculateVisionPolygon(player.x, player.y, visionRadius);
-
-        if (poly) {
-          ctx.save();
-          // Soft transparent shade outside vision polygon (0.55 opacity so it is NEVER pitch dark)
-          ctx.fillStyle = Game.lightsOut ? 'rgba(10, 14, 20, 0.88)' : 'rgba(14, 18, 26, 0.52)';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          // Punch clear hole around player
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.translate(canvas.width / 2, canvas.height / 2);
-
-          ctx.beginPath();
-          poly.forEach((pt, idx) => {
-            const vx = pt.x - player.x;
-            const vy = pt.y - player.y;
-            if (idx === 0) ctx.moveTo(vx, vy);
-            else ctx.lineTo(vx, vy);
-          });
-          ctx.closePath();
-          ctx.fill();
-
-          // Soft radial glow gradient around edges of the vision
-          const grad = ctx.createRadialGradient(0, 0, visionRadius * 0.7, 0, 0, visionRadius);
-          grad.addColorStop(0, 'rgba(0,0,0,1)');
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(0, 0, visionRadius, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.restore();
-        }
+      // Atmospheric Lighting:
+      // The playfield is completely clear and visible by default (NO black circle around player).
+      // Only during "Lights Out" sabotage does the ship dim with a localized emergency flashlight effect.
+      if (Game.lightsOut && !Game.isPlayerGhost) {
+        ctx.save();
+        const flashRadius = 260;
+        const grad = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 70, canvas.width / 2, canvas.height / 2, flashRadius);
+        grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        grad.addColorStop(0.7, 'rgba(10, 14, 20, 0.45)');
+        grad.addColorStop(1, 'rgba(10, 14, 20, 0.88)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
       }
     }
 
@@ -3854,7 +3874,7 @@
       }
 
       renderScene();
-      drawMap(miniCtx, 210, 150, false);
+      drawMap(miniCtx, 220, 155, false);
     }
 
     init();
