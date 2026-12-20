@@ -2,22 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Among Us - Online Skeld Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Among Us - Online The Skeld</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&family=VT323&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&family=VT323&family=Share+Tech+Mono&display=swap');
 
     :root {
       --cyan: #38bdf8;
-      --red: #c51111;
-      --red-bright: #ef4444;
-      --green: #22c55e;
-      --yellow: #facc15;
-      --skeld-floor: #394254;
-      --skeld-floor-accent: #2e3646;
-      --skeld-wall-top: #62718a;
-      --skeld-wall-side: #252b38;
-      --skeld-metal-trim: #7f93b5;
+      --crew-cyan: #50e3c2;
+      --imp-red: #c51111;
+      --imp-red-bright: #ff3333;
+      --task-green: #2ae86f;
+      --task-dark-green: #15803d;
+      --skeld-bg: #070a13;
+      --skeld-floor: #384256;
+      --skeld-floor-accent: #2c3444;
+      --skeld-metal-trim: #657592;
+      --skeld-hazard-yellow: #facc15;
+      --skeld-hazard-dark: #1e2530;
+      --font-main: 'Fredoka One', cursive, sans-serif;
+      --font-ui: 'Nunito', sans-serif;
     }
 
     * {
@@ -26,15 +30,16 @@
       -webkit-user-select: none;
       margin: 0;
       padding: 0;
-      touch-action: manipulation;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body, html {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #06080d;
-      font-family: 'Fredoka One', cursive, sans-serif;
+      background: var(--skeld-bg);
+      font-family: var(--font-main);
       color: #fff;
     }
 
@@ -46,7 +51,7 @@
       height: 100%;
       display: block;
       z-index: 1;
-      background: #06080d;
+      background: #04060a;
       cursor: crosshair;
     }
 
@@ -55,36 +60,36 @@
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
-      z-index: 5;
-      background: radial-gradient(circle, rgba(220, 38, 38, 0.05) 40%, rgba(220, 38, 38, 0.35) 90%);
+      z-index: 8;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.08) 35%, rgba(220, 38, 38, 0.5) 95%);
       display: none;
-      animation: sabPulse 1s infinite alternate ease-in-out;
+      animation: sabPulse 0.9s infinite alternate ease-in-out;
     }
     @keyframes sabPulse {
-      0% { opacity: 0.15; }
-      100% { opacity: 0.65; }
+      0% { opacity: 0.2; }
+      100% { opacity: 0.8; }
     }
 
     #death-flash {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       pointer-events: none;
-      z-index: 60;
-      background: rgba(220, 38, 38, 0.65);
+      z-index: 70;
+      background: rgba(220, 38, 38, 0.75);
       opacity: 0;
-      transition: opacity 0.25s;
+      transition: opacity 0.2s ease-out;
     }
 
     /* Top HUD */
     #hud {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      z-index: 10;
+      z-index: 20;
       pointer-events: none;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 14px;
+      padding: 16px;
     }
 
     .hud-top {
@@ -92,33 +97,36 @@
       justify-content: space-between;
       align-items: flex-start;
       width: 100%;
-      gap: 12px;
+      gap: 14px;
     }
 
+    /* Authentic Among Us Task Bar */
     .task-bar-container {
-      background: rgba(24, 32, 45, 0.94);
-      border: 3px solid #475569;
-      border-radius: 12px;
-      padding: 9px 14px;
-      width: 380px;
-      max-width: 48vw;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      background: rgba(18, 25, 38, 0.95);
+      border: 3.5px solid #4a5c78;
+      border-radius: 14px;
+      padding: 8px 14px;
+      width: 420px;
+      max-width: 45vw;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.7);
       pointer-events: auto;
     }
-    .task-bar-label {
+    .task-bar-header {
       font-size: 13px;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       color: #cbd5e1;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
     }
     .task-bar-bg {
-      background: #0f131a;
-      height: 20px;
-      border-radius: 8px;
+      background: #0a0e16;
+      height: 22px;
+      border-radius: 9px;
       overflow: hidden;
-      border: 2px solid #333d4e;
+      border: 2px solid #334155;
       position: relative;
     }
     .task-bar-fill {
@@ -126,22 +134,23 @@
       width: 0%;
       background: repeating-linear-gradient(
         -45deg,
-        #1ed760,
-        #1ed760 12px,
-        #2ae86f 12px,
-        #2ae86f 24px
+        #1cd45d,
+        #1cd45d 14px,
+        #2ae86f 14px,
+        #2ae86f 28px
       );
-      transition: width 0.35s ease-out;
-      box-shadow: 0 0 12px #2ae86f;
+      transition: width 0.4s ease-out;
+      box-shadow: 0 0 14px #2ae86f;
     }
-
     .task-list {
       margin-top: 8px;
-      font-size: 12.5px;
-      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-family: var(--font-ui);
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.5;
       text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+      max-height: 120px;
+      overflow-y: auto;
     }
     .task-item {
       color: #e2edff;
@@ -156,7 +165,7 @@
     .task-item.done::before {
       content: '✔';
       color: #2ae86f;
-      font-weight: bold;
+      font-weight: 900;
     }
     .task-item:not(.done)::before {
       content: '●';
@@ -170,22 +179,22 @@
       gap: 6px;
     }
     .room-badge {
-      background: rgba(30, 41, 59, 0.95);
+      background: rgba(22, 30, 44, 0.94);
       border: 3px solid #64748b;
-      border-radius: 20px;
-      padding: 6px 24px;
+      border-radius: 24px;
+      padding: 6px 26px;
       font-size: 16px;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       color: #ffffff;
       text-transform: uppercase;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.65);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.85);
     }
     .role-badge-pill {
       font-size: 11px;
-      letter-spacing: 1.2px;
-      padding: 3px 14px;
-      border-radius: 10px;
+      letter-spacing: 1.5px;
+      padding: 3px 16px;
+      border-radius: 12px;
       text-transform: uppercase;
       font-weight: 900;
     }
@@ -202,110 +211,111 @@
     }
     @keyframes alertGlow {
       0% { box-shadow: 0 0 5px #ef4444; }
-      100% { box-shadow: 0 0 20px #ef4444; }
+      100% { box-shadow: 0 0 22px #ef4444; }
     }
 
     .hud-controls-top {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       pointer-events: auto;
     }
     .hud-btn {
-      background: #242f40;
-      border: 2.5px solid #4a5c78;
+      background: #232d3f;
+      border: 3px solid #4a5c78;
       color: #fff;
-      padding: 7px 14px;
-      border-radius: 12px;
+      padding: 8px 16px;
+      border-radius: 14px;
       font-weight: 800;
       cursor: pointer;
       font-size: 13px;
       font-family: inherit;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      box-shadow: 0 5px 16px rgba(0,0,0,0.55);
       display: flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.1s, background 0.15s;
+      gap: 7px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
     }
     .hud-btn:hover {
-      background: #36445c;
+      background: #34435e;
       border-color: var(--cyan);
       transform: translateY(-2px);
     }
     .hud-btn:active { transform: translateY(1px); }
 
-    /* Action Buttons Cluster */
+    /* Action Buttons Cluster - Among Us Authentic Bevels */
     .action-buttons-wrap {
       position: absolute;
-      bottom: 22px;
-      right: 22px;
+      bottom: 24px;
+      right: 24px;
       display: flex;
       align-items: flex-end;
-      gap: 14px;
+      gap: 16px;
       pointer-events: auto;
-      z-index: 30;
+      z-index: 40;
     }
     .big-circle-btn {
-      width: 88px;
-      height: 88px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       border: 4px solid #ffffff;
       color: #ffffff;
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-main);
       font-size: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.75), inset 0 3px 6px rgba(255,255,255,0.4);
       text-transform: uppercase;
       line-height: 1.1;
       position: relative;
       touch-action: manipulation;
-      transition: transform 0.1s, filter 0.15s;
+      transition: transform 0.1s, filter 0.15s, border-color 0.15s;
     }
     .big-circle-btn span.subtext {
       font-size: 10px;
       opacity: 0.9;
-      font-family: 'Nunito', sans-serif;
+      font-family: var(--font-ui);
       font-weight: 800;
       margin-top: 2px;
     }
     .big-circle-btn .icon {
-      font-size: 26px;
+      font-size: 28px;
       margin-bottom: 2px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
     }
     .big-circle-btn:active:not(:disabled) { transform: scale(0.92); }
     .big-circle-btn:disabled {
-      filter: grayscale(90%) brightness(0.4);
+      filter: grayscale(85%) brightness(0.4);
       cursor: not-allowed;
       border-color: #555e6d;
       opacity: 0.55;
     }
 
     #btn-report {
-      background: radial-gradient(circle, #dc2626, #7f1d1d);
-      border-color: #ff9999;
+      background: radial-gradient(circle at 35% 35%, #ef4444, #7f1d1d);
+      border-color: #fca5a5;
       display: none;
       animation: alertPulse 0.55s infinite alternate;
     }
     #btn-use {
-      background: radial-gradient(circle, #3b82f6, #1e3a8a);
+      background: radial-gradient(circle at 35% 35%, #3b82f6, #1e3a8a);
       border-color: #93c5fd;
       display: flex;
     }
     #btn-kill {
-      background: radial-gradient(circle, #ef4444, #7f1d1d);
+      background: radial-gradient(circle at 35% 35%, #dc2626, #701010);
       border-color: #fca5a5;
       display: none;
     }
     #btn-vent {
-      background: radial-gradient(circle, #475569, #1e293b);
+      background: radial-gradient(circle at 35% 35%, #475569, #1e293b);
       border-color: #e2e8f0;
       display: none;
     }
     #btn-sabotage {
-      background: radial-gradient(circle, #d97706, #78350f);
+      background: radial-gradient(circle at 35% 35%, #d97706, #78350f);
       border-color: #fde68a;
       display: none;
     }
@@ -316,7 +326,7 @@
     }
 
     .cooldown-text {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
       color: #fde047;
       text-shadow: 0 2px 8px #000;
@@ -328,19 +338,19 @@
       bottom: 22%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(22, 30, 44, 0.95);
-      border: 3px solid var(--cyan);
-      padding: 10px 26px;
+      background: rgba(18, 26, 38, 0.95);
+      border: 3.5px solid var(--cyan);
+      padding: 10px 28px;
       border-radius: 30px;
       font-size: 15px;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       color: #fff;
       display: none;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
       pointer-events: auto;
       cursor: pointer;
       animation: promptBob 1.2s infinite ease-in-out alternate;
-      z-index: 25;
+      z-index: 35;
       text-align: center;
     }
     @keyframes promptBob {
@@ -351,16 +361,16 @@
     /* Mini-radar map */
     #minimap {
       position: absolute;
-      bottom: 22px;
-      left: 22px;
-      width: 220px;
-      height: 155px;
-      background: rgba(22, 29, 41, 0.95);
+      bottom: 24px;
+      left: 24px;
+      width: 230px;
+      height: 160px;
+      background: rgba(17, 24, 39, 0.95);
       border: 3.5px solid #4a5c78;
-      border-radius: 16px;
+      border-radius: 18px;
       cursor: pointer;
       pointer-events: auto;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.65);
       transition: transform 0.15s, border-color 0.15s;
     }
     #minimap:hover {
@@ -369,12 +379,13 @@
     }
     .minimap-legend {
       position: absolute;
-      bottom: 184px;
-      left: 22px;
+      bottom: 192px;
+      left: 24px;
       font-size: 11px;
-      background: rgba(22, 29, 41, 0.9);
-      padding: 4px 10px;
-      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.9);
+      padding: 4px 12px;
+      border-radius: 10px;
+      border: 1px solid #3b4961;
       color: #cbd5e1;
       pointer-events: none;
     }
@@ -384,18 +395,18 @@
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(14, 18, 26, 0.95);
-      z-index: 120;
+      background: rgba(8, 12, 19, 0.95);
+      z-index: 130;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
     #big-map-canvas {
-      background: #1b2332;
+      background: #192231;
       border: 4px solid #4f5f7a;
       border-radius: 20px;
-      box-shadow: 0 0 50px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 55px rgba(56, 189, 248, 0.4);
       max-width: 92vw;
       max-height: 82vh;
     }
@@ -404,50 +415,50 @@
     .modal-overlay {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(8, 11, 16, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 100;
+      background: rgba(6, 9, 15, 0.92);
+      backdrop-filter: blur(9px);
+      z-index: 110;
       display: none;
       justify-content: center;
       align-items: center;
     }
     .modal-card {
-      background: #1d2535;
-      border: 4px solid #41516d;
-      border-radius: 22px;
+      background: #1c2434;
+      border: 4px solid #435471;
+      border-radius: 24px;
       width: 90%;
-      max-width: 820px;
-      box-shadow: 0 25px 70px rgba(0,0,0,0.85);
+      max-width: 840px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.9);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      animation: popIn 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.25);
+      animation: popIn 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.25);
     }
     @keyframes popIn {
       from { transform: scale(0.85); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
     .modal-header {
-      background: #253145;
-      padding: 16px 22px;
+      background: #242f43;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #41516d;
+      border-bottom: 3.5px solid #435471;
     }
     .modal-header h2 {
-      font-size: 20px;
+      font-size: 21px;
       letter-spacing: 1.5px;
       color: var(--cyan);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .close-btn {
       background: none;
       border: none;
       color: #94a3b8;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: bold;
       cursor: pointer;
       line-height: 1;
@@ -456,23 +467,24 @@
     .close-btn:hover { color: #ff5555; }
 
     /* Wardrobe Modal */
-    #wardrobe-modal .modal-card { max-width: 620px; }
+    #wardrobe-modal .modal-card { max-width: 640px; }
     .wardrobe-tabs {
       display: flex;
       gap: 8px;
-      padding: 12px 20px 0;
-      background: #1d2535;
+      padding: 12px 22px 0;
+      background: #1c2434;
       border-bottom: 2px solid #364358;
     }
     .wardrobe-tab {
-      padding: 8px 18px;
-      border-radius: 10px 10px 0 0;
+      padding: 9px 22px;
+      border-radius: 12px 12px 0 0;
       cursor: pointer;
       font-size: 14px;
-      background: #283344;
+      background: #263246;
       border: 2px solid #42526c;
       border-bottom: none;
       color: #94a3b8;
+      font-weight: 800;
     }
     .wardrobe-tab.active {
       background: #364761;
@@ -481,18 +493,18 @@
     }
     .wardrobe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-      gap: 12px;
-      padding: 20px;
-      max-height: 320px;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 14px;
+      padding: 22px;
+      max-height: 330px;
       overflow-y: auto;
     }
     .wardrobe-item {
-      width: 72px;
-      height: 72px;
-      background: #273243;
-      border: 3px solid #43546f;
-      border-radius: 14px;
+      width: 76px;
+      height: 76px;
+      background: #253143;
+      border: 3.5px solid #43546f;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -506,14 +518,14 @@
     }
     .wardrobe-item.selected {
       border-color: #facc15;
-      background: #37475f;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.4);
+      background: #34445c;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
     }
 
     /* Emergency Meeting UI */
     #meeting-modal .modal-card {
       height: 88vh;
-      max-height: 720px;
+      max-height: 740px;
     }
     .meeting-body {
       display: flex;
@@ -522,32 +534,32 @@
     }
     .crew-panel {
       flex: 1.35;
-      padding: 16px;
-      border-right: 3px solid #41516d;
+      padding: 18px;
+      border-right: 3.5px solid #41516d;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       overflow-y: auto;
     }
     .crew-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #242f40;
-      border: 3px solid #3f4f6b;
-      border-radius: 14px;
-      padding: 10px 14px;
+      background: #242f42;
+      border: 3px solid #41516f;
+      border-radius: 16px;
+      padding: 10px 16px;
       transition: all 0.15s;
       position: relative;
     }
     .crew-row:hover:not(.dead) {
       border-color: var(--cyan);
-      background: #303d52;
+      background: #2e3c54;
     }
     .crew-row.dead {
       opacity: 0.45;
       filter: grayscale(85%);
-      background: #19212d;
+      background: #18202d;
       border-color: #2a3546;
     }
     .crew-info {
@@ -556,14 +568,14 @@
       gap: 14px;
     }
     .crew-avatar {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: 3px solid #000;
+      border: 3.5px solid #000;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
     .crew-name {
@@ -572,18 +584,29 @@
     }
     .crew-row-votes {
       display: flex;
-      gap: 4px;
+      gap: 5px;
       align-items: center;
       margin-right: 8px;
       flex-wrap: wrap;
-      max-width: 100px;
+      max-width: 110px;
+    }
+    .vote-ball {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #000;
+    }
+    .vote-confirm-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
     .vote-btn {
       background: #dc2626;
-      border: 2px solid #f87171;
+      border: 2.5px solid #f87171;
       color: #fff;
       font-weight: 800;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 8px 16px;
       cursor: pointer;
       font-family: inherit;
@@ -594,27 +617,43 @@
       border-color: #5c6c84;
       cursor: not-allowed;
     }
+    .confirm-vote-btn {
+      background: #16a34a;
+      border: 2px solid #86efac;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .cancel-vote-btn {
+      background: #475569;
+      border: 2px solid #94a3b8;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
 
     .chat-panel {
       flex: 1.15;
       display: flex;
       flex-direction: column;
-      background: #151c27;
+      background: #141b27;
     }
     .chat-messages {
       flex: 1;
-      padding: 14px;
+      padding: 16px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-family: 'Nunito', sans-serif;
+      gap: 10px;
+      font-family: var(--font-ui);
       font-size: 13.5px;
     }
     .chat-bubble {
-      background: #232e3f;
-      padding: 8px 12px;
-      border-radius: 12px;
+      background: #222d3e;
+      padding: 9px 14px;
+      border-radius: 14px;
       border-left: 5px solid var(--cyan);
       word-break: break-word;
     }
@@ -628,44 +667,44 @@
     }
     .chat-input-row {
       display: flex;
-      padding: 10px;
+      padding: 10px 14px;
       gap: 8px;
-      border-top: 3px solid #41516d;
-      background: #1f2736;
+      border-top: 3.5px solid #41516d;
+      background: #1e2636;
     }
     .chat-input-row input {
       flex: 1;
-      background: #131924;
+      background: #121822;
       border: 2px solid #3d4c65;
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 12px;
+      padding: 10px 14px;
       color: #fff;
       outline: none;
-      font-family: 'Nunito', sans-serif;
+      font-family: var(--font-ui);
       font-size: 14px;
       font-weight: 700;
     }
     .quick-chat-bar {
       display: flex;
       gap: 6px;
-      padding: 6px 10px;
-      background: #19212f;
+      padding: 8px 12px;
+      background: #17202d;
       border-top: 1px solid #334054;
       overflow-x: auto;
     }
     .quick-chat-chip {
-      background: #273347;
-      border: 1px solid #455673;
-      border-radius: 12px;
-      padding: 5px 12px;
-      font-size: 11px;
+      background: #263346;
+      border: 1.5px solid #455673;
+      border-radius: 14px;
+      padding: 5px 14px;
+      font-size: 11.5px;
       cursor: pointer;
       white-space: nowrap;
     }
     .meeting-footer {
-      padding: 12px 18px;
-      background: #1f2736;
-      border-top: 3px solid #41516d;
+      padding: 14px 20px;
+      background: #1e2636;
+      border-top: 3.5px solid #41516d;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -684,8 +723,8 @@
       overflow: hidden;
     }
     .kill-stage-canvas {
-      width: 600px;
-      height: 340px;
+      width: 620px;
+      height: 350px;
       max-width: 95vw;
     }
 
@@ -693,32 +732,32 @@
     #role-reveal-modal {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #090c12;
+      background: #080b11;
       z-index: 200;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 24px;
     }
     .shhh-logo {
-      font-size: 72px;
+      font-size: 78px;
       font-weight: 900;
-      letter-spacing: 8px;
+      letter-spacing: 9px;
       color: #ef4444;
       animation: shhGlow 0.8s infinite alternate;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     @keyframes shhGlow {
       0% { text-shadow: 0 0 15px #ef4444; }
-      100% { text-shadow: 0 0 45px #ef4444; }
+      100% { text-shadow: 0 0 50px #ef4444; }
     }
     .role-title {
-      font-size: 68px;
+      font-size: 72px;
       font-weight: 900;
-      letter-spacing: 6px;
-      margin-bottom: 12px;
+      letter-spacing: 7px;
+      margin-bottom: 14px;
     }
     .role-crewmate {
       color: #8cffff;
@@ -726,12 +765,12 @@
     }
     .role-impostor {
       color: #ff1a1a;
-      text-shadow: 0 0 45px #ff1a1a;
+      text-shadow: 0 0 50px #ff1a1a;
     }
     .role-desc {
       font-size: 22px;
-      font-family: 'Nunito', sans-serif;
-      max-width: 580px;
+      font-family: var(--font-ui);
+      max-width: 600px;
       color: #cbd5e1;
       line-height: 1.5;
     }
@@ -741,7 +780,7 @@
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       background: #080a10;
-      z-index: 160;
+      z-index: 170;
       display: none;
       align-items: center;
       justify-content: center;
@@ -751,7 +790,7 @@
     .star-bg {
       position: absolute;
       width: 100%; height: 100%;
-      background: radial-gradient(circle, #18212e 0%, #07090e 100%);
+      background: radial-gradient(circle, #161f2c 0%, #06080d 100%);
       overflow: hidden;
     }
     .star-dot {
@@ -765,29 +804,29 @@
       to { transform: translateX(-10vw); }
     }
     .eject-character-wrap {
-      width: 110px;
-      height: 140px;
+      width: 120px;
+      height: 150px;
       position: absolute;
-      left: -150px;
+      left: -160px;
       animation: floatAcross 6s linear forwards;
     }
     @keyframes floatAcross {
-      0% { left: -150px; top: 48%; transform: rotate(0deg) scale(0.9); }
+      0% { left: -160px; top: 48%; transform: rotate(0deg) scale(0.9); }
       50% { top: 54%; transform: rotate(360deg) scale(1); }
       100% { left: 110%; top: 44%; transform: rotate(720deg) scale(0.85); }
     }
     #ejection-banner-text {
-      font-size: 32px;
+      font-size: 34px;
       letter-spacing: 2.5px;
       color: #fff;
       z-index: 10;
       text-align: center;
       max-width: 80%;
       line-height: 1.45;
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-main);
       opacity: 0;
       animation: fadeInText 1s 1.2s forwards;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.8);
+      text-shadow: 0 3px 18px rgba(0,0,0,0.85);
     }
     @keyframes fadeInText { to { opacity: 1; } }
 
@@ -796,26 +835,26 @@
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(10, 14, 22, 0.96);
-      z-index: 130;
+      background: rgba(9, 13, 20, 0.97);
+      z-index: 135;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
     }
     .cctv-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      grid-gap: 16px;
+      grid-gap: 18px;
       width: 90vw;
-      max-width: 820px;
+      max-width: 840px;
       height: 65vh;
       max-height: 520px;
     }
     .cctv-screen {
-      background: #19212d;
-      border: 3px solid #475771;
-      border-radius: 12px;
+      background: #18202c;
+      border: 3.5px solid #475771;
+      border-radius: 14px;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -824,20 +863,20 @@
     }
     .cctv-label {
       position: absolute;
-      top: 8px; left: 10px;
-      background: rgba(0,0,0,0.7);
-      padding: 3px 8px;
+      top: 10px; left: 12px;
+      background: rgba(0,0,0,0.75);
+      padding: 4px 10px;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 13px;
       color: #38bdf8;
-      font-family: 'VT323', monospace;
+      font-family: 'Share Tech Mono', monospace;
       letter-spacing: 1px;
     }
     .cctv-rec {
       position: absolute;
-      top: 8px; right: 10px;
+      top: 10px; right: 12px;
       color: #ef4444;
-      font-family: 'VT323', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 16px;
       display: flex;
       align-items: center;
@@ -854,8 +893,8 @@
       display: none;
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(10, 14, 22, 0.95);
-      z-index: 130;
+      background: rgba(9, 13, 20, 0.96);
+      z-index: 135;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -864,23 +903,23 @@
     /* Task: Unlock Manifolds */
     .manifolds-grid {
       display: grid;
-      grid-template-columns: repeat(5, 75px);
-      gap: 12px;
+      grid-template-columns: repeat(5, 78px);
+      gap: 14px;
       margin: 18px auto;
     }
     .manifold-btn {
-      width: 75px;
-      height: 75px;
-      background: #253143;
-      border: 3px solid #455773;
-      border-radius: 12px;
+      width: 78px;
+      height: 78px;
+      background: #243043;
+      border: 3.5px solid #455773;
+      border-radius: 14px;
       color: #38bdf8;
-      font-size: 26px;
+      font-size: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
       transition: background 0.1s, transform 0.1s;
     }
     .manifold-btn.pressed {
@@ -894,44 +933,44 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-      margin: 14px 0;
+      gap: 18px;
+      margin: 16px 0;
     }
     .dist-wheel {
-      width: 120px;
-      height: 120px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
-      border: 6px solid #546580;
+      border: 7px solid #546580;
       position: relative;
-      background: #1c2432;
+      background: #1a2230;
     }
     .dist-pointer {
       position: absolute;
       top: 50%; left: 50%;
-      width: 52px;
-      height: 6px;
+      width: 56px;
+      height: 7px;
       background: #facc15;
       transform-origin: 0% 50%;
-      border-radius: 3px;
+      border-radius: 4px;
     }
     .dist-target {
       position: absolute;
-      right: 0; top: 50px;
-      width: 18px;
-      height: 20px;
+      right: 0; top: 55px;
+      width: 20px;
+      height: 22px;
       background: #22c55e;
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
     /* Card Swipe */
     .card-reader {
-      width: 380px;
-      height: 250px;
-      background: #242f40;
-      border: 4px solid #43526c;
-      border-radius: 18px;
+      width: 400px;
+      height: 260px;
+      background: #232e3f;
+      border: 4.5px solid #43526c;
+      border-radius: 20px;
       position: relative;
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -940,53 +979,53 @@
     }
     .card-slot {
       width: 100%;
-      height: 20px;
-      background: #131924;
-      border-radius: 10px;
+      height: 22px;
+      background: #111722;
+      border-radius: 11px;
       border: 2px solid #39475e;
     }
     .crew-card {
-      width: 160px;
-      height: 100px;
+      width: 170px;
+      height: 110px;
       background: linear-gradient(135deg, #475569, #334155);
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      border: 2.5px solid #cbd5e1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12px;
+      padding: 14px;
       cursor: grab;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 900;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.6);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.65);
       user-select: none;
       touch-action: none;
     }
 
     /* Sabotage Map Modal */
-    #sabotage-modal .modal-card { max-width: 680px; }
+    #sabotage-modal .modal-card { max-width: 700px; }
     .sabotage-map-wrap {
       position: relative;
-      background: #1d2535;
-      border-radius: 16px;
-      border: 3px solid #404f69;
+      background: #1c2433;
+      border-radius: 18px;
+      border: 3.5px solid #404f69;
       margin: 14px;
       overflow: hidden;
     }
     .sab-icon-btn {
       position: absolute;
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: #ef4444;
-      border: 3px solid #ff9999;
+      border: 3.5px solid #ff9999;
       color: #fff;
-      font-size: 24px;
+      font-size: 26px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 0 18px #ef4444;
+      box-shadow: 0 0 20px #ef4444;
       transition: transform 0.15s;
     }
     .sab-icon-btn:hover { transform: scale(1.12); }
@@ -994,16 +1033,16 @@
     /* Electrical Lights Breakers */
     .breakers-grid {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       justify-content: center;
-      margin: 20px 0;
+      margin: 22px 0;
     }
     .breaker-switch {
-      width: 54px;
-      height: 120px;
-      background: #242f40;
-      border: 3px solid #43526c;
-      border-radius: 14px;
+      width: 56px;
+      height: 124px;
+      background: #232e3f;
+      border: 3.5px solid #43526c;
+      border-radius: 16px;
       position: relative;
       cursor: pointer;
       display: flex;
@@ -1013,66 +1052,66 @@
       padding: 8px 0;
     }
     .breaker-toggle {
-      width: 40px;
-      height: 48px;
+      width: 42px;
+      height: 50px;
       background: #64748b;
-      border-radius: 8px;
+      border-radius: 10px;
       transition: all 0.15s;
     }
     .breaker-switch.on .breaker-toggle {
       background: #22c55e;
       transform: translateY(0px);
-      box-shadow: 0 0 14px #22c55e;
+      box-shadow: 0 0 16px #22c55e;
     }
     .breaker-switch.off .breaker-toggle {
       background: #ef4444;
-      transform: translateY(54px);
+      transform: translateY(58px);
     }
 
     /* Popups & UI Elements */
     .screen-card {
       text-align: center;
-      padding: 36px 30px;
-      max-width: 580px;
+      padding: 40px 32px;
+      max-width: 600px;
     }
     .screen-title {
-      font-size: 44px;
+      font-size: 46px;
       letter-spacing: 2px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       text-transform: uppercase;
     }
-    .victory-title { color: #22c55e; text-shadow: 0 0 35px rgba(34,197,94,0.7); }
-    .defeat-title { color: #ef4444; text-shadow: 0 0 35px rgba(239,68,68,0.7); }
+    .victory-title { color: #22c55e; text-shadow: 0 0 40px rgba(34,197,94,0.7); }
+    .defeat-title { color: #ef4444; text-shadow: 0 0 40px rgba(239,68,68,0.7); }
     .screen-desc {
-      font-size: 15px;
-      font-family: 'Nunito', sans-serif;
+      font-size: 15.5px;
+      font-family: var(--font-ui);
       color: #cbd5e1;
-      line-height: 1.5;
-      margin-bottom: 20px;
+      line-height: 1.55;
+      margin-bottom: 22px;
     }
     .btn-main {
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      border: 3px solid #93c5fd;
-      padding: 13px 36px;
+      border: 3.5px solid #93c5fd;
+      padding: 14px 40px;
       color: #fff;
-      font-size: 17px;
-      border-radius: 35px;
+      font-size: 18px;
+      border-radius: 40px;
       cursor: pointer;
       font-family: inherit;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
       transition: all 0.15s;
     }
     .btn-main:hover {
       transform: translateY(-2px) scale(1.03);
       border-color: #ffffff;
-      box-shadow: 0 10px 30px rgba(56,189,248,0.5);
+      box-shadow: 0 12px 34px rgba(56,189,248,0.55);
     }
 
     /* Virtual Joystick */
     #mobile-controls {
       position: absolute;
-      bottom: 24px;
-      left: 24px;
+      bottom: 26px;
+      left: 26px;
       width: 140px;
       height: 140px;
       background: rgba(255, 255, 255, 0.08);
@@ -1083,36 +1122,36 @@
       touch-action: none;
     }
     #joystick-nub {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       background: radial-gradient(circle, #64748b, #334155);
-      border: 3px solid #cbd5e1;
+      border: 3.5px solid #cbd5e1;
       border-radius: 50%;
       position: absolute;
-      top: 42px; left: 42px;
+      top: 41px; left: 41px;
       pointer-events: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      box-shadow: 0 5px 14px rgba(0,0,0,0.65);
     }
 
     /* Ghost mode indicator */
     #ghost-indicator {
       display: none;
       position: absolute;
-      top: 80px;
+      top: 85px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(71, 85, 105, 0.65);
+      background: rgba(60, 75, 96, 0.7);
       border: 2px solid #94a3b8;
-      padding: 6px 18px;
-      border-radius: 20px;
+      padding: 7px 20px;
+      border-radius: 22px;
       color: #e2e8f0;
-      font-size: 13px;
-      z-index: 15;
+      font-size: 13.5px;
+      z-index: 25;
       animation: ghostHover 2s infinite ease-in-out;
     }
     @keyframes ghostHover {
       0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(-5px); }
+      50% { transform: translateX(-50%) translateY(-6px); }
     }
 
     /* Vent travel arrow overlays */
@@ -1122,34 +1161,34 @@
       left: 50%;
       transform: translate(-50%, -50%);
       display: none;
-      gap: 30px;
-      z-index: 40;
+      gap: 32px;
+      z-index: 45;
     }
     .vent-arrow-btn {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: #2b3749;
-      border: 3px solid #fff;
+      border: 3.5px solid #fff;
       color: #fff;
-      font-size: 28px;
+      font-size: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 0 20px #38bdf8;
+      box-shadow: 0 0 22px #38bdf8;
     }
 
     @media (max-width: 768px) {
-      .task-bar-container { width: 190px; padding: 5px 8px; }
+      .task-bar-container { width: 200px; padding: 6px 10px; }
       .task-list { display: none; }
-      .room-badge { font-size: 13px; padding: 5px 14px; }
+      .room-badge { font-size: 13px; padding: 5px 16px; }
       .meeting-body { flex-direction: column; }
-      .crew-panel { border-right: none; border-bottom: 3px solid #41516d; max-height: 40%; }
+      .crew-panel { border-right: none; border-bottom: 3px solid #41516d; max-height: 42%; }
       #meeting-modal .modal-card { height: 96vh; }
       #mobile-controls { display: block; }
-      .big-circle-btn { width: 72px; height: 72px; font-size: 11px; }
-      .big-circle-btn .icon { font-size: 20px; }
+      .big-circle-btn { width: 76px; height: 76px; font-size: 11px; }
+      .big-circle-btn .icon { font-size: 22px; }
     }
   </style>
 </head>
@@ -1159,7 +1198,7 @@
   <div id="death-flash"></div>
 
   <!-- Ghost Indicator -->
-  <div id="ghost-indicator">👻 GHOST: You can float through walls and complete remaining tasks!</div>
+  <div id="ghost-indicator">👻 GHOST: You can float through walls and finish your tasks!</div>
 
   <!-- In-Vent Traversal HUD Buttons -->
   <div id="vent-nav-arrows">
@@ -1172,7 +1211,7 @@
   <div id="hud">
     <div class="hud-top">
       <div class="task-bar-container">
-        <div class="task-bar-label">
+        <div class="task-bar-header">
           <span>TOTAL TASKS COMPLETED</span>
           <span id="task-count-text">0 / 7</span>
         </div>
@@ -1235,7 +1274,7 @@
     </div>
 
     <!-- 2D Mini-Radar -->
-    <canvas id="minimap" width="220" height="155" title="Click to enlarge Skeld map"></canvas>
+    <canvas id="minimap" width="230" height="160" title="Click to enlarge Skeld map"></canvas>
     <div class="minimap-legend">Click radar to enlarge</div>
   </div>
 
@@ -1246,7 +1285,7 @@
 
   <!-- Big Interactive Map Modal -->
   <div id="big-map-modal">
-    <div style="margin-bottom: 12px; display:flex; gap:20px; align-items:center;">
+    <div style="margin-bottom: 14px; display:flex; gap:20px; align-items:center;">
       <h2 style="color:#e2e8f0; font-size:24px;">THE SKELD SURVEILLANCE MAP</h2>
       <button class="hud-btn" onclick="closeBigMap()">CLOSE MAP [M]</button>
     </div>
@@ -1258,7 +1297,7 @@
     <div class="modal-card screen-card">
       <h1 class="screen-title" style="color:#e2e8f0;">AMONG US ONLINE</h1>
       <p class="screen-desc">
-        Authentic replica of The Skeld: crystal-clear field of view, no dark blindness circle, full interactive tasks, vents, live cafeteria emergency meetings, sabotage, and smooth mouse or keyboard movement!
+        Authentic replica of The Skeld: clear view, full interactive tasks, vents, live cafeteria emergency meetings, sabotage, and smooth mouse or keyboard movement!
       </p>
 
       <div style="display:flex; justify-content:center; gap:12px; margin-bottom:18px;">
@@ -1266,7 +1305,7 @@
         <div id="tab-imp" class="hud-btn" style="background:#262d3a; border-color:#48566e;" onclick="selectRole(true)">🔪 PLAY IMPOSTOR</div>
       </div>
 
-      <div style="background:#151d2a; border:2px solid #36445c; padding:12px; border-radius:14px; margin-bottom:20px; font-size:13px; text-align:left; font-family:'Nunito', sans-serif; line-height:1.6; color:#cbd5e1;">
+      <div style="background:#141d2a; border:2.5px solid #36445c; padding:14px; border-radius:16px; margin-bottom:22px; font-size:13px; text-align:left; font-family:'Nunito', sans-serif; line-height:1.6; color:#cbd5e1;">
         🕹️ <b>Controls:</b> WASD / Arrows OR click & hold mouse to move anywhere on The Skeld<br>
         ⚡ <b>[E] or USE:</b> Fix ship tasks, access Cams / Admin Table or call Emergency Meeting<br>
         💀 <b>[Q] or KILL:</b> Eliminate crewmates when playing as Impostor<br>
@@ -1303,7 +1342,7 @@
 
   <!-- KILL CUTSCENE MODAL -->
   <div id="kill-cutscene">
-    <canvas id="kill-anim-canvas" class="kill-stage-canvas" width="600" height="340"></canvas>
+    <canvas id="kill-anim-canvas" class="kill-stage-canvas" width="620" height="350"></canvas>
   </div>
 
   <!-- EJECTION CUTSCENE MODAL -->
@@ -1311,13 +1350,13 @@
     <div class="star-bg" id="star-field"></div>
     <div id="ejection-banner-text">Red was ejected.<br>They were The Impostor.</div>
     <div class="eject-character-wrap" id="ejected-svg">
-      <canvas id="eject-char-canvas" width="110" height="140"></canvas>
+      <canvas id="eject-char-canvas" width="120" height="150"></canvas>
     </div>
   </div>
 
   <!-- CCTV SECURITY CAMERAS MODAL -->
   <div id="security-cctv-modal">
-    <div style="margin-bottom:12px; display:flex; justify-content:space-between; width:90vw; max-width:820px; align-items:center;">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; width:90vw; max-width:840px; align-items:center;">
       <h2 style="color:#e2e8f0;">SECURITY SURVEILLANCE FEED (CCTV)</h2>
       <button class="hud-btn" onclick="closeAllModals()">EXIT CAMS [ESC]</button>
     </div>
@@ -1335,7 +1374,7 @@
       <h2 style="color:#facc15;">ADMIN OCCUPANCY SCANNER</h2>
       <button class="hud-btn" onclick="closeAllModals()">LEAVE ADMIN TABLE</button>
     </div>
-    <canvas id="admin-table-canvas" width="760" height="500" style="background:#19212e; border:4px solid #43546e; border-radius:18px;"></canvas>
+    <canvas id="admin-table-canvas" width="760" height="500" style="background:#17202d; border:4px solid #43546e; border-radius:20px;"></canvas>
   </div>
 
   <!-- EMERGENCY MEETING & DISCUSSION MODAL -->
@@ -1372,14 +1411,14 @@
 
   <!-- TASK 1: ELECTRICAL FIX WIRES -->
   <div id="task-wires-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 460px;">
+    <div class="modal-card" style="max-width: 480px;">
       <div class="modal-header">
         <h2>⚡ ELECTRICAL: FIX WIRES</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding: 24px; display:flex; flex-direction:column; align-items:center;">
         <p style="font-size:13px; color:#cbd5e1; margin-bottom:16px; font-family:'Nunito';">Connect matching colored wire terminals from left to right.</p>
-        <div style="width:360px; height:240px; background:#253043; border:4px solid #4a5c7a; border-radius:14px; position:relative; display:flex; justify-content:space-between; padding:25px 20px;" id="wire-board">
+        <div style="width:380px; height:250px; background:#243043; border:4px solid #4a5c7a; border-radius:16px; position:relative; display:flex; justify-content:space-between; padding:25px 20px;" id="wire-board">
           <svg id="wire-svg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></svg>
           <div style="display:flex; flex-direction:column; justify-content:space-between;" id="wires-left"></div>
           <div style="display:flex; flex-direction:column; justify-content:space-between;" id="wires-right"></div>
@@ -1390,7 +1429,7 @@
 
   <!-- TASK 2: CALIBRATE DISTRIBUTOR -->
   <div id="task-distributor-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 440px;">
+    <div class="modal-card" style="max-width: 450px;">
       <div class="modal-header">
         <h2>⚙️ ELECTRICAL: CALIBRATE DISTRIBUTOR</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
@@ -1402,7 +1441,7 @@
             <div class="dist-target"></div>
             <div class="dist-pointer" id="dist-pointer"></div>
           </div>
-          <button id="btn-stop-distributor" class="btn-main" style="padding:10px 30px;">CALIBRATE</button>
+          <button id="btn-stop-distributor" class="btn-main" style="padding:10px 32px;">CALIBRATE</button>
         </div>
       </div>
     </div>
@@ -1410,7 +1449,7 @@
 
   <!-- TASK 3: MEDBAY SCAN -->
   <div id="task-scan-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 430px;">
+    <div class="modal-card" style="max-width: 440px;">
       <div class="modal-header">
         <h2>🔬 MEDBAY: SUBMIT SCAN</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
@@ -1421,19 +1460,19 @@
           <span style="font-size:11px; color:#99f6e4;">ID: 9942</span>
         </div>
         <div style="width:100%;">
-          <div style="background:#151d28; height:22px; border-radius:11px; overflow:hidden; border:2px solid #3c4c65;">
+          <div style="background:#141c28; height:24px; border-radius:12px; overflow:hidden; border:2px solid #3c4c65;">
             <div id="scan-progress-bar" style="background:#2dd4bf; height:100%; width:0%; transition:width 0.15s;"></div>
           </div>
           <p id="scan-status-text" style="font-size:13px; color:#cbd5e1; margin-top:8px; font-family:'Nunito';">Weight: 92lbs | Blood: O+ | Height: 3'6"</p>
         </div>
-        <button id="btn-run-scan" class="btn-main" style="padding:10px 28px; font-size:15px;">START BIOMETRIC SCAN</button>
+        <button id="btn-run-scan" class="btn-main" style="padding:10px 30px; font-size:15px;">START BIOMETRIC SCAN</button>
       </div>
     </div>
   </div>
 
   <!-- TASK 4: ADMIN CARD SWIPE -->
   <div id="task-card-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 450px;">
+    <div class="modal-card" style="max-width: 460px;">
       <div class="modal-header">
         <h2>💳 ADMIN: SWIPE CARD</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
@@ -1455,7 +1494,7 @@
 
   <!-- TASK 5: REACTOR UNLOCK MANIFOLDS -->
   <div id="task-manifolds-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 470px;">
+    <div class="modal-card" style="max-width: 480px;">
       <div class="modal-header">
         <h2>🔢 REACTOR: UNLOCK MANIFOLDS</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
@@ -1469,35 +1508,35 @@
 
   <!-- TASK 6: SHIELDS PRIME -->
   <div id="task-shields-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 440px;">
+    <div class="modal-card" style="max-width: 450px;">
       <div class="modal-header">
         <h2>🛡️ SHIELDS: PRIME SHIELDS</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:24px; text-align:center;">
         <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:12px; font-family:'Nunito';">Click all red shield panels to turn them green.</p>
-        <div style="display:grid; grid-template-columns:repeat(3, 80px); gap:14px; justify-content:center; margin:16px 0;" id="shields-grid-box"></div>
+        <div style="display:grid; grid-template-columns:repeat(3, 84px); gap:14px; justify-content:center; margin:16px 0;" id="shields-grid-box"></div>
       </div>
     </div>
   </div>
 
   <!-- TASK 7: WEAPONS ASTEROIDS -->
   <div id="task-asteroids-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 490px;">
+    <div class="modal-card" style="max-width: 500px;">
       <div class="modal-header">
         <h2>☄️ WEAPONS: CLEAR ASTEROIDS</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
       </div>
       <div style="padding:18px; display:flex; flex-direction:column; align-items:center; gap:12px;">
         <p style="font-size:13.5px; color:#cbd5e1; font-family:'Nunito';">Destroy incoming asteroids! (<span id="asteroid-hits-count">0</span> / 10)</p>
-        <canvas id="asteroid-task-canvas" width="440" height="260" style="background:#131c28; border:3px solid #3c4c65; border-radius:12px; cursor:crosshair;"></canvas>
+        <canvas id="asteroid-task-canvas" width="450" height="260" style="background:#121a26; border:3px solid #3c4c65; border-radius:14px; cursor:crosshair;"></canvas>
       </div>
     </div>
   </div>
 
   <!-- FIX SABOTAGE: LIGHTS BREAKER BOX -->
   <div id="fix-lights-modal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 460px;">
+    <div class="modal-card" style="max-width: 470px;">
       <div class="modal-header">
         <h2 style="color:#facc15;">💡 FIX LIGHTS: ELECTRICAL BREAKERS</h2>
         <button class="close-btn" onclick="closeAllModals()">&times;</button>
@@ -1648,7 +1687,7 @@
     ];
 
     /* =====================================================================
-       CONFIG & GAME STATE - Full Visibility (No black blindness circle)
+       CONFIG & GAME STATE
        ===================================================================== */
     const CONFIG = {
       playerSpeed: 245,
@@ -1898,7 +1937,7 @@
     }
 
     /* =====================================================================
-       AUTHENTIC 2D BEAN ASTRONAUT & PROPS DRAWING ENGINE
+       2D BEAN ASTRONAUT & PROPS DRAWING ENGINE
        ===================================================================== */
     function drawBeanAstronaut(ctx, x, y, colorObj, isFacingLeft, walkTimer, isGhost, hatId, scale = 1, showName = true, nameText = '') {
       ctx.save();
@@ -2156,7 +2195,7 @@
     }
 
     /* =====================================================================
-       INPUT HANDLING (WASD, Arrows & Mouse Click/Hold to Walk)
+       INPUT HANDLING
        ===================================================================== */
     const keys = {};
 
@@ -2176,7 +2215,6 @@
       keys[e.code] = false;
     });
 
-    // Mouse movement: In amongus-online.net, holding mouse moves astronaut towards cursor!
     const canvasEl = document.getElementById('game-canvas');
     canvasEl.addEventListener('mousedown', (e) => {
       if (e.button === 0) {
@@ -2263,7 +2301,6 @@
       if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
       if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
 
-      // Mouse drag to move (Among Us replica signature)
       if (mouseControl.isDown && !Game.isPaused) {
         const mdx = mouseControl.worldX - player.x;
         const mdy = mouseControl.worldY - player.y;
@@ -2457,16 +2494,16 @@
 
       function anim() {
         ctx.fillStyle = '#171e29';
-        ctx.fillRect(0, 0, 600, 340);
+        ctx.fillRect(0, 0, 620, 350);
 
         ctx.strokeStyle = '#3d4d68';
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(40, 260); ctx.lineTo(560, 260);
+        ctx.moveTo(40, 260); ctx.lineTo(580, 260);
         ctx.stroke();
 
         drawBeanAstronaut(ctx, 220, 240, killer.color, false, 0, false, killer.hat, 1.8, false);
-        drawBeanAstronaut(ctx, 380, 240, victim.color, true, 0, false, victim.hat, 1.8, false);
+        drawBeanAstronaut(ctx, 390, 240, victim.color, true, 0, false, victim.hat, 1.8, false);
 
         if (killType === 0) {
           ctx.fillStyle = '#cbd5e1';
@@ -2494,17 +2531,17 @@
           ctx.lineWidth = 8;
           ctx.beginPath();
           ctx.moveTo(250, 195);
-          ctx.lineTo(380, 195);
+          ctx.lineTo(390, 195);
           ctx.stroke();
           ctx.fillStyle = '#ef4444';
           ctx.beginPath();
-          ctx.moveTo(380, 190); ctx.lineTo(405, 195); ctx.lineTo(380, 200); ctx.closePath();
+          ctx.moveTo(390, 190); ctx.lineTo(415, 195); ctx.lineTo(390, 200); ctx.closePath();
           ctx.fill();
         } else {
           if (frame > 10) {
             ctx.fillStyle = '#ef4444';
             ctx.font = 'bold 24px Fredoka One';
-            ctx.fillText('CRACK!', 330, 160);
+            ctx.fillText('CRACK!', 335, 160);
           }
         }
 
@@ -2674,7 +2711,7 @@
     }
 
     /* =====================================================================
-       MINI-GAMES (WIRES, DISTRIBUTOR, SCAN, CARD, MANIFOLDS, SHIELDS, ASTEROIDS, BREAKERS)
+       MINI-GAMES
        ===================================================================== */
     // 1. WIRING TASK
     const WIRE_COLORS = ['#ef4444', '#3b82f6', '#eab308', '#ec4899'];
@@ -2698,7 +2735,7 @@
 
       leftShuffled.forEach(col => {
         const pin = document.createElement('div');
-        pin.style.cssText = `width:34px; height:34px; border-radius:8px; background:${col}; border:3px solid #fff; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.4);`;
+        pin.style.cssText = `width:36px; height:36px; border-radius:10px; background:${col}; border:3.5px solid #fff; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.45);`;
         pin.dataset.color = col;
         pin.onclick = () => {
           if (connectedWires[col]) return;
@@ -2710,7 +2747,7 @@
 
       rightShuffled.forEach(col => {
         const pin = document.createElement('div');
-        pin.style.cssText = `width:34px; height:34px; border-radius:8px; background:${col}; border:3px solid #fff; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.4);`;
+        pin.style.cssText = `width:36px; height:36px; border-radius:10px; background:${col}; border:3.5px solid #fff; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.45);`;
         pin.dataset.color = col;
         pin.onclick = () => {
           if (!selectedLeftPin) return;
@@ -2740,10 +2777,10 @@
       const board = document.getElementById('wire-board').getBoundingClientRect();
       const b1 = p1.getBoundingClientRect();
       const b2 = p2.getBoundingClientRect();
-      const x1 = b1.left + 17 - board.left;
-      const y1 = b1.top + 17 - board.top;
-      const x2 = b2.left + 17 - board.left;
-      const y2 = b2.top + 17 - board.top;
+      const x1 = b1.left + 18 - board.left;
+      const y1 = b1.top + 18 - board.top;
+      const x2 = b2.left + 18 - board.left;
+      const y2 = b2.top + 18 - board.top;
 
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('x1', x1);
@@ -2751,7 +2788,7 @@
       line.setAttribute('x2', x2);
       line.setAttribute('y2', y2);
       line.setAttribute('stroke', color);
-      line.setAttribute('stroke-width', '8');
+      line.setAttribute('stroke-width', '9');
       line.setAttribute('stroke-linecap', 'round');
       document.getElementById('wire-svg').appendChild(line);
     }
@@ -2864,7 +2901,7 @@
     });
     window.addEventListener('mousemove', () => {
       if (!cardDragging) return;
-      cardEl.style.transform = 'translateX(150px)';
+      cardEl.style.transform = 'translateX(160px)';
     });
 
     // 5. REACTOR UNLOCK MANIFOLDS
@@ -2912,7 +2949,7 @@
 
       for (let i = 0; i < 7; i++) {
         const hex = document.createElement('div');
-        hex.style.cssText = `width:75px; height:75px; background:#ef4444; border-radius:12px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.5);`;
+        hex.style.cssText = `width:80px; height:80px; background:#ef4444; border-radius:14px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.5);`;
         hex.onclick = () => {
           hex.style.background = '#22c55e';
           hex.dataset.prime = 'true';
@@ -2950,7 +2987,7 @@
 
     function spawnAsteroid() {
       asteroidsList.push({
-        x: Math.random() * 400 + 20,
+        x: Math.random() * 410 + 20,
         y: -30 - Math.random() * 80,
         vx: (Math.random() - 0.5) * 1.5,
         vy: 1.2 + Math.random() * 2,
@@ -2959,14 +2996,14 @@
     }
 
     function runAsteroidsLoop() {
-      astCtx.clearRect(0, 0, 440, 260);
+      astCtx.clearRect(0, 0, 450, 260);
 
       astCtx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
       astCtx.lineWidth = 2;
       astCtx.beginPath();
-      astCtx.arc(220, 130, 42, 0, Math.PI * 2);
-      astCtx.moveTo(220, 75); astCtx.lineTo(220, 185);
-      astCtx.moveTo(165, 130); astCtx.lineTo(275, 130);
+      astCtx.arc(225, 130, 44, 0, Math.PI * 2);
+      astCtx.moveTo(225, 75); astCtx.lineTo(225, 185);
+      astCtx.moveTo(170, 130); astCtx.lineTo(280, 130);
       astCtx.stroke();
 
       for (let i = 0; i < asteroidsList.length; i++) {
@@ -3339,7 +3376,7 @@
       const text = document.getElementById('ejection-banner-text');
       const ejectCharCanvas = document.getElementById('eject-char-canvas');
       const ectvCtx = ejectCharCanvas.getContext('2d');
-      ectvCtx.clearRect(0, 0, 110, 140);
+      ectvCtx.clearRect(0, 0, 120, 150);
 
       screen.style.display = 'flex';
       Sound.eject();
@@ -3347,7 +3384,7 @@
       if (!victim) {
         text.innerHTML = 'No one was ejected.<br>(Skipped / Tie)';
       } else {
-        drawBeanAstronaut(ectvCtx, 55, 70, victim.color, false, 0, false, victim.hat, 1.4, false);
+        drawBeanAstronaut(ectvCtx, 60, 75, victim.color, false, 0, false, victim.hat, 1.4, false);
         const wasImp = victim.isImpostor;
         text.innerHTML = `${victim.name} was ejected.<br><span style="color:${wasImp ? '#22c55e' : '#ef4444'}">${wasImp ? 'They were The Impostor!' : 'They were NOT The Impostor.'}</span>`;
       }
@@ -3464,7 +3501,7 @@
       SUIT_COLORS.forEach(c => {
         const item = document.createElement('div');
         item.className = `wardrobe-item ${CREW_PROFILES[0].color.name === c.name ? 'selected' : ''}`;
-        item.innerHTML = `<div style="width:42px; height:42px; border-radius:50%; background:${c.hex}; border:3px solid #000;"></div>`;
+        item.innerHTML = `<div style="width:44px; height:44px; border-radius:50%; background:${c.hex}; border:3.5px solid #000;"></div>`;
         item.onclick = () => {
           CREW_PROFILES[0].color = c;
           Sound.interact();
@@ -3596,7 +3633,7 @@
     document.getElementById('btn-restart').addEventListener('click', () => window.location.reload());
 
     /* =====================================================================
-       CANVAS RENDERING ENGINE (Authentic Among Us Skeld - Fully Visible)
+       CANVAS RENDERING ENGINE
        ===================================================================== */
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
@@ -3621,7 +3658,6 @@
       ctx.fillStyle = '#06090e';
       ctx.fillRect(-700, -700, MAP_WIDTH + 1400, MAP_HEIGHT + 1400);
 
-      // Draw starry space backdrop windows outside hull
       ctx.fillStyle = '#ffffff';
       for (let s = 0; s < 120; s++) {
         const sx = ((s * 137) % (MAP_WIDTH + 1200)) - 600;
@@ -3629,7 +3665,7 @@
         ctx.fillRect(sx, sy, (s % 3 === 0) ? 2.5 : 1.5, (s % 3 === 0) ? 2.5 : 1.5);
       }
 
-      // 1. Draw Skeld Rooms Floors with Authentic Steel Tiles & Trims
+      // 1. Draw Skeld Rooms Floors with Steel Tiles & Trims
       ROOMS.forEach(r => {
         ctx.fillStyle = r.color;
         ctx.fillRect(r.x, r.y, r.w, r.h);
@@ -3660,8 +3696,7 @@
         }
       });
 
-      // Authentic Among Us Room Furniture & Details
-      // 1. MedBay Scanner Pad with holographic glow
+      // MedBay Scanner Pad with holographic glow
       ctx.save();
       const medBay = { x: 800, y: 550 };
       ctx.strokeStyle = '#22d3ee';
@@ -3678,7 +3713,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // 2. Admin Conference Table
+      // Admin Conference Table
       ctx.save();
       ctx.fillStyle = '#263447';
       ctx.strokeStyle = '#536b8e';
@@ -3687,14 +3722,13 @@
       ctx.roundRect(1680, 860, 140, 70, 20);
       ctx.fill();
       ctx.stroke();
-      // Holographic green mini-map on admin table
       ctx.fillStyle = 'rgba(34, 197, 94, 0.45)';
       ctx.beginPath();
       ctx.arc(1750, 895, 20, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // 3. Reactor Pulsing Core
+      // Reactor Pulsing Core
       ctx.save();
       ctx.fillStyle = '#1e293b';
       ctx.strokeStyle = '#0284c7';
@@ -3710,7 +3744,7 @@
       ctx.fill();
       ctx.restore();
 
-      // 4. Weapons Cannons & Starfield Cockpit in Navigation
+      // Weapons Cannons & Starfield Cockpit in Navigation
       ctx.save();
       ctx.fillStyle = '#1e2838';
       ctx.strokeStyle = '#64748b';
@@ -3724,7 +3758,7 @@
       ctx.fillRect(2310, 750, 30, 25);
       ctx.restore();
 
-      // 2. Draw Skeld Outer Walls (Thick double-outlined hull)
+      // 2. Draw Skeld Outer Walls
       ctx.strokeStyle = '#60708b';
       ctx.lineWidth = 16;
       ctx.lineCap = 'round';
@@ -3761,7 +3795,6 @@
       // 4. Draw Consoles & Emergency Button
       INTERACTABLES.forEach(t => {
         if (t.id === 'emergency-button') {
-          // Cafeteria center table
           ctx.fillStyle = '#424f63';
           ctx.strokeStyle = '#000000';
           ctx.lineWidth = 4;
@@ -3770,20 +3803,17 @@
           ctx.fill();
           ctx.stroke();
 
-          // Glass cover
           ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
           ctx.beginPath();
           ctx.arc(t.x, t.y, 28, 0, Math.PI * 2);
           ctx.fill();
 
-          // Red emergency button
           ctx.fillStyle = '#ef4444';
           ctx.beginPath();
           ctx.arc(t.x, t.y, 14, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         } else {
-          // Bright yellow task terminal with pulsing highlight
           const isNear = Math.hypot(player.x - t.x, player.y - t.y) <= t.r;
           ctx.save();
           if (isNear) {
@@ -3823,9 +3853,7 @@
 
       ctx.restore();
 
-      // Atmospheric Lighting:
-      // The playfield is completely clear and visible by default (NO black circle around player).
-      // Only during "Lights Out" sabotage does the ship dim with a localized emergency flashlight effect.
+      // Atmospheric Lighting (Lights Out Sabotage)
       if (Game.lightsOut && !Game.isPlayerGhost) {
         ctx.save();
         const flashRadius = 260;
@@ -3874,7 +3902,7 @@
       }
 
       renderScene();
-      drawMap(miniCtx, 220, 155, false);
+      drawMap(miniCtx, 230, 160, false);
     }
 
     init();
